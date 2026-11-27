@@ -1,7 +1,7 @@
-# 3. Collaborate and export {short="3 · Collaborate" icon="mdi-account-group-outline"}
+# 3. Work on your dashboard, together {short="3 · Together" icon="mdi-account-group-outline"}
 
 ::: notes
-[0:10] Episode 3, back in the browser, on the ampliseq dashboard you made yesterday.
+[0:10] Episode 3, back in the browser, on the viralrecon dashboard you created in episode 2. You own it: you can label, comment, edit, share and export it.
 :::
 
 ## [Metadata]{.acc} mode: label your samples {.port .m-meta pill="Readers too" pill-icon="mdi-account-eye-outline"}
@@ -14,15 +14,12 @@
 
 [[[]{.i .i-mdi-lock-outline}from the project, read-only]{.lgp}[[]{.i .i-mdi-pencil-outline}yours]{.lgy}]{.lgs}
 
-::: {.mt title="metadata" icon="mdi-table-eye" key="sample"}
-| sample | habitat | my_group |
+::: {.mt title="samplesheet" icon="mdi-table-eye" key="sample"}
+| sample | layout | batch |
 |---|---|---|
-| SRR10070130 | Riverwater | water |
-| SRR10070132 | Groundwater | water |
-| SRR10070141 | Groundwater | water |
-| SRR10070149 | Sediment | solid |
-| SRR10070151 | Sediment | solid |
-| SRR10102392 | Soil | solid |
+| SAMPLE1_PE | paired | run1 |
+| SAMPLE2_PE | paired | run1 |
+| SAMPLE3_SE | single | run2 |
 :::
 
 :::
@@ -30,15 +27,15 @@
 ::: steps3
 
 ::: stp
-[1]{.no}[[Open **Metadata**]{.nm}[In the bottom bar, beside the dashboard]{.ds}]{}
+[1]{.no}[[Add a sample sheet]{.nm}[Project page: upload `samplesheet.csv`, link it on `sample`]{.ds}]{}
 :::
 
 ::: stp
-[2]{.no}[[Add a label column]{.nm}[Type one per sample, or paste a column]{.ds}]{}
+[2]{.no}[[**Metadata**: add a label column]{.nm}[`batch`: run1, run1, run2]{.ds}]{}
 :::
 
 ::: {.stp .ana}
-[3]{.no}[[Compare by it in **Analysis**]{.nm}[Colour figures, split cards: water vs solid]{.ds}]{}
+[3]{.no}[[Colour by it in **Analysis**]{.nm}[Coverage & Depth: run1 against run2]{.ds}]{}
 :::
 
 ::: keep
@@ -50,70 +47,34 @@
 :::
 
 ::: notes
-[2:15] The second mode, Metadata, in green. You are a reader here: the dashboard is read-only for you, shared with you or public, and nothing you do changes the project or its data. Groups drawn with a lasso are quick, but sometimes you know the groups from outside the data. The Metadata panel opens the sample sheet beside the dashboard. You add a column of your own, here my_group, and type a label for each sample, or paste a whole column. In Analysis you then colour the figures or split the cards by that column, exactly as with a saved group. Where are the labels kept? Signed in, on your account: only you see them, from any computer. On a public dashboard without an account, in this browser only. An editor of the dashboard can share a label column with every reader. You can export the sheet with your labels.
+[2:15] Metadata mode: your own labels, beside the samples. Sometimes you know the groups from outside the data: here, say the three samples were sequenced in two runs, the first two in run1, the third in run2. The data does not say so. The Metadata panel needs a small table of samples, linked to the run's tables, and the viralrecon template has none: so first, on the project page, you upload samplesheet.csv from the lesson page and link it to the run on the sample column. Then on the dashboard, Metadata, add a column, batch, and type the three labels. In Analysis, colour the figures by batch: the two depth plots of Coverage & Depth split into run1 and run2. Not every figure takes the groups: only those whose data carries the sample. The real tables do not change, and the labels live on your account: a colleague does not see them.
 :::
 
-## Comments [on a figure]{.acc} {.port pill="Readers too" pill-icon="mdi-comment-text-multiple-outline"}
+## Comment and [annotate]{.acc} {.wide pill="On a figure" pill-icon="mdi-comment-text-multiple-outline"}
 
-::: co2
-
-![](assets/shots/collab_scatter.jpg){.frame .nobar label="A figure with its comment count in the corner, and annotations made visible to viewers"}
-
-![](assets/shots/collab_comments_v2.jpg){.frame .nobar label="The Comments panel: a thread on the whole tab, with Reply and Resolve"}
-
-:::
+![](assets/shots/day2/ep3vr_2_comment.jpg){.frame .nobar style="width:100%;height:auto;" label="The bar chart Genome covered per sample, with its note on SAMPLE2_PE, and the Comments panel with the comment"}
 
 ::: pts3
 
-[[1]{.n}[[Open a thread]{.t}[From the **comment icon** in a figure's corner, or the header for the whole tab]{.d}]{}]{.pt}
+[[1]{.n}[[Comment]{.t}[The **comment icon** of a figure: a thread that keeps your **filters and selection**]{.d}]{}]{.pt}
 
-[[2]{.n}[[Write]{.t}[The comment keeps the **filters and the selection** you had]{.d}]{}]{.pt}
+[[2]{.n}[[Annotate]{.t}[**Annotate**, then **Note** on a bar: a label drawn on the figure]{.d}]{}]{.pt}
 
-[[3]{.n}[[Reply, then resolve]{.t}[**Resolved** threads leave the Open list]{.d}]{}]{.pt}
+[[3]{.n}[[Reply, resolve, show]{.t}[**Resolved** threads leave the list; **Visible to viewers** shows notes to readers]{.d}]{}]{.pt}
 
 :::
 
-[Screenshots: Depictio documentation, comments and annotations guide. Writing needs you to be signed in.]{.t-cap}
+[Screenshot: the Sample QC tab of your viralrecon dashboard.]{.t-cap}
 
 ::: notes
-[1:00] [Workshop server: DEPICTIO_COMMENTS_VIEWERS_CAN_COMMENT is true in values-embl-workshop.yaml. Tested with several users: a comment restores its filters and selection for the reader; someone else's new comment shows after closing and reopening the Comments panel.] A shared dashboard is also a place to discuss. The icon in a figure's corner shows how many threads it has, and opens them; in the header it opens every thread of the tab. A comment remembers the filters and the selection it was written with: clicking the thread brings them back, so your colleague sees exactly what you saw. Reply, and resolve the thread when it is settled. You need to be signed in to write. In the next exercise, leave a comment on the figure where your groups differ.
-:::
-
-## Annotations [on a figure]{.acc} {.port pill="Editors" pill-icon="mdi-draw" sub="Drawn on the figure by an editor, from the Annotate panel: four kinds, here on one scatter plot."}
-
-::: an2
-
-![](assets/shots/annot_numbered.jpg){.frame .nobar label="A scatter plot with its four annotations outlined and numbered: a range, a line, a note and a group of points"}
-
-::: kinds
-
-[[1]{.n style="--c:#1c7ed6;"}[[]{.i .i-mdi-arrow-expand-horizontal}Range]{.k}[*Mass overlap band*: a band across an axis]{.d}]{.kd}
-
-[[2]{.n style="--c:#f08c00;"}[[]{.i .i-mdi-vector-line}Line]{.k}[*Gentoo threshold*: a line at one value]{.d}]{.kd}
-
-[[3]{.n style="--c:#e03131;"}[[]{.i .i-mdi-note-text-outline}Note]{.k}[*Lightest bird: 2.7 kg*: a label pointing at a point]{.d}]{.kd}
-
-[[4]{.n style="--c:#7048e8;"}[[]{.i .i-mdi-selection-ellipse}Group of points]{.k}[*Heaviest Gentoo*: points marked with the lasso]{.d}]{.kd}
-
-[[]{.i .i-mdi-eye-outline}[Editors see them first; **Visible to viewers** shows them to every reader.]{}]{.pt}
-
-[[]{.i .i-mdi-comment-text-multiple-outline}[Each annotation has its own discussion thread.]{}]{.pt}
-
-:::
-
-:::
-
-[Screenshot: Depictio documentation, comments and annotations guide; outlines and numbers added.]{.t-cap style="margin-top:4px;"}
-
-::: notes
-[1:00] As a designer you can also draw on a chart, from the Annotate panel. Four kinds, all on this one scatter plot from the documentation: one, a range, the band where the species overlap in body mass; two, a line, a threshold on flipper length; three, a note pointing at the lightest bird; four, a group of points drawn with the lasso, the heaviest Gentoo. Each annotation has a label, a colour, and its own discussion thread. It stays with the editors until you switch on Visible to viewers: then every reader sees it on the chart. Try it on your copy in the exercise: put one annotation on a figure.
+[1:30] Talking about a figure, on the figure. Sample QC tab, the bar chart of the genome covered per sample. Hover it, the comment icon: a thread on that figure. The comment keeps the filters and the selection you had, so the reader sees what you saw. Then Annotate: four tools, ranges, lines, notes and groups of points; here a note on the bar of SAMPLE2_PE, the lowest breadth at 10x. Comments and notes work on figures and tables; not on cards or the genome browser. Readers can comment; an editor decides whether the notes are visible to viewers. [Workshop server: DEPICTIO_COMMENTS_VIEWERS_CAN_COMMENT is true.]
 :::
 
 ## Dashboard [versions]{.acc} {.port pill="Editors" pill-icon="mdi-history"}
 
 ::: co
 ::: {.big}
-![](assets/shots/collab_compare.jpg){.frame .nobar label="Component history: an earlier version beside the current one, with Restore this component"}
+![](assets/shots/day2/ep3vr_3_history.jpg){.frame .nobar label="Component history in Compare mode: the version saved before on the left, the current component on the right"}
 :::
 
 ::: side4
@@ -129,10 +90,30 @@
 :::
 :::
 
-[Screenshots: Depictio documentation, versioning guide.]{.t-cap style="margin-top:4px;"}
+[Screenshots: your viralrecon dashboard (left); Depictio documentation, versioning guide (right).]{.t-cap style="margin-top:4px;"}
 
 ::: notes
 [1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure, save, then open its History and compare it with the previous version; restoring it is possible too.
+:::
+
+## Share [the project]{.acc} {.wide pill="Owners" pill-icon="mdi-account-multiple-outline"}
+
+::: {.cols .bigside widths="1.4fr 1fr"}
+
+![](assets/shots/day2/ep3vr_4_share.jpg){.frame .nobar style="width:100%;height:auto;" label="The Permissions page of your project: the Private switch, the members with their roles, the groups"}
+
+::: {.list .side}
+- [Public or Private]{icon=mdi-earth} **Public**: any signed-in user can open it. **Private**: only the listed members.
+- [Members, with a role]{icon=mdi-account-key-outline} **Owner**, **Editor**, **Viewer**: viewers can only look.
+- [Groups]{icon=mdi-account-group-outline} The same, for a whole group at once.
+:::
+
+:::
+
+[Screenshot: your project, Permissions. The dashboards follow the project.]{.t-cap}
+
+::: notes
+[0:45] A dashboard belongs to a project, and the project decides who sees it. On the project page, Permissions. Public or private. Then members, one by one, each with a role: owner, editor, viewer. Viewers can only look; editors can change the dashboards. Groups work the same way, for a lab or a consortium. In the hands-on, add the person next to you as a viewer.
 :::
 
 ## Without [a server]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
@@ -140,11 +121,11 @@
 ::: {.cols .bigside .exp widths="1.6fr 1fr"}
 ::: {.r-stack .stk}
 ::: {.stk-1}
-![](assets/shots/v124/export_menu.jpg){.frame .shot height=330}
+![](assets/shots/day2/ep3vr_5_export.jpg){.frame .shot height=330}
 :::
 
 ::: {.stk-2 .fragment fragment-index=1}
-![](assets/shots/v124/export_tiers.jpg){.frame .shot height=330}
+![](assets/shots/day2/ep3vr_5_dialog.jpg){.frame .shot height=330}
 :::
 
 ::: {.stk-3 .fragment fragment-index=2}
@@ -161,7 +142,7 @@
 :::
 
 ::: {.list .side .steps .annside}
-- [Live 81 · Frozen 6 · Omitted 1]{icon=mdi-view-dashboard-outline} What the export keeps interactive, what it freezes
+- [Live 122 · Frozen 3 · Omitted 1]{icon=mdi-view-dashboard-outline} What the export keeps interactive, what it freezes
 - [Opened from disk]{icon=mdi-wifi-off} No server, no network
 :::
 :::
@@ -172,41 +153,46 @@
 
 [2:00] [LIVE DEMO: dashboard, gear, Dashboard settings, Export, on your own copy, then Dashboard only. The three screens are here as a backup. Only Dashboard only was run and checked; the report formats are shown as offered.] You have edited your copy; now, how do you hand it to someone who has no account, or no server? Dashboard settings, Export. Every format uses the filters you have right now. Four formats. Report, as HTML or PDF: the dashboard written up as a document, with a cover and text around the figures. Report plus dashboard: one HTML file to send, with the rendered report and the whole interactive dashboard one click away. Dashboard only, serverless: the interactive dashboard alone, as one HTML file that opens without a server. And a Quarto notebook, a .qmd: the report's source, to render and keep working in yourself. The workshop server has the static export and the notebook export switched on; both are off by default in 1.24.0.
 
-[CLICK 1] Dashboard only first lists what it can keep. Live: 81 components are redrawn in the browser. Frozen: 6 are computed at the filters you have now, and keep that view if a reader changes the filters. Omitted: 1 is left out. For some figures, group comparisons and the PCA, PCoA and t-SNE plots, an optional in-browser Python add-on keeps them interactive; without it they keep their export-time snapshot.
+[CLICK 1] Dashboard only first lists what it can keep, on your viralrecon dashboard: 122 of 126 tiles stay Live, redrawn in the browser. Frozen: 3 are computed at the filters you have now, and keep that view if a reader changes the filters. Omitted: 1 is left out. The dialog also lists the tables the file carries, and an upper bound for its size, about 55 megabytes here: anyone you send it to can read that data, with no sign-in.
 
-[CLICK 2] The result is one HTML file, 16 megabytes for the ampliseq dashboard. We opened it from disk with every network request blocked: 0 requests, 0 errors. The tabs, the filter panel, the cards and the figures work; a frozen figure carries a Frozen badge. It is offered to whoever may export the dashboard.
+[CLICK 2] The result is one HTML file. Here, the ampliseq dashboard, 16 megabytes, opened from disk with every network request blocked: 0 requests, 0 errors. The tabs, the filter panel, the cards and the figures work; a frozen figure carries a Frozen badge.
 :::
 
-## [Hands-on 3:]{.acc} collaborate on your ampliseq dashboard {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
+## [Hands-on 3:]{.acc} work on your viralrecon dashboard {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
 
-[[]{.i .i-mdi-folder-outline}On your copy from yesterday, or a new one: Dashboards › nf-core/ampliseq › Duplicate]{.live}
+[[]{.i .i-mdi-folder-outline}Your project from episode 2: Projects › yourname-viralrecon]{.live}
 
-::: {.cols .hands widths="1fr 1.05fr"}
+::: {.cols .hands widths="1fr 1fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-tag-outline" title="Label"}
-**Metadata** mode: label three samples, colour a figure by your label.
+Sample sheet + link; **Metadata**: `batch`; **Analysis**: colour by it.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-comment-text-multiple-outline" title="Comment, annotate"}
-A **comment** on a figure; one **annotation**: **Annotate** in the figure's action bar.
+On **Genome covered per sample**: a comment, a **Note**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-history" title="Versions"}
-A component's menu, **History**: compare with the previous version.
+::: {.card .hstep num="3" icon="mdi-history" title="Edit, save, compare"}
+A new title, **Save**; **History**, **Compare**.
 :::
 
-::: {.card .hstep num="4" icon="mdi-tray-arrow-down" title="Export"}
-Gear, **Dashboard settings**, **Export**, **Dashboard only**: open the file offline.
-:::
 :::
 
-![](assets/shots/v124/export_menu.jpg){.frame height=338}
+::: {.stack .steps}
+::: {.card .hstep num="4" icon="mdi-account-multiple-outline" title="Share"}
+**Permissions**: your neighbour as **Viewer**.
+:::
+
+::: {.card .hstep num="5" icon="mdi-tray-arrow-down" title="Export"}
+Gear, **Export**, **Dashboard only**.
+:::
+:::
 :::
 
 ::: {.yourturn}
 [[]{.i .i-mdi-hand-pointing-right}Your turn · 15 min]{.yt-h}
 
-[Training material › Depictio from the command line › 3. Collaborate and export]{.yt-where}
+[Training material › Depictio from the command line › 3. Work on your dashboard, together]{.yt-where}
 
 [depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export]{.yt-url}
 
@@ -216,5 +202,5 @@ Gear, **Dashboard settings**, **Export**, **Dashboard only**: open the file offl
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]
 
-[15:00] Fifteen minutes, until about 11:32. Work on your own copy of the ampliseq dashboard from yesterday; if you have none, duplicate nf-core/ampliseq from the Dashboards page. Four steps, in any order: label samples in Metadata mode, a comment and an annotation, a look at a component's history, and the export. The export builds one HTML file: open it with the network off, the filters still work.
+[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Five steps, in order. One: download samplesheet.csv, add it on the project page and link it on sample; then on the dashboard, Metadata, a column batch, run1 run1 run2, and Analysis, colour by batch: look at Coverage & Depth. Two: on Sample QC, a comment and a note on the bar chart. Three: Edit, change the chart title, Save; then History and Compare. Four: Permissions, add your neighbour as a viewer. Five: Export, Dashboard only: read the dialog. Step 1 is the longest; go on to step 2 after eight minutes if you are stuck.
 :::
