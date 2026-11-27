@@ -4,52 +4,6 @@
 [0:10] Episode 3, back in the browser, on the viralrecon dashboard you created in episode 2. You own it: you can label, comment, edit, share and export it.
 :::
 
-## [Metadata]{.acc} mode: label your samples {.port .m-meta pill="Readers too" pill-icon="mdi-account-eye-outline"}
-
-[[]{.i .i-ph-lightbulb-light}[Read-only? **Add your own labels** and compare by them. **The project and its data do not change.**]{}]{.why}
-
-::: meta-ed2
-
-::: mtwrap
-
-[[[]{.i .i-mdi-lock-outline}from the project, read-only]{.lgp}[[]{.i .i-mdi-pencil-outline}yours]{.lgy}]{.lgs}
-
-::: {.mt title="samplesheet" icon="mdi-table-eye" key="sample"}
-| sample | layout | batch |
-|---|---|---|
-| SAMPLE1_PE | paired | run1 |
-| SAMPLE2_PE | paired | run1 |
-| SAMPLE3_SE | single | run2 |
-:::
-
-:::
-
-::: steps3
-
-::: stp
-[1]{.no}[[Add a sample sheet]{.nm}[Project page: upload `samplesheet.csv`, link it on `sample`]{.ds}]{}
-:::
-
-::: stp
-[2]{.no}[[**Metadata**: add a label column]{.nm}[`batch`: run1, run1, run2]{.ds}]{}
-:::
-
-::: {.stp .ana}
-[3]{.no}[[Colour by it in **Analysis**]{.nm}[Coverage & Depth: run1 against run2]{.ds}]{}
-:::
-
-::: keep
-[]{.i .i-mdi-eye-lock-outline}[**Only you see your labels.** An editor can share a label column with every reader.]{}
-:::
-
-:::
-
-:::
-
-::: notes
-[2:15] Metadata mode: your own labels, beside the samples. Sometimes you know the groups from outside the data: here, say the three samples were sequenced in two runs, the first two in run1, the third in run2. The data does not say so. The Metadata panel needs a small table of samples, linked to the run's tables, and the viralrecon template has none: so first, on the project page, you upload samplesheet.csv from the lesson page and link it to the run on the sample column. Then on the dashboard, Metadata, add a column, batch, and type the three labels. In Analysis, colour the figures by batch: the two depth plots of Coverage & Depth split into run1 and run2. Not every figure takes the groups: only those whose data carries the sample. The real tables do not change, and the labels live on your account: a colleague does not see them.
-:::
-
 ## Comment and [annotate]{.acc} {.wide pill="On a figure" pill-icon="mdi-comment-text-multiple-outline"}
 
 ![](assets/shots/day2/ep3vr_2_comment.jpg){.frame .nobar style="width:100%;height:auto;" label="The bar chart Genome covered per sample, with its note on SAMPLE2_PE, and the Comments panel with the comment"}
@@ -162,31 +116,26 @@
 
 [[]{.i .i-mdi-folder-outline}Your project from episode 2: Projects › yourname-viralrecon]{.live}
 
-::: {.cols .hands widths="1fr 1fr"}
+::: {.cols .hands widths="1fr 1.05fr"}
 ::: {.stack .steps}
-::: {.card .hstep num="1" icon="mdi-tag-outline" title="Label"}
-Sample sheet + link; **Metadata**: `batch`; **Analysis**: colour by it.
-:::
-
-::: {.card .hstep num="2" icon="mdi-comment-text-multiple-outline" title="Comment, annotate"}
+::: {.card .hstep num="1" icon="mdi-comment-text-multiple-outline" title="Comment, annotate"}
 On **Genome covered per sample**: a comment, a **Note**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-history" title="Edit, save, compare"}
+::: {.card .hstep num="2" icon="mdi-history" title="Edit, save, compare"}
 A new title, **Save**; **History**, **Compare**.
 :::
 
-:::
-
-::: {.stack .steps}
-::: {.card .hstep num="4" icon="mdi-account-multiple-outline" title="Share"}
+::: {.card .hstep num="3" icon="mdi-account-multiple-outline" title="Share"}
 **Permissions**: your neighbour as **Viewer**.
 :::
 
-::: {.card .hstep num="5" icon="mdi-tray-arrow-down" title="Export"}
+::: {.card .hstep num="4" icon="mdi-tray-arrow-down" title="Export"}
 Gear, **Export**, **Dashboard only**.
 :::
 :::
+
+![](assets/shots/day2/ep3vr_3_history.jpg){.frame}
 :::
 
 ::: {.yourturn}
@@ -202,5 +151,54 @@ Gear, **Export**, **Dashboard only**.
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]
 
-[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Five steps, in order. One: download samplesheet.csv, add it on the project page and link it on sample; then on the dashboard, Metadata, a column batch, run1 run1 run2, and Analysis, colour by batch: look at Coverage & Depth. Two: on Sample QC, a comment and a note on the bar chart. Three: Edit, change the chart title, Save; then History and Compare. Four: Permissions, add your neighbour as a viewer. Five: Export, Dashboard only: read the dialog. Step 1 is the longest; go on to step 2 after eight minutes if you are stuck.
+[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Four steps, in order. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, change that chart's title, Save; then History and Compare. Three: Permissions, add your neighbour as a viewer. Four: Export, Dashboard only: read the dialog. Done early? The Bonus: Metadata mode on your Day 1 ampliseq copy.
 :::
+## Bonus: [Metadata]{.acc} mode, on your ampliseq copy {.port .m-meta pill="Bonus · Day 1 copy" pill-icon="mdi-account-eye-outline"}
+
+[[]{.i .i-ph-lightbulb-light}[ampliseq **publishes its sample metadata**: label it, compare by it. viralrecon publishes none. **The data does not change.**]{}]{.why}
+
+::: meta-ed2
+
+::: mtwrap
+
+[[[]{.i .i-mdi-lock-outline}from the project, read-only]{.lgp}[[]{.i .i-mdi-pencil-outline}yours]{.lgy}]{.lgs}
+
+::: {.mt title="metadata" icon="mdi-table-eye" key="sample"}
+| sample | habitat | my_group |
+|---|---|---|
+| SRR10070130 | Riverwater | water |
+| SRR10070132 | Groundwater | water |
+| SRR10070141 | Groundwater | water |
+| SRR10070149 | Sediment | solid |
+| SRR10070151 | Sediment | solid |
+| SRR10102392 | Soil | solid |
+:::
+
+:::
+
+::: steps3
+
+::: stp
+[1]{.no}[[Open **Metadata**]{.nm}[In the bottom bar, beside the dashboard]{.ds}]{}
+:::
+
+::: stp
+[2]{.no}[[Add a label column]{.nm}[Type one per sample, or paste a column]{.ds}]{}
+:::
+
+::: {.stp .ana}
+[3]{.no}[[Compare by it in **Analysis**]{.nm}[Colour figures, split cards: water vs solid]{.ds}]{}
+:::
+
+::: keep
+[]{.i .i-mdi-eye-lock-outline}[**Only you see your labels.** An editor can share a label column with every reader.]{}
+:::
+
+:::
+
+:::
+
+::: notes
+[1:00] [Bonus, for those who finish early.] Metadata mode needs a sample table the pipeline published. nf-core/ampliseq writes its sample sheet and its metadata in input/, so your Day 1 ampliseq copy has one; viralrecon publishes none, which is why it is not in today's hands-on. On the ampliseq copy: Metadata, add a column of your own, type a label per sample, and in Analysis colour the figures by it. Only you see your labels, and the project and its data do not change. The steps are the Bonus at the end of the lesson page.
+:::
+
