@@ -32,7 +32,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-5fb3ceb6846d4abf3f46c25f47eb49e7.css">
+  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-35a8b8d379a9698a66c41f10c2bb196b.css">
   <link href="day2_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -843,8 +843,8 @@ write in the <strong>chat</strong>.</span></p>
 <span class="rl">Ingests a run folder from the terminal</span>
 <div class="sits">
 <span class="sk">Your situation</span>
-<span class="sit"><span class="i i-mdi-folder-play-outline"></span><span>The results folder of <strong>nf-core/ampliseq</strong>: <strong>megatest/</strong>, where it sits</span></span>
-<span class="sit"><span class="i i-mdi-dna"></span><span><strong>12 samples</strong> from soil, sediment and water — the run of <strong>Day 1, episode 3</strong></span></span>
+<span class="sit"><span class="i i-mdi-folder-play-outline"></span><span>The results folder of <strong>nf-core/viralrecon 3.0.0</strong>, on your laptop</span></span>
+<span class="sit"><span class="i i-mdi-virus-outline"></span><span><strong>3 SARS-CoV-2 samples</strong>: coverage, variants, lineages</span></span>
 </div>
 </div>
 <div class="rcol want">
@@ -854,20 +854,20 @@ write in the <strong>chat</strong>.</span></p>
 <div class="rcol will">
 <span class="k">You will</span>
 <div class="s2">
-<span class="no">1</span><span class="si"><span class="i i-mdi-clipboard-check-outline"></span></span><span class="tx"><span class="a">Dry run</span><span class="w">the template found from the run</span></span>
+<span class="no">1</span><span class="si"><span class="i i-mdi-book-search-outline"></span></span><span class="tx"><span class="a">Ask the catalog</span><span class="w">what Depictio reads of one tool</span></span>
 </div>
 <div class="s2">
-<span class="no">2</span><span class="si"><span class="i i-mdi-tune-variant"></span></span><span class="tx"><span class="a">Set one variable</span><span class="w"><code>GROUP_COL=habitat</code></span></span>
+<span class="no">2</span><span class="si"><span class="i i-mdi-clipboard-check-outline"></span></span><span class="tx"><span class="a">Dry run</span><span class="w">the template found from the run</span></span>
 </div>
 <div class="s2">
-<span class="no">3</span><span class="si"><span class="i i-mdi-database-import-outline"></span></span><span class="tx"><span class="a">Ingest</span><span class="w">25 data collections, a 7-tab dashboard</span></span>
+<span class="no">3</span><span class="si"><span class="i i-mdi-database-import-outline"></span></span><span class="tx"><span class="a">Ingest</span><span class="w">15 data collections, an 8-tab dashboard</span></span>
 </div>
 </div>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">17</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described your tables yourself, in the builder. For a pipeline Depictio knows, a template writes it: the CLI recognises the pipeline and its version from the results folder, and brings the data collections, the links and the dashboards with it. You dry-run first, correct one variable, and ingest. The project you get is the one from Day 1, episode 3, built from your laptop.</p>
+<p>[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described your tables yourself, in the builder. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboard with it. The run is nf-core/viralrecon 3.0.0: SARS-CoV-2 genomes from amplicon reads, three samples. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -880,42 +880,33 @@ write in the <strong>chat</strong>.</span></p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="the-run-an-nf-core-megatest" class="slide level2 wide p4">
-<h2>The run: <span class="acc">an nf-core megatest</span></h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-play-outline"></span>Episode 2</span><div class="head"><div class="t-h1">The run: <span class="acc">an nf-core megatest</span></div></div>
-<p><span class="lj-lead mglead"><img data-src="assets/logos/nf-core-icon.svg" style="height:28px;width:auto;vertical-align:middle;"> The <strong>ampliseq 2.18.0 megatest</strong>: the <strong>same run as yesterday</strong>, now as a <strong>folder</strong>.</span></p>
-<div class="cols mega2 grid" style="grid-template-columns:1fr 44px 1fr;">
-<div class="card mfull c-gray">
-<div class="row between"><span class="ct md"><span class="i i-mdi-cloud-outline"></span></span></div><div class="t-h3">The full results</div>
-<div class="cbody">
-<p><span class="sz">13 folders · 3,557 files · 487 MB</span></p>
-<p><span class="k"><code>pipeline_info/</code></span> <span class="k"><code>input/</code></span> <span class="k"><code>multiqc/</code></span> <span class="k"><code>qiime2/</code></span> <span class="k"><code>overall_summary.tsv</code></span> <span class="o"><code>barrnap/</code></span> <span class="o"><code>cutadapt/</code></span> <span class="o"><code>dada2/</code></span> <span class="o"><code>fastqc/</code></span> <span class="o"><code>phyloseq/</code></span> <span class="o"><code>picrust/</code></span> <span class="o"><code>pplace/</code></span> <span class="o"><code>summary_report/</code></span> <span class="o"><code>treesummarizedexperiment/</code></span></p>
-<p><span class="lg"><span class="sw k"></span>read by the template</span> <span class="lg"><span class="sw o"></span>not read: left out</span></p>
+<section id="ask-the-catalog" class="slide level2 wide p4">
+<h2>Ask the <span class="acc">catalog</span></h2>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><div class="head"><div class="t-h1">Ask the <span class="acc">catalog</span></div></div>
+<div class="cols grid" style="grid-template-columns:1.35fr 1fr;">
+<div class="frame bar term"><div class="code console ann" data-id="term" style="font-size:13.5px;line-height:1.5;padding:12px 18px;"><div><span class="ln cmd"><span class="p">$</span> depictio catalog info pangolin</span><span class="ln out">Pangolin  (pangolin)</span><span class="ln out">  Assigns SARS-CoV-2 genomes to global outbreak lineages.</span><span class="ln dim">  …</span><span class="ln out">  ── pangolin_report</span><span class="ln out">     Per-sample PANGO lineage report.</span><span class="ln g1 out gh"><span class="gn">1</span>     find:    {'filename': '*.pangolin.csv', …}</span><span class="ln g2 out gh"><span class="gn">2</span>     recipe:  pangolin/pangolin_lineages.py</span><span class="ln g3 out gh"><span class="gn">3</span>     render:  figure</span><span class="ln g3 out">     render:  table</span><span class="ln g3 out">     render:  card</span></div></div></div>
+<div class="list side col">
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-file-search-outline"></span></span><span class="txt"><span class="ttl">1 · find</span><span class="sub">The file Depictio looks for in a run: one
+<strong><code>*.pangolin.csv</code></strong> per sample.</span></span>
 </div>
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-script-text-outline"></span></span><span class="txt"><span class="ttl">2 · recipe</span><span class="sub">The script that turns those files into <strong>one table</strong>.</span></span>
 </div>
-<p><span class="arw"><span class="i i-mdi-arrow-right"></span></span></p>
-<div class="card mzip c-p4">
-<div class="row between"><span class="ct md"><span class="i i-mdi-package-variant-closed"></span></span></div><div class="t-h3">megatest.zip</div>
-<div class="cbody">
-<p><span class="sz">37 files · 1.4 MB</span></p>
-<ul>
-<li><span class="f"><code>pipeline_info/</code></span> the pipeline and its version</li>
-<li><span class="f"><code>input/</code></span> the samplesheet and metadata tables</li>
-<li><span class="f"><code>multiqc/</code></span> the multiqc_data table</li>
-<li><span class="f"><code>overall_summary.tsv</code></span> the read_tracking table</li>
-<li><span class="f"><code>qiime2/</code></span> taxonomy, diversity, tree: most other tables</li>
-</ul>
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · render</span><span class="sub">The components it can draw: <strong>figure, table, card</strong>.</span></span>
 </div>
 </div>
 </div>
 <div class="message">
-<span class="i i-mdi-check-circle-outline"></span>
-<p>Everything the template reads is in the zip: the <strong>same tables as yesterday</strong>.</p>
+<span class="i i-mdi-puzzle-outline"></span>
+<p>A <strong>template</strong> is a set of such outputs, one per tool of the pipeline.</p>
 </div>
+<p><span class="t-cap">Real output, shortened: … marks the lines left out. The connection was checked with <code>depictio config check</code>.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">18</span></span></div>
 </div>
 <aside class="notes">
-<p>[2:00] The run of episode 2 is the one you used yesterday, in episode 3 of the browser course: the nf-core/ampliseq 2.18.0 megatest, 12 samples of soil, sediment and water. A megatest is the run nf-core makes for each release of a pipeline, on a full-size dataset, with public results. Yesterday the server read it straight from its public storage. Today you have it as a folder. [CLICK] Is it the whole run? No.&nbsp;The full results have 13 folders, 3,557 files, 487 megabytes: trimming, denoising, FastQC, PICRUSt, placement, reports. The Depictio template reads only five parts of it: pipeline_info, to recognise the pipeline and its version; input, the sample sheet and the metadata; multiqc, the MultiQC data; overall_summary.tsv, the reads kept per sample; and qiime2, which gives most of the other tables. megatest.zip holds just those: 37 files, 1.4 megabytes. Nothing the template reads is missing, so you get the same tables as yesterday. The commands to get it are in the hands-on.</p>
+<p>[1:30] Before the run, one small command. You checked the connection with config check a moment ago. Now ask the CLI what it knows about one tool of viralrecon, Pangolin, which names the lineage of each genome. [CLICK] find: the file Depictio looks for in a run, one pangolin.csv per sample. recipe: the script that turns those files into one table. render: the components it can draw from that table, a figure, a table, cards. A template is a set of such outputs, one per tool of the pipeline: viralrecon has 22 tools. Try nextclade or mosdepth the same way.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -931,19 +922,19 @@ write in the <strong>chat</strong>.</span></p>
 <section id="the-cli-recognises-the-run" class="slide level2 wide p4">
 <h2>The CLI <span class="acc">recognises the run</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><div class="head"><div class="t-h1">The CLI <span class="acc">recognises the run</span></div></div>
-<div class="frame bar term"><div class="code console ann" data-id="term" style="font-size:11.8px;line-height:1.36;padding:6px 14px;"><div><span class="ln cmd"><span class="p">$</span> depictio ingest megatest/ <span class="s">--project</span> yourname-ampliseq <span class="hi">--dry-run</span></span><span class="ln g1 info gh fragment" data-fragment-index="1"><span class="gn">1</span>• Detected nf-core/ampliseq 2.18.0 (nextflow, 20 tool(s))</span><span class="ln g1 ok fragment" data-fragment-index="1">✓ Auto-selected template: nf-core/ampliseq/2.18.0</span><span class="ln dim">…</span><span class="ln g2 tbl gh fragment" data-fragment-index="2"><span class="gn">2</span>│ GROUP_COL         │ <span class="hi">name</span>                                                 │</span><span class="ln dim">…</span><span class="ln warn">! Sources not found under this data root:</span><span class="ln g3 warn gh fragment" data-fragment-index="3"><span class="gn">3</span>! ancombc_results: qiime2/ancombc/differentials/Category-<span class="hi">name</span>-level-3/lfc_slice*.csv, …</span><span class="ln g3 warn fragment" data-fragment-index="3">! ma_canonical: collection 'ancombc_results'</span><span class="ln g4 warn gh fragment" data-fragment-index="4"><span class="gn">4</span>! sidle_reconstructed: sidle/reconstructed/reconstructed_merged.tsv</span><span class="ln g4 warn fragment" data-fragment-index="4">! sidle_reconstruction_qc: sidle/DB/3_reconstructed/reconstruction_summary/metadata.tsv</span><span class="ln warn">! 21 data collection(s) will ingest, 0 empty, 4 missing sources</span><span class="ln ok">✓ Dry run complete (8/8 steps): the configuration is valid, and nothing was changed.</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> depictio ingest megatest/ --project yourname-ampliseq --dry-run <span class="s">--var</span> <span class="hi">GROUP_COL=habitat</span></span><span class="ln g5 warn gh fragment" data-fragment-index="5"><span class="gn">5</span>! 23 data collection(s) will ingest, 0 empty, 2 missing sources</span></div></div></div>
+<div class="frame bar term"><div class="code console ann" data-id="term" style="font-size:11.6px;line-height:1.34;padding:6px 14px;"><div><span class="ln cmd"><span class="p">$</span> depictio ingest viralrecon/ <span class="s">--project</span> yourname-viralrecon <span class="hi">--dry-run</span></span><span class="ln g1 info gh fragment" data-fragment-index="1"><span class="gn">1</span>• Detected nf-core/viralrecon 3.0.0 (nextflow, 22 tool(s))</span><span class="ln g1 ok fragment" data-fragment-index="1">✓ Auto-selected template: nf-core/viralrecon/3.0.0</span><span class="ln dim">…</span><span class="ln g2 tbl gh fragment" data-fragment-index="2"><span class="gn">2</span>│ GROUP_COL         │ __no_group__ │</span><span class="ln g2 tbl fragment" data-fragment-index="2">│ METADATA_ID_COL   │ sample       │</span><span class="ln dim">…</span><span class="ln tbl">│ Data collection                  │ Kind   │ Mode      │ Files │ Status │</span><span class="ln g3 tbl gh fragment" data-fragment-index="3"><span class="gn">3</span>│ multiqc_data                     │ scan   │ recursive │ 1     │ ok     │</span><span class="ln g3 tbl fragment" data-fragment-index="3">│ tracks                           │ recipe │ -         │ 2     │ ok     │</span><span class="ln g3 tbl fragment" data-fragment-index="3">│ pangolin_lineages                │ recipe │ -         │ 3     │ ok     │</span><span class="ln g3 tbl fragment" data-fragment-index="3">│ nextclade_results                │ recipe │ -         │ 3     │ ok     │</span><span class="ln g3 tbl fragment" data-fragment-index="3">│ mosdepth_genome_coverage         │ scan   │ recursive │ 1     │ ok     │</span><span class="ln dim">…</span><span class="ln g4 ok gh fragment" data-fragment-index="4"><span class="gn">4</span>✓ 15 data collection(s) will ingest, 0 empty, 0 missing sources</span><span class="ln dim">…</span><span class="ln g5 ok gh fragment" data-fragment-index="5"><span class="gn">5</span>✓ Dry run complete (8/8 steps): the configuration is valid, and nothing was changed.</span></div></div></div>
 <div class="pts3 ptsg tight5" style="grid-template-columns:repeat(5,1fr);">
 <p><span class="pt fragment" data-fragment-index="1"><span class="n">1</span><span><span class="t">Pipeline found</span><span class="d">the template of that version is picked</span></span></span></p>
-<p><span class="pt fragment" data-fragment-index="2"><span class="n">2</span><span><span class="t">GROUP_COL guessed</span><span class="d"><code>name</code>: one per sample; the run compares <strong>habitats</strong></span></span></span></p>
-<p><span class="pt fragment" data-fragment-index="3"><span class="n">3</span><span><span class="t">2 missing: the guess</span><span class="d">ANCOM-BC folders are named by <strong>habitat</strong></span></span></span></p>
-<p><span class="pt fragment" data-fragment-index="4"><span class="n">4</span><span><span class="t">2 missing: optional</span><span class="d">SIDLE: multi-region runs only</span></span></span></p>
-<p><span class="pt fragment" data-fragment-index="5"><span class="n">5</span><span><span class="t">Fix the guess</span><span class="d"><code>GROUP_COL=habitat</code>: the 2 optional left</span></span></span></p>
+<p><span class="pt fragment" data-fragment-index="2"><span class="n">2</span><span><span class="t">Variables</span><span class="d">no groups to compare: nothing to set</span></span></span></p>
+<p><span class="pt fragment" data-fragment-index="3"><span class="n">3</span><span><span class="t">One line per table</span><span class="d"><code>scan</code> reads a file, <code>recipe</code> computes one</span></span></span></p>
+<p><span class="pt fragment" data-fragment-index="4"><span class="n">4</span><span><span class="t">The verdict</span><span class="d">15 tables, none missing</span></span></span></p>
+<p><span class="pt fragment" data-fragment-index="5"><span class="n">5</span><span><span class="t">Nothing sent</span><span class="d">the same 8 steps, checked only</span></span></span></p>
 </div>
-<p><span class="t-cap">Real output, shortened: … marks the lines left out.</span></p>
+<p><span class="t-cap">Real output, shortened: … marks the lines left out. The lesson page shows it in full.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">19</span></span></div>
 </div>
 <aside class="notes">
-<p>[2:00] The dry run, read from the top; the output is shortened, the dots stand for the lines left out. [CLICK] Band 1: the CLI detected nf-core/ampliseq 2.18.0, it read pipeline_info, and auto-selected the template of that version: that is the project file, written once for every run of the version. [CLICK] Band 2, one of the template variables: GROUP_COL is the column of the sample metadata used to compare groups of samples. The CLI guessed name, the name of each sample: a group of one sample each. This run compares habitats. [CLICK] Band 3: so two tables find no file. ancombc_results looks for the differential abundance results in a folder named after the group column, Category-name; the run has Category-habitat. ma_canonical is computed from ancombc_results, so it is missing too. [CLICK] Band 4: two more are missing for a different reason. The SIDLE tables only exist for multi-region runs, which reconstruct one profile from several amplified regions. This run has one region, so there is nothing to find; the template marks them optional, and the ingest skips them with a message. [CLICK] Band 5: fix the guess with –var GROUP_COL=habitat, and the dry run says 23 will ingest, 2 missing: only the two optional SIDLE tables are left. That is challenge 2.1 of the lesson. Nothing was sent: the dry run checks the same steps and writes nothing.</p>
+<p>[2:00] The dry run, read from the top; the output is shortened here, the lesson page shows all of it. [CLICK] Band 1: the CLI read pipeline_info, detected nf-core/viralrecon 3.0.0, and picked the template of that version: that is the project file, written once for every run of the version. [CLICK] Band 2: the template variables, blanks the run fills in. This run has no groups of samples to compare, so GROUP_COL reads no_group, and there is nothing to set. [CLICK] Band 3: one line per table of the template, with the number of files it found. A scan reads a file as it is; a recipe computes a table from files of the run. pangolin_lineages is the Pangolin output you just asked the catalog about: three files, one per sample. [CLICK] Band 4: 15 tables will be written, none empty, none missing. [CLICK] Band 5: nothing was sent. The dry run checks the same eight steps as the ingestion and writes nothing.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -962,25 +953,31 @@ write in the <strong>chat</strong>.</span></p>
 <div class="cols hands grid" style="grid-template-columns:0.9fr 1.4fr;">
 <div class="stack steps col">
 <div class="card hstep fragment">
-<div class="row between"><span class="ct md"><span class="i i-mdi-folder-outline"></span></span><span class="cnum">1</span></div><div class="t-h3">Get the run</div>
+<div class="row between"><span class="ct md"><span class="i i-mdi-book-search-outline"></span></span><span class="cnum">1</span></div><div class="t-h3">Ask the catalog</div>
 <div class="cbody">
-<p><strong>megatest.zip</strong> from the lesson page, into <code>~/depictio-workshop</code>.</p>
+<p><code>depictio catalog info pangolin</code></p>
 </div>
 </div>
 <div class="card hstep fragment">
-<div class="row between"><span class="ct md"><span class="i i-mdi-check-circle"></span></span><span class="cnum">2</span></div><div class="t-h3">Dry run</div>
+<div class="row between"><span class="ct md"><span class="i i-mdi-folder-outline"></span></span><span class="cnum">2</span></div><div class="t-h3">Get the run</div>
+<div class="cbody">
+<p><strong>viralrecon.zip</strong> from the lesson page, into <code>~/depictio-workshop</code>.</p>
+</div>
+</div>
+<div class="card hstep fragment">
+<div class="row between"><span class="ct md"><span class="i i-mdi-check-circle"></span></span><span class="cnum">3</span></div><div class="t-h3">Dry run</div>
 <div class="cbody">
 <p>Template found from the run. <strong>Nothing sent.</strong> Always pass <code>--project</code>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
-<div class="row between"><span class="ct md"><span class="i i-mdi-database-import-outline"></span></span><span class="cnum">3</span></div><div class="t-h3">Ingest</div>
+<div class="row between"><span class="ct md"><span class="i i-mdi-database-import-outline"></span></span><span class="cnum">4</span></div><div class="t-h3">Ingest</div>
 <div class="cbody">
-<p>With <code>--var GROUP_COL=habitat</code>. Then open the <strong>nf-core/ampliseq</strong> dashboard.</p>
+<p>With <code>--rich-tables</code>. Then open the <strong>nf-core/viralrecon</strong> dashboard.</p>
 </div>
 </div>
 </div>
-<div class="frame bar term"><div class="code console" data-id="term" style="font-size:13px;line-height:1.4;padding:10px 16px;"><div><span class="ln cmd"><span class="p">$</span> mv ~/Downloads/megatest.zip ~/depictio-workshop/</span><span class="ln cmd"><span class="p">$</span> cd ~/depictio-workshop</span><span class="ln cmd"><span class="p">$</span> unzip megatest.zip</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> depictio ingest megatest/ \</span><span class="ln cmd">    <span class="s">--project</span> yourname-ampliseq \</span><span class="ln cmd">    <span class="hi">--dry-run</span></span><span class="ln warn">! 21 data collection(s) will ingest, 0 empty, 4 missing sources</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> depictio ingest megatest/ \</span><span class="ln cmd">    <span class="s">--var</span> <span class="hi">GROUP_COL=habitat</span> \</span><span class="ln cmd">    <span class="s">--project</span> yourname-ampliseq</span><span class="ln ok">✓ Ingestion completed successfully! (8/8 steps)</span></div></div></div>
+<div class="frame bar term"><div class="code console" data-id="term" style="font-size:13px;line-height:1.4;padding:10px 16px;"><div><span class="ln cmd"><span class="p">$</span> depictio catalog info pangolin</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> mv ~/Downloads/viralrecon.zip ~/depictio-workshop/</span><span class="ln cmd"><span class="p">$</span> cd ~/depictio-workshop</span><span class="ln cmd"><span class="p">$</span> unzip viralrecon.zip</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> depictio ingest viralrecon/ \</span><span class="ln cmd">    <span class="s">--project</span> yourname-viralrecon \</span><span class="ln cmd">    <span class="hi">--dry-run</span></span><span class="ln ok">✓ 15 data collection(s) will ingest, 0 empty, 0 missing sources</span><span class="ln out"></span><span class="ln cmd"><span class="p">$</span> depictio ingest viralrecon/ \</span><span class="ln cmd">    <span class="s">--project</span> yourname-viralrecon \</span><span class="ln cmd">    <span class="hi">--rich-tables</span></span><span class="ln ok">✓ Ingestion completed successfully! (8/8 steps)</span></div></div></div>
 </div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 15 min</span></p>
@@ -992,7 +989,7 @@ write in the <strong>chat</strong>.</span></p>
 </div>
 <aside class="notes">
 <p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]</p>
-<p>[15:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Fifteen minutes, until about 10:58. Download megatest.zip from the lesson page, move it to ~/depictio-workshop and unzip it there: the first three commands. Then the dry run, with a project name of your own: always pass –project, without it the template’s default name is used, Ampliseq Microbial Community Analysis, which is also the name of the server’s demo project. Read the output from the top: the detected version, the variables, GROUP_COL guessed as name, wrong here, then the tables: 21 will ingest, 4 missing. Set the variable: –var GROUP_COL=habitat, and the dry run reads 23 will ingest, 2 missing; the two left are the SIDLE collections, optional, for multi-region runs. Then the same command without –dry-run. Ingestion takes a few minutes; the CLI prints the project and dashboard addresses. Without the variable the ingestion stops at ma_canonical with Data processing failed, so always pass it. The result: the project of Day 1, episode 3, built from your laptop. The detailed steps are in the lesson page linked in the chat.</p>
+<p>[15:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Fifteen minutes, until about 10:58. First the catalog command. Then download viralrecon.zip from the lesson page, 1.3 megabytes, move it to ~/depictio-workshop and unzip it there. Then the dry run, with a project name of your own: always pass –project, without it the template’s default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without –dry-run, with –rich-tables: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1005,31 +1002,31 @@ write in the <strong>chat</strong>.</span></p>
           display:block!important;
       }</style></aside>
 </section>
-<section id="same-project-two-ways-in" class="slide level2 wide p4">
-<h2>Same project, <span class="acc">two ways in</span></h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><div class="head"><div class="t-h1">Same project, <span class="acc">two ways in</span></div></div>
+<section id="your-project-from-your-laptop" class="slide level2 wide p4">
+<h2>Your project, <span class="acc">from your laptop</span></h2>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><div class="head"><div class="t-h1">Your project, <span class="acc">from your laptop</span></div></div>
 <div class="cols bigside grid" style="grid-template-columns:1.5fr 1fr;">
-<div class="frame"><img src="assets/shots/day2/ep4_project.jpg" alt="Your project: the pipeline and its version (1), 25 data collections (2), and the dashboard the template built (3)" style="width:100%;height:auto;"></div>
+<div class="frame"><img src="assets/shots/day2/ep2vr_project.jpg" alt="Your project: nf-core/viralrecon 3.0.0, the run run_1, 15 data collections and the dashboard" style="width:100%;height:auto;"></div>
 <div class="list side col">
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-folder-play-outline"></span></span><span class="txt"><span class="ttl">1 · The pipeline</span><span class="sub"><strong>nf-core/ampliseq 2.18.0</strong>. The run is named
-<strong>megatest</strong>, after the folder.</span></span>
+<span class="thumb sm"><span class="i i-mdi-folder-play-outline"></span></span><span class="txt"><span class="ttl">1 · The pipeline</span><span class="sub"><strong>nf-core/viralrecon 3.0.0</strong>, one run:
+<strong>run_1</strong>.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-database-outline"></span></span><span class="txt"><span class="ttl">2 · 25 data collections</span><span class="sub">And <strong>21 links</strong>, against the template’s 23 and 19 on Day
-1: the CLI keeps the two optional <strong>SIDLE</strong> collections,
-empty.</span></span>
+<span class="thumb sm"><span class="i i-mdi-database-outline"></span></span><span class="txt"><span class="ttl">2 · 15 data collections</span><span class="sub">13 tables, the <strong>MultiQC</strong> data and the <strong>genome
+tracks</strong>: the reads and the variants for the genome browser.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · The dashboard</span><span class="sub"><strong>7 tabs</strong>, the one you read on Day 1.</span></span>
+<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · The dashboard</span><span class="sub"><strong>8 tabs</strong>, from the quality of the run to the lineage of
+each sample: you work on it in episode 3.</span></span>
 </div>
 </div>
 </div>
-<p><span class="t-cap">Screenshot: your project after the ingestion. The files stayed in megatest/: the CLI read them there.</span></p>
+<p><span class="t-cap">Screenshot: your project after the ingestion. The files stayed in viralrecon/: the CLI read them there.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">21</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:30] Same project, two ways in. Yesterday, from the browser, the run folder gave 23 data collections and 19 links from the template, before you added your own tables. Today, from the CLI: 25 and 21. The difference: the CLI keeps the two optional SIDLE collections, empty — they are for multi-region runs, and this run has none — plus the two links that reach them. The dashboard the template built has the same seven tabs as on Day 1: Overview, MultiQC, Alpha Diversity, Ordination and Clustering, Community and Diversity, Differential Abundance, Phylogeny. The run is named megatest, after the folder. And the files stayed where they were: the CLI read them in place.</p>
+<p>[1:30] Your project, built from your laptop. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place, and only the tables reached the server. After the break, you work on this dashboard.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
