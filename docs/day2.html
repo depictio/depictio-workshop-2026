@@ -381,7 +381,7 @@ Today: <strong>your own tables</strong>, the <strong>terminal</strong>, and <str
 <span class="av"><span class="i i-mdi-database-import-outline"></span></span>
 <span class="nm">Creator</span>
 <span class="rl">Turns their own tables into a project</span>
-<span class="v">You have two field seasons of penguin measurements: two tables per season.</span>
+<span class="v">You have three field seasons of penguin measurements: two tables per season.</span>
 </div>
 <div class="rcol want">
 <span class="k">You want to know</span>
@@ -396,14 +396,14 @@ Today: <strong>your own tables</strong>, the <strong>terminal</strong>, and <str
 <span class="no">2</span><span class="si"><span class="i i-mdi-table-search"></span></span><span class="tx"><span class="a">Define two collections</span><span class="w">preview, create</span></span>
 </div>
 <div class="s2">
-<span class="no">3</span><span class="si"><span class="i i-mdi-set-center"></span></span><span class="tx"><span class="a">Join the two tables</span><span class="w">then one figure from both</span></span>
+<span class="no">3</span><span class="si"><span class="i i-mdi-set-center"></span></span><span class="tx"><span class="a">Join, then a dashboard</span><span class="w">a filter, a card, a figure, a table</span></span>
 </div>
 </div>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">1 · Tables</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">6</span></span></div>
 </div>
 <aside class="notes">
-<p>[0:30] Yesterday the run had a template: Depictio knew what each file was. Most of your own data has none. Episode 1: two field seasons of penguin measurements, two tables per season. The Project Builder lets you say what each file is; then a join puts the two tables side by side, so one figure can use columns from both.</p>
+<p>[0:30] Yesterday the run had a template: Depictio knew what each file was. Most of your own data has none. Episode 1: three field seasons of penguin measurements, two tables per season. The Project Builder lets you say what each file is; a join puts the two tables side by side; then a dashboard of your own: a filter, a card, a figure and a table, all on the joined table.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -446,7 +446,8 @@ project</strong></span></span>
 <span class="thumb sm"><span class="i i-mdi-set-center"></span></span><span class="txt"><span class="ttl">Add join</span><span class="sub">On the project page: the two tables on <code>individual_id</code></span></span>
 </div>
 <div class="li fragment" data-fragment-index="4">
-<span class="thumb sm"><span class="i i-mdi-chart-scatter-plot"></span></span><span class="txt"><span class="ttl">One figure</span><span class="sub"><strong>Create a dashboard</strong>, a figure on the joined table</span></span>
+<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">A dashboard</span><span class="sub">On the joined table: a <strong>filter</strong>, a <strong>card</strong>,
+a <strong>figure</strong>, a <strong>table</strong></span></span>
 </div>
 </div>
 </div>
@@ -457,7 +458,7 @@ project</strong></span></span>
 <p>[CLICK 1] Where the files are: the folder with two seasons, season_2007 and season_2008, and a name for the project. The files are in a tree: click physical_features.csv in 2007, you see its first rows and column types. Tick the same file in 2008: it becomes a scan, season_200-star, two files, one table. Tag it physical_features, Add to main. Same for demographic_data.</p>
 <p>[CLICK 2] The review: two collections, two files each. No link, no join here: the builder says joins come later. Preview the ingestion is a dry run; then Create project: ingested in a few seconds. Open the project.</p>
 <p>[CLICK 3] On the project page, Cross-DC links, Add join. Everything is filled in: physical_features on the left, demographic_data on the right, on individual_id, a left join. The preview counts it before you create it: 223 rows on each side, 223 joined, 12 columns. The yellow note: species, island and year are in both tables, so the second copies become species_right and so on. Create join: a third table, joined_physical_features_demographic_data.</p>
-<p>[CLICK 4] Create a dashboard, a figure, and as data source pick the joined table: bill length against flipper length, coloured by sex. Bill and flipper come from one file, sex from the other: that is what the join gives you.</p>
+<p>[CLICK 4] Create a dashboard on the joined table, four components. A filter on species. A card: the number of penguins. A figure: bill length against flipper length, coloured by sex; bill and flipper come from one file, sex from the other: that is what the join gives you. And the table itself. Save, then pick one species in the filter: the card, the figure and the table follow. That is the point of a dashboard over a single plot.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -479,19 +480,25 @@ project</strong></span></span>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-folder-search-outline"></span></span><span class="cnum">1</span></div><div class="t-h3">Source</div>
 <div class="cbody">
-<p><strong>Projects</strong>, <strong>New project</strong>, <strong>Add data</strong>, <strong>Custom workflows</strong>: the penguins folder, <strong>your own name</strong>.</p>
+<p><strong>New project › Add data › Custom workflows</strong>: the penguins folder, <strong>your own name</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-table-search"></span></span><span class="cnum">2</span></div><div class="t-h3">Two collections, create</div>
 <div class="cbody">
-<p><strong>physical_features.csv</strong> and its twin, <strong>Add to main</strong>; same for <strong>demographic_data</strong>. <strong>Preview the ingestion</strong>, <strong>Create project</strong>.</p>
+<p><strong>physical_features</strong> and <strong>demographic_data</strong>, each across the seasons. <strong>Preview</strong>, <strong>Create project</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
-<div class="row between"><span class="ct md"><span class="i i-mdi-set-center"></span></span><span class="cnum">3</span></div><div class="t-h3">Join, then a figure</div>
+<div class="row between"><span class="ct md"><span class="i i-mdi-set-center"></span></span><span class="cnum">3</span></div><div class="t-h3">Join</div>
 <div class="cbody">
-<p>Project page: <strong>Add join</strong>, <strong>Create join</strong>. <strong>Create a dashboard</strong>: a figure on the <strong>joined</strong> table.</p>
+<p><strong>Add join</strong>, <strong>Create join</strong>: a third, <strong>joined</strong> table.</p>
+</div>
+</div>
+<div class="card hstep fragment">
+<div class="row between"><span class="ct md"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="cnum">4</span></div><div class="t-h3">A dashboard</div>
+<div class="cbody">
+<p><strong>Create a dashboard</strong>: a <strong>filter</strong>, a <strong>card</strong>, a <strong>figure</strong>, a <strong>table</strong>.</p>
 </div>
 </div>
 </div>
@@ -507,7 +514,7 @@ project</strong></span></span>
 </div>
 <aside class="notes">
 <p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]</p>
-<p>[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Then on the project page Add join, and Create a dashboard with one figure on the joined table, coloured by sex. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.</p>
+<p>[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Then on the project page Add join, and Create a dashboard on the joined table: a filter, a card, a figure coloured by sex, and a table; try the filter, the other three follow. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -527,15 +534,15 @@ project</strong></span></span>
 <div class="frame"><img src="assets/shots/v124/pb_penguins_6_joined.jpg" alt="Your project: two collections, the joined table, and the join on individual_id" style="width:100%;height:auto;"></div>
 <div class="list side col">
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-table"></span></span><span class="txt"><span class="ttl">1 · Two collections</span><span class="sub">Each one <strong>scan</strong> over the season folders:
+<span class="thumb sm"><span class="i i-mdi-table"></span></span><span class="txt"><span class="ttl">1 · Two collections</span><span class="sub">Each one <strong>scan</strong> over the three season folders:
 <code>season_200*/…csv</code>.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-set-center"></span></span><span class="txt"><span class="ttl">2 · One join</span><span class="sub">On <strong><code>individual_id</code></strong>: one table of <strong>223
-rows</strong>, columns from both files.</span></span>
+<span class="thumb sm"><span class="i i-mdi-set-center"></span></span><span class="txt"><span class="ttl">2 · One join</span><span class="sub">On <strong><code>individual_id</code></strong>: one table, columns from
+both files.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-chart-scatter-plot"></span></span><span class="txt"><span class="ttl">3 · One figure, two tables</span><span class="sub">Bill and flipper from one file, sex from the other.</span></span>
+<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · A dashboard</span><span class="sub">A filter, a card, a figure, a table: the filter narrows the other three.</span></span>
 </div>
 <div class="li">
 <span class="thumb sm"><span class="i i-mdi-file-code-outline"></span></span><span class="txt"><span class="ttl">4 · A project definition</span><span class="sub">The builder shows it as YAML: <strong>Download YAML</strong> to keep it.</span></span>

@@ -18,7 +18,7 @@
 
 [Turns their own tables into a project]{.rl}
 
-[You have two field seasons of penguin measurements: two tables per season.]{.v}
+[You have three field seasons of penguin measurements: two tables per season.]{.v}
 
 :::
 
@@ -48,7 +48,7 @@
 
 ::: s2
 
-[3]{.no}[[]{.i .i-mdi-set-center}]{.si}[[Join the two tables]{.a}[then one figure from both]{.w}]{.tx}
+[3]{.no}[[]{.i .i-mdi-set-center}]{.si}[[Join, then a dashboard]{.a}[a filter, a card, a figure, a table]{.w}]{.tx}
 
 :::
 
@@ -57,7 +57,7 @@
 :::
 
 ::: notes
-[0:30] Yesterday the run had a template: Depictio knew what each file was. Most of your own data has none. Episode 1: two field seasons of penguin measurements, two tables per season. The Project Builder lets you say what each file is; then a join puts the two tables side by side, so one figure can use columns from both.
+[0:30] Yesterday the run had a template: Depictio knew what each file was. Most of your own data has none. Episode 1: three field seasons of penguin measurements, two tables per season. The Project Builder lets you say what each file is; a join puts the two tables side by side; then a dashboard of your own: a filter, a card, a figure and a table, all on the joined table.
 :::
 
 ## No template? [The Project Builder]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
@@ -85,7 +85,7 @@
 - [Pick files]{icon=mdi-table-search} The folder, a name; tick the same file in each season: one scan
 - [Review, create]{icon=mdi-clipboard-check-outline} Two collections, **Preview the ingestion**, **Create project**
 - [Add join]{icon=mdi-set-center} On the project page: the two tables on `individual_id`
-- [One figure]{icon=mdi-chart-scatter-plot} **Create a dashboard**, a figure on the joined table
+- [A dashboard]{icon=mdi-view-dashboard-outline} On the joined table: a **filter**, a **card**, a **figure**, a **table**
 :::
 :::
 
@@ -98,7 +98,7 @@
 
 [CLICK 3] On the project page, Cross-DC links, Add join. Everything is filled in: physical_features on the left, demographic_data on the right, on individual_id, a left join. The preview counts it before you create it: 223 rows on each side, 223 joined, 12 columns. The yellow note: species, island and year are in both tables, so the second copies become species_right and so on. Create join: a third table, joined_physical_features_demographic_data.
 
-[CLICK 4] Create a dashboard, a figure, and as data source pick the joined table: bill length against flipper length, coloured by sex. Bill and flipper come from one file, sex from the other: that is what the join gives you.
+[CLICK 4] Create a dashboard on the joined table, four components. A filter on species. A card: the number of penguins. A figure: bill length against flipper length, coloured by sex; bill and flipper come from one file, sex from the other: that is what the join gives you. And the table itself. Save, then pick one species in the filter: the card, the figure and the table follow. That is the point of a dashboard over a single plot.
 :::
 
 ## [Hands-on 1:]{.acc} penguins in the Project Builder {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -108,15 +108,19 @@
 ::: {.cols .hands widths="1fr 1.05fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-folder-search-outline" title="Source"}
-**Projects**, **New project**, **Add data**, **Custom workflows**: the penguins folder, **your own name**.
+**New project › Add data › Custom workflows**: the penguins folder, **your own name**.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-table-search" title="Two collections, create"}
-**physical_features.csv** and its twin, **Add to main**; same for **demographic_data**. **Preview the ingestion**, **Create project**.
+**physical_features** and **demographic_data**, each across the seasons. **Preview**, **Create project**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-set-center" title="Join, then a figure"}
-Project page: **Add join**, **Create join**. **Create a dashboard**: a figure on the **joined** table.
+::: {.card .hstep num="3" icon="mdi-set-center" title="Join"}
+**Add join**, **Create join**: a third, **joined** table.
+:::
+
+::: {.card .hstep num="4" icon="mdi-view-dashboard-outline" title="A dashboard"}
+**Create a dashboard**: a **filter**, a **card**, a **figure**, a **table**.
 :::
 :::
 
@@ -136,7 +140,7 @@ Project page: **Add join**, **Create join**. **Create a dashboard**: a figure on
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]
 
-[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Then on the project page Add join, and Create a dashboard with one figure on the joined table, coloured by sex. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.
+[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Then on the project page Add join, and Create a dashboard on the joined table: a filter, a card, a figure coloured by sex, and a table; try the filter, the other three follow. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.
 :::
 
 ## What you [built]{.acc} {.wide}
@@ -146,9 +150,9 @@ Project page: **Add join**, **Create join**. **Create a dashboard**: a figure on
 ![](assets/shots/v124/pb_penguins_6_joined.jpg){.frame .nobar style="width:100%;height:auto;" label="Your project: two collections, the joined table, and the join on individual_id"}
 
 ::: {.list .side}
-- [1 · Two collections]{icon=mdi-table} Each one **scan** over the season folders: `season_200*/…csv`.
-- [2 · One join]{icon=mdi-set-center} On **`individual_id`**: one table of **223 rows**, columns from both files.
-- [3 · One figure, two tables]{icon=mdi-chart-scatter-plot} Bill and flipper from one file, sex from the other.
+- [1 · Two collections]{icon=mdi-table} Each one **scan** over the three season folders: `season_200*/…csv`.
+- [2 · One join]{icon=mdi-set-center} On **`individual_id`**: one table, columns from both files.
+- [3 · A dashboard]{icon=mdi-view-dashboard-outline} A filter, a card, a figure, a table: the filter narrows the other three.
 - [4 · A project definition]{icon=mdi-file-code-outline} The builder shows it as YAML: **Download YAML** to keep it.
 :::
 
