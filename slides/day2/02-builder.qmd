@@ -65,40 +65,42 @@
 ::: {.cols .bigside .pb widths="1.75fr 1fr"}
 ::: {.r-stack .stk}
 ::: {.stk-1}
-![](assets/shots/v124/pb_penguins_2_pick.jpg){.frame .shot height=330}
+![](assets/shots/day2/pb3_2_runs.jpg){.frame .shot height=330}
 :::
 
 ::: {.stk-2 .fragment fragment-index=2}
-![](assets/shots/v124/pb_penguins_3b_review_nolink.jpg){.frame .shot height=330}
+![](assets/shots/day2/pb3_3_pick.jpg){.frame .shot height=330}
 :::
 
 ::: {.stk-3 .fragment fragment-index=3}
-![](assets/shots/v124/pb_penguins_5_join.jpg){.frame .shot height=330}
+![](assets/shots/day2/pb3_5_join.jpg){.frame .shot height=330}
 :::
 
 ::: {.stk-4 .fragment fragment-index=4}
-![](assets/shots/v124/pb_penguins_7_figure.jpg){.frame .shot height=330}
+![](assets/shots/day2/pb3_7_dashboard_top.jpg){.frame .shot height=330}
 :::
 :::
 
 ::: {.list .side .steps .annside}
-- [Pick files]{icon=mdi-table-search} The folder, a name; tick the same file in each season: one scan
-- [Review, create]{icon=mdi-clipboard-check-outline} Two collections, **Preview the ingestion**, **Create project**
-- [Add join]{icon=mdi-set-center} On the project page: the two tables on `individual_id`
+- [Each season, a run]{icon=mdi-folder-multiple-outline} **Structure: Sequencing runs**: the three season folders are three runs
+- [Two collections]{icon=mdi-table-search} Tick a file once, its twins in the other seasons follow; **Create project**
+- [Add join]{icon=mdi-set-center} On the project page, on `individual_id`: a new table, as a view in a database
 - [A dashboard]{icon=mdi-view-dashboard-outline} On the joined table: a **filter**, a **card**, a **figure**, a **table**
 :::
 :::
 
 ::: notes
-[3:00] [LIVE DEMO: Projects, New project, Add data, Custom workflows, Open the Project Builder; or directly /projects/build. The four screens are here as a backup.] [CHECK BEFORE 16/12: where the penguins folder lives on the Day 2 server; the first screen shows the local test bucket.]
+[3:00] [LIVE DEMO: Projects, New project, Add data, Custom workflows, Open the Project Builder; or directly /projects/build. The four screens are here as a backup.] [CHECK BEFORE 16/12: where the penguins folder lives on the Day 2 server; the screens show the local test bucket.]
 
-[CLICK 1] Where the files are: the folder with two seasons, season_2007 and season_2008, and a name for the project. The files are in a tree: click physical_features.csv in 2007, you see its first rows and column types. Tick the same file in 2008: it becomes a scan, season_200-star, two files, one table. Tag it physical_features, Add to main. Same for demographic_data.
+Before the terminal, we build a project and a dashboard from scratch, structured the way a pipeline writes its results: one folder per run.
 
-[CLICK 2] The review: two collections, two files each. No link, no join here: the builder says joins come later. Preview the ingestion is a dry run; then Create project: ingested in a few seconds. Open the project.
+[CLICK 1] The data root holds three folders, season_2007, 2008, 2009. Structure: Sequencing runs. The builder reads the folders and proposes the pattern season_ followed by four digits: three of three are runs, and each has the same two files.
 
-[CLICK 3] On the project page, Cross-DC links, Add join. Everything is filled in: physical_features on the left, demographic_data on the right, on individual_id, a left join. The preview counts it before you create it: 223 rows on each side, 223 joined, 12 columns. The yellow note: species, island and year are in both tables, so the second copies become species_right and so on. Create join: a third table, joined_physical_features_demographic_data.
+[CLICK 2] Click physical_features.csv in 2007: its first rows and column types. Tick it, and its twins in 2008 and 2009 light up: one collection, three files. Add to main. Same for demographic_data. Review and create: Preview the ingestion is a dry run, then Create project; ingested in about ten seconds.
 
-[CLICK 4] Create a dashboard on the joined table, four components. A filter on species. A card: the number of penguins. A figure: bill length against flipper length, coloured by sex; bill and flipper come from one file, sex from the other: that is what the join gives you. And the table itself. Save, then pick one species in the filter: the card, the figure and the table follow. That is the point of a dashboard over a single plot.
+[CLICK 3] On the project page, Add join. A join is usually written in the project file and made by the CLI at ingestion; here you do it after, as in a database, and you get a new table, a view of the two. On individual_id, Inner. The preview counts it before you create it: 342 rows, 12 columns. Left would give the same here, because every penguin is in both tables; it differs only when one is missing on the right. Species, island and year are in both tables: the copies become species_right and so on.
+
+[CLICK 4] Create a dashboard on the joined table, four components. A filter on species. A card: the number of penguins, 342. A figure: flipper length against body mass, coloured by sex; flipper and mass come from one file, sex from the other: that is what the join gives you. And the table. Pick Chinstrap in the filter: the card says 68, and the figure and the table follow. That is the point of a dashboard over a single plot.
 :::
 
 ## [Hands-on 1:]{.acc} penguins in the Project Builder {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -111,12 +113,12 @@
 **New project › Add data › Custom workflows**: the penguins folder, **your own name**.
 :::
 
-::: {.card .hstep num="2" icon="mdi-table-search" title="Two collections, create"}
-**physical_features** and **demographic_data**, each across the seasons. **Preview**, **Create project**.
+::: {.card .hstep num="2" icon="mdi-table-search" title="Three runs, two collections"}
+**Sequencing runs**; **physical_features** and **demographic_data**. **Create project**.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-set-center" title="Join"}
-**Add join**, **Create join**: a third, **joined** table.
+**Add join** on `individual_id`, **Inner**: a third, **joined** table.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-view-dashboard-outline" title="A dashboard"}
@@ -124,7 +126,7 @@
 :::
 :::
 
-![](assets/shots/v124/pb_penguins_5_join_wide.jpg){.frame}
+![](assets/shots/day2/pb3_8_chinstrap_top.jpg){.frame}
 :::
 
 ::: {.yourturn}
@@ -140,26 +142,26 @@
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]
 
-[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Then on the project page Add join, and Create a dashboard on the joined table: a filter, a card, a figure coloured by sex, and a table; try the filter, the other three follow. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.
+[10:00] Ten minutes, until about 10:22. Your own name for the project first: Depictio refuses a name that exists. Two collections, the preview, Create. Structure Sequencing runs: three seasons, three runs. Then on the project page Add join, Inner, and Create a dashboard on the joined table: a filter, a card, a figure coloured by sex, and a table; pick Chinstrap in the filter, the card says 68. Those who still need the command line: this is the time to finish the setup with Francesco, the builder can wait.
 :::
 
 ## What you [built]{.acc} {.wide}
 
 ::: {.cols .bigside widths="1.5fr 1fr"}
 
-![](assets/shots/v124/pb_penguins_6_joined.jpg){.frame .nobar style="width:100%;height:auto;" label="Your project: two collections, the joined table, and the join on individual_id"}
+![](assets/shots/day2/pb3_7_dashboard_top.jpg){.frame .nobar style="width:100%;height:auto;" label="Your dashboard: a species filter, a card, a figure from both tables, and the table below"}
 
 ::: {.list .side}
-- [1 · Two collections]{icon=mdi-table} Each one **scan** over the three season folders: `season_200*/…csv`.
-- [2 · One join]{icon=mdi-set-center} On **`individual_id`**: one table, columns from both files.
-- [3 · A dashboard]{icon=mdi-view-dashboard-outline} A filter, a card, a figure, a table: the filter narrows the other three.
+- [1 · Three runs, two collections]{icon=mdi-table} One folder per season, as a pipeline writes one per run.
+- [2 · One join]{icon=mdi-set-center} On **`individual_id`**: **342 rows**, columns from both files.
+- [3 · A dashboard]{icon=mdi-view-dashboard-outline} A filter, a card, a figure, a table: pick **Chinstrap**, the card says **68**, the rest follows.
 - [4 · A project definition]{icon=mdi-file-code-outline} The builder shows it as YAML: **Download YAML** to keep it.
 :::
 
 :::
 
-[Screenshot: the project page after the join. The joined table is a third collection.]{.t-cap}
+[Screenshot: your dashboard. The table sits below the figure; pick a species and all four follow.]{.t-cap}
 
 ::: notes
-[1:30] What you built: two collections, each a scan over both season folders; a join, so the measurements and the demographics sit in one table of 223 rows; and a figure that uses columns from both files. The builder also wrote the project definition as YAML: keep it if you like, Going further shows what to do with it. Next, the terminal: the same idea for an nf-core run, where a template already knows what each file is.
+[1:30] What you built: three runs, one folder per season, the way a pipeline writes one folder per run; two collections, each a scan over the three seasons; a join on individual_id, so the measurements and the demographics sit in one table of 342 rows; and a dashboard of four components on it, where one filter drives the card, the figure and the table. The builder also wrote the project definition as YAML: Download YAML keeps it, Going further shows what to do with it. Next, the terminal: the same idea for an nf-core run, where a template already knows what each file is.
 :::
