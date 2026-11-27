@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language SYSTEM "language.dtd">
+<language name="Nextflow" section="Scripts" extensions="*.nf" version="1" kateversion="5.0" casesensitive="1">
+  <highlighting>
+    <list name="directives"><item>process</item><item>workflow</item><item>input</item><item>output</item><item>script</item><item>tuple</item><item>val</item><item>path</item><item>cpus</item><item>memory</item><item>container</item><item>conda</item><item>module</item><item>executor</item><item>queue</item><item>withLabel</item><item>withName</item></list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <keyword attribute="Directive" String="directives" context="#stay"/>
+        <IncludeRules context="##Groovy"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Directive" defStyleNum="dsKeyword"/>
+    </itemDatas>
+  </highlighting>
+</language>

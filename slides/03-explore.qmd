@@ -1,0 +1,320 @@
+# 1. Read a shared dashboard {short="1 · Read" icon="mdi-eye-outline"}
+
+::: notes
+[0:15] Three parts now. First you are a reader: someone shared a finished dashboard with you. Then you change one as its designer, with the break in the middle. Then you create projects yourself.
+:::
+
+## Anatomy of [a dashboard]{.acc} {.port}
+
+::: anat
+
+::: shot
+
+![](assets/shots/app_community.jpg)
+
+[1]{.mk .fragment fragment-index=1 style="left:2.4%;top:22%;"}[2]{.mk .fragment fragment-index=2 style="left:9%;top:12.5%;"}[3]{.mk .fragment fragment-index=3 style="left:28.5%;top:12%;"}[4]{.mk .fragment fragment-index=4 style="left:28.5%;top:39.5%;"}[5]{.mk .fragment fragment-index=5 style="left:29%;top:48%;"}[6]{.mk .fragment fragment-index=6 style="left:55%;top:94%;"}
+
+:::
+
+::: legend
+
+[[1]{.n}[[Tabs]{.t}[one per question, on the left]{.d}]{}]{.it .fragment fragment-index=1}
+
+[[2]{.n}[[Filters]{.t}[pinned sections reach every tab]{.d}]{}]{.it .fragment fragment-index=2}
+
+[[3]{.n}[[The tab's question]{.t}[and how to read it]{.d}]{}]{.it .fragment fragment-index=3}
+
+[[4]{.n}[[Sections]{.t}[group the components]{.d}]{}]{.it .fragment fragment-index=4}
+
+[[5]{.n}[[Components]{.t}[cards, figures, tables, MultiQC]{.d}]{}]{.it .fragment fragment-index=5}
+
+[[6]{.n}[[Bottom bar]{.t}[search, comments, Analysis, Edit]{.d}]{}]{.it .fragment fragment-index=6}
+
+:::
+
+:::
+
+::: notes
+[CLICKS: 1 to 6] [1:45] Here is what you will see. On the left, tabs group the views by topic: for ampliseq there are seven: Overview, MultiQC, Alpha Diversity, Ordination and Clustering, Community and Diversity, Differential Abundance, and Phylogeny. Next to them is the filter panel: sample filters apply to every tab, and each tab adds its own. In the middle are the components: figures, tables and summary cards. The toolbar at the bottom holds the Analysis button, which we'll use in a moment, and the Edit button, which we'll use in the next part. For now you are a reader, as anyone you share a dashboard with: you cannot break anything.
+:::
+
+## The Guide: [how this dashboard works]{.acc} {.wide pill="Episode 1" pill-icon="mdi-eye-outline"}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/ep1_guide_welcome.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/ep1_guide.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-3 .fragment fragment-index=3}
+![](assets/shots/v124/ep1_guide_showme.jpg){.frame .shot height=340}
+:::
+:::
+
+::: {.list .side .steps .annside}
+- [Opens on your first visit]{icon=mdi-compass-outline} or any time: **Guide** in the sidebar
+- [One page, one part per thing you can do]{icon=mdi-book-open-page-variant-outline} tabs, sections, filters, components, Analysis, Metadata, comments, versions
+- [Each part: a working example]{icon=mdi-play-circle-outline} on this dashboard's data, and **Show me**
+:::
+:::
+
+::: notes
+[CLICKS: 1 to 3] [1:00] Before you start on your own, one thing to know: every dashboard explains itself. This is the Guide; we will open it together as the first step of the hands-on.
+
+[CLICK 1] The first time you open a dashboard, a box says "First time on this dashboard?", with a short line about the dashboard. See how this dashboard works opens the Guide; Got it closes the box. You can come back to the Guide at any time: it is in the sidebar, under Filters.
+
+[CLICK 2] The Guide is one page, not a tour: no steps, nothing to dismiss. It has one part for each thing you can do on a dashboard: tabs, sections, filters, components, Analysis, Metadata, comments and versions.
+
+[CLICK 3] Each part has a working example, built from this dashboard's own components and data. Here, Filter the data: the Habitat filter and the Samples card are live, so you pick a value and the card follows. What you try there does not change the dashboard. Show me the filter takes you to the real one on the dashboard, and Back to Overview returns you to where you were. If you forget how something works during the exercises, this is the first place to look.
+:::
+
+## How a filter [reaches every component]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
+
+[A made-up study: 4 samples, **control** or **treated**. Two tables share the column `sample`: that is the **link**.]{.fl-lead}
+
+::: fl7
+
+::: {.c7 .you}
+
+[[1]{.no}You filter]{.cap}
+
+[[]{.i .i-ph-funnel-simple-light}condition = treated]{.chip}
+
+[In the Filters panel, or a click on a figure, a table, a map]{.ds}
+
+:::
+
+[]{.i .i-ph-arrow-right-light .arw .fragment fragment-index=1}
+
+::: {.c7 .meta .fragment fragment-index=1}
+
+[[2]{.no}Metadata: 2 samples left]{.cap}
+
+::: {.t7 .tm}
+[[]{.i .i-ph-table-light}metadata]{.tn}
+[[condition]{}[sample]{.k}]{.hd}
+[[control]{}[S01]{.k}]{.off}
+[[treated]{}[S02]{.k}]{.on}
+[[treated]{}[S03]{.k}]{.on}
+[[control]{}[S04]{.k}]{.off}
+:::
+
+:::
+
+::: {.lk7 .fragment fragment-index=2}
+
+[[]{.i .i-ph-link-simple-light}]{.lkc}
+
+[same samples]{.lkt}
+
+:::
+
+::: {.c7 .cnt .fragment fragment-index=2}
+
+[[3]{.no}Linked table: their rows]{.cap}
+
+::: {.t7 .tc}
+[[]{.i .i-ph-table-light}counts]{.tn}
+[[sample]{.k}[phylum]{}[count]{.n}]{.hd}
+[[S01]{.k}[Bacteroidota]{}[1240]{.n}]{.off}
+[[S02]{.k}[Pseudomonadota]{}[860]{.n}]{.on}
+[[S02]{.k}[Bacteroidota]{}[410]{.n}]{.on}
+[[S03]{.k}[Firmicutes]{}[1530]{.n}]{.on}
+[[S04]{.k}[Firmicutes]{}[980]{.n}]{.off}
+:::
+
+:::
+
+[]{.i .i-ph-arrow-right-light .arw .fragment fragment-index=3}
+
+::: {.c7 .cmp .fragment fragment-index=3}
+
+[[4]{.no}Every component redraws]{.cap}
+
+::: {.t7 .tk}
+[[]{.i .i-ph-squares-four-light}dashboard]{.tn}
+[[]{}[component]{}[samples]{.n}]{.hd}
+[[[]{.i .i-formkit-number}]{.ci}[Card]{}[S02 S03]{.n}]{.on}
+[[[]{.i .i-mdi-graph-box}]{.ci}[Figure]{}[S02 S03]{.n}]{.on}
+[[[]{.i .i-octicon-table-24}]{.ci}[Table]{}[S02 S03]{.n}]{.on}
+[[![](assets/brand/multiqc_light.svg)]{.ci .lg}[MultiQC]{}[S02 S03]{.n}]{.on}
+:::
+
+:::
+
+:::
+
+::: {.message .fragment fragment-index=4 icon="mdi-arrow-right"}
+
+[Links go **one way**: from the metadata to the other tables, never back.]{}
+
+:::
+
+::: notes
+[1:00] [CLICKS: metadata, links, components, one way] The principle first, on a made-up study: four samples, two controls and two treated. The metadata sheet says which sample is which, in a column called condition; a second table, counts, holds what was measured, several rows per sample. Both have a column sample, with the same IDs: that shared column is the link. You filter: condition equals treated. [CLICK] The metadata keeps two samples, S02 and S03. [CLICK] The counts table is linked to it on the sample column, the same IDs on both sides: it keeps every row of S02 and S03, and drops the rows of the controls. [CLICK] And every component that reads those collections redraws: cards, figures, tables, MultiQC. [CLICK] The links go one way, from the metadata to the others: a selection on the counts would not narrow the metadata. Next, the same on today's run, with the real numbers.
+:::
+
+## [Analysis]{.acc} mode: compare your own groups {.wide .m-ana}
+
+[[]{.i .i-ph-lightbulb-light}[Compare samples **by groups you draw**: **every figure and card** splits by them.]{}]{.why}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+![](assets/video/groups.mp4){.frame}
+
+::: {.list .side}
+- [Analysis]{icon=mdi-chart-box-outline color=grape} In the bottom bar
+- [Select points]{icon=mdi-lasso color=grape} Box or lasso on a plot
+- [Save group]{icon=mdi-tag-multiple color=grape} Name it, pick a colour
+- [Colour figures]{icon=mdi-palette-outline color=grape} By **My groups**
+- [Compare]{icon=mdi-select-group color=grape} **Compare groups in cards**
+:::
+:::
+
+::: notes
+[2:15] The bottom bar has two modes, each with its own colour in the app: Analysis in purple, Metadata in green. Analysis first. A selection normally disappears as soon as you draw the next one. In this clip I open Analysis from the bottom toolbar, box-select soil and sediment, name the group Solid and save it, then do the same for Water. The panel then lets you colour figures by a column or by your groups, and Compare groups in cards splits each card into your groups, as you see on the Alpha Diversity tab. Note that the two are alternatives: colouring by a column suspends the comparison in the cards. Groups are stored in your browser, so they are yours alone: they change nothing for anybody else.
+:::
+
+## [Hands-on 1:]{.acc} as a reader {.port pill="Hands-on · 10 min" pill-icon="mdi-eye-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-eye-outline}]{.av}
+
+[Reader]{.nm}
+
+[Opens a dashboard shared with you, or public]{.rl}
+
+::: sits
+
+[Your situation]{.sk}
+
+[[]{.i .i-mdi-dna}[nf-core/ampliseq ran on **12 samples** from **4 habitats**]{}]{.sit}
+
+[[]{.i .i-mdi-account-group-outline}[Launched by a facility, your group's bioinformatician, or you]{}]{.sit}
+
+[[]{.i .i-mdi-share-variant-outline}[The dashboard is **shared with you**, or **public**]{}]{.sit}
+
+:::
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“Did the sequencing go well, and do the habitats differ?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-compass-outline}]{.si}[[Open the Guide]{.a}[together, live]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[![](assets/brand/multiqc.svg)]{.si .lg}[[Check the run]{.a}[MultiQC, General Statistics]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter by habitat]{.a}[the Filters panel]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[4]{.no}[[]{.i .i-mdi-tag-multiple}]{.si}[[Compare your own groups]{.a}[Analysis mode]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: notes
+[0:30] Episode 1, you are the reader: anyone the dashboard is shared with. A facility ran nf-core/ampliseq on twelve samples from four habitats. Quality first: did the sequencing go well? Then downstream: do the habitats differ? We open the Guide together; then on your own, you check the run in MultiQC, filter by habitat, and draw two groups of your own to compare them. Ten minutes.
+:::
+
+## [Hands-on 1:]{.acc} check, filter, compare {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}Step 1 together, live; then your turn]{.live}
+
+::: {.cols .hands widths="0.82fr 1.5fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-compass-outline" title="The Guide, together"}
+Sidebar › **Guide**, then **Show me**.
+:::
+
+::: {.card .hstep num="2" logo="assets/brand/multiqc.svg" title="Check quality"}
+**Ctrl+K**, **General Stats**: the most trimmed sample?
+:::
+
+::: {.card .hstep num="3" icon="mdi-filter-variant" title="Filter"}
+**Habitat** = Soil: **Phyla** 57 → 26.
+:::
+
+::: {.card .hstep num="4" icon="mdi-tag-multiple" title="Compare your groups"}
+**Analysis**: two groups, then **Compare**.
+:::
+:::
+
+![](assets/shots/app_community.jpg){.frame height=338}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 10 min]{.yt-h}
+
+[Training material › 1. Read a shared dashboard › Hands-on 1]{.yt-where}
+
+[depictio.github.io/depictio-docs/tutorials/workshop/view]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/view/#guide]
+
+[SCREEN → app for step 1 only, everyone follows: sidebar, Guide, the Filter the data example, Show me the filter, Back to Overview. Then back to this slide while they work.]
+
+[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the cutadapt column, Trimmed bases, one sample stands out, SRR10070132, at 13.9 percent. Then the Community and Diversity tab: set Habitat to Soil and watch the Phyla card go from 57 to 26; move to another tab, the filter comes with you. Clear it. Last, open Analysis in the bottom bar, box-select a few samples on the PCoA, name them and Save group; do it twice. Turn on Compare groups in cards and open Alpha Diversity: do your groups differ? The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
+:::
+
+## Hands-on 1: [lesson and dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/view/#guide"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 1 as you will have it: the steps on the left, the dashboard on the right, on its MultiQC tab. I do challenge 1.1 once on the right, then you work on your own.
+:::
+
+## What you [should have seen]{.acc} {.wide}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+![](assets/video/filter.mp4){.frame}
+
+::: {.list .side}
+- [Filter or select]{icon=mdi-filter-variant} One click
+- [Linked views]{icon=mdi-link-variant} **Every linked view** follows
+- [Next tab]{icon=mdi-view-dashboard-outline} The filter stays
+:::
+:::
+
+::: notes
+[0:30] Here's the expected result: Soil is set, the cards change, and the filter is still there on the next tab. The filter and the selection go through the links between data collections, the ones from the overview. That's why several views respond to the same click.
+:::

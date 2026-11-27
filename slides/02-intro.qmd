@@ -1,0 +1,552 @@
+# Introducing Depictio {short="Depictio" icon="depictio"}
+
+::: notes
+[0:10] Before the exercises, fifteen minutes on the concept: what Depictio is, and how it works.
+:::
+
+## Which nf-core pipelines have you [run at least once?]{.acc} {.port .acc-why pill="Poll 2 · Mentimeter" pill-icon="mdi-message-question-outline"}
+
+::: {.poll .qpoll}
+::: {.opt style="--c:var(--dp-blue);"}
+[A]{.let}
+
+[[]{.i .i-mdi-dna}RNA-seq]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-rnaseq_logo.png)![](assets/logos/nfcore/nf-core-scrnaseq_logo.png)![](assets/logos/nfcore/nf-core-rnafusion_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#E03131;"}
+[B]{.let}
+
+[[]{.i .i-mdi-magnify-scan}Variant calling]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-sarek_logo.png)![](assets/logos/nfcore/nf-core-raredisease_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#18A860;"}
+[C]{.let}[Today]{.today}
+
+[[]{.i .i-mdi-bacteria-outline}Amplicon, metagenomics]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-ampliseq_logo.png)![](assets/logos/nfcore/nf-core-mag_logo.png)![](assets/logos/nfcore/nf-core-taxprofiler_logo.png)
+:::
+:::
+
+::: {.opt style="--c:var(--dp-violet);"}
+[D]{.let}
+
+[[]{.i .i-mdi-molecule}Epigenomics]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-chipseq_logo.png)![](assets/logos/nfcore/nf-core-atacseq_logo.png)![](assets/logos/nfcore/nf-core-methylseq_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#24B064;"}
+[E]{.let}
+
+[Another nf-core pipeline]{.ttl}
+
+::: nfl
+![](assets/brand/nf-core_icon.svg){style="height:40px;"}
+:::
+
+[Tell us which one in the chat]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-orange);"}
+[F]{.let}
+
+[None yet, or my own]{.ttl}
+
+::: nfl
+[]{.i .i-mdi-hammer-wrench style="font-size:38px;color:var(--dp-orange);"}
+:::
+
+[No nf-core pipeline run so far]{.sub}
+:::
+:::
+
+::: pollbar
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**, same code: tick every pipeline you have run.]{.q}
+:::
+
+::: notes
+[1:00] [MENTIMETER: next question, share the Mentimeter tab.] Back to Mentimeter, same code: which nf-core pipelines have you run at least once? You can tick several; the letters match the slide. It takes thirty seconds. This tells me which examples to stress, and it tells all of you who else is in the room. The results come on the next slide.
+:::
+
+## Poll 2: [the pipelines you run]{.acc} {.port .acc-why pill="Poll 2 · live results" pill-icon="mdi-chart-box-outline"}
+
+::: {.menti src=""}
+[]{.i .i-mdi-chart-box-outline}
+
+[**Live results of poll 2**]{}
+
+[Paste the Mentimeter embed address in `src=""` of this slide]{}
+:::
+
+::: notes
+[0:30] [Results of poll 2, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] [Read the three most common answers aloud; if amplicon is low, say that today's run is one of those.]
+:::
+
+## How do you [explore your results today?]{.acc} {.port .acc-why pill="Poll 3 · Mentimeter" pill-icon="mdi-message-question-outline"}
+
+::: {.poll .qpoll .p2}
+::: {.opt style="--c:var(--dp-orange);"}
+[A]{.let}
+
+::: art
+![](assets/brand/multiqc_light.svg){.lg}
+:::
+
+[The MultiQC report]{.ttl}
+
+[Only the report]{.sub}
+:::
+
+::: {.opt style="--c:#1D6F42;"}
+[B]{.let}
+
+::: art
+[]{.i .i-mdi-table}
+:::
+
+[Spreadsheets]{.ttl}
+
+[Tables and static plots]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-blue);"}
+[C]{.let}
+
+::: art
+![](assets/logos/fw/rstudio.svg)![](assets/logos/fw/python.svg)![](assets/logos/fw/jupyter.svg)
+:::
+
+[My own code]{.ttl}
+
+[R or Python scripts, notebooks]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-violet);"}
+[D]{.let}
+
+::: art
+![](assets/logos/fw/shiny_hex.png)![](assets/logos/fw/streamlit.svg)![](assets/logos/fw/plotly.svg)
+:::
+
+[An app]{.ttl}
+
+[Shiny, Streamlit or Dash]{.sub}
+:::
+
+::: {.opt style="--c:#18A860;"}
+[E]{.let}
+
+::: art
+[]{.i .i-mdi-account-group-outline}
+:::
+
+[Someone else]{.ttl}
+
+[A colleague builds it]{.sub}
+:::
+
+::: {.opt style="--c:var(--gray-6);"}
+[F]{.let}
+
+::: art
+[]{.i .i-mdi-timer-outline}
+:::
+
+[No routine yet]{.ttl}
+
+[It changes every time]{.sub}
+:::
+:::
+
+::: pollbar
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**, same code as before. Several answers are possible.]{.q}
+:::
+
+::: notes
+[0:50] [MENTIMETER: next question.] Next question, same way: how do you explore results today? The results come on the next slide.
+:::
+
+## Poll 3: [how you explore results]{.acc} {.port .acc-why pill="Poll 3 · live results" pill-icon="mdi-chart-box-outline"}
+
+::: {.menti src=""}
+[]{.i .i-mdi-chart-box-outline}
+
+[**Live results of poll 3**]{}
+
+[Paste the Mentimeter embed address in `src=""` of this slide]{}
+:::
+
+::: notes
+[0:30] [Results of poll 3, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] [Read the answers aloud.] Whatever your answer, you share a problem with most people in the room: it takes time, and the result is hard to pass on.
+:::
+
+<!-- From the Summit 26 deck, slide 2. Click 1: the stamp over the apps and the orange badge.
+     Click 2: the apps fold away and Data and Processing open on the left. Click 3: the caption. -->
+
+## Pipeline outputs are standard; [their dashboards are not]{.acc} {.port .acc-why pill="After the pipeline" pill-icon="mdi-chart-box-outline" auto-animate="true" auto-animate-duration="0.8"}
+
+::: {.life .tall .seq style="margin-top:6px;"}
+::: {.stage .gal .fragment .custom .out fragment-index=2 style="--w:572px;"}
+::: in
+[Companion apps, shipped with papers]{.gl}
+
+::: {.stamp .fragment fragment-index=1}
+[]{.i .i-mdi-pencil-outline}6 papers, 6 apps, each coded from scratch
+:::
+
+::: pps
+::: pp
+::: sh
+![](assets/serve_apps/gpcr.jpg){.shot}[![](assets/logos/fw/shiny_hex.png)]{.fwb}
+:::
+[Science Advances]{.jr}[Kotliar et al. 2024]{.au}
+:::
+
+::: pp
+::: sh
+![](assets/serve_apps/capim.jpg){.shot}[![](assets/logos/fw/streamlit.svg){style="height:11px;"}]{.fwb}
+:::
+[Protein Science]{.jr}[Özsari et al. 2025]{.au}
+:::
+
+::: pp
+::: sh
+![](assets/serve_apps/ped.jpg){.shot}[![](assets/logos/fw/plotly.svg)]{.fwb}
+:::
+[Nature Communications]{.jr}[Mumme et al. 2025]{.au}
+:::
+
+::: pp
+::: sh
+![](assets/serve_apps/malaria.jpg){.shot}[![](assets/logos/fw/shiny_hex.png)]{.fwb}
+:::
+[Nucleic Acids Res.]{.jr}[Jonsdottir et al. 2025]{.au}
+:::
+
+::: pp
+::: sh
+![](assets/serve_apps/microc.jpg){.shot}[![](assets/logos/fw/streamlit.svg){style="height:11px;"}]{.fwb}
+:::
+[bioRxiv preprint]{.jr}[Lund University 2025]{.au}
+:::
+
+::: pp
+::: sh
+![](assets/serve_apps/proteome.jpg){.shot}[![](assets/logos/fw/shiny_hex.png)]{.fwb}
+:::
+[Metabolism]{.jr}[Zheng et al. 2026]{.au}
+:::
+:::
+:::
+:::
+
+::: {.stage .fragment .custom fragment-index=2 style="--w:200px;"}
+::: in
+::: {.lg style="gap:10px;"}
+[]{.i .i-mdi-dna style="font-size:40px;color:var(--gray-6);"}[]{.i .i-mdi-microscope style="font-size:40px;color:var(--gray-6);"}[]{.i .i-mdi-chart-bell-curve style="font-size:40px;color:var(--gray-6);"}
+:::
+
+[Data]{.nm data-id="nm-data"}
+
+[[]{.i .i-mdi-tray-arrow-down}Any modality]{.badge style="--c:var(--gray-6);"}
+
+[Reads, images, spectra.]{.ds}
+:::
+:::
+
+[[]{.i .i-mdi-chevron-right .chev}]{.cv .fragment .custom fragment-index=2}
+
+::: {.stage .ok .fragment .custom fragment-index=2 style="--w:284px;"}
+::: in
+::: lg
+![](assets/brand/nf-core_icon.svg){data-id="lg-nfc"}[]{.i .i-simple-icons-nextflow style="color:var(--nextflow);font-size:42px;"}![](assets/brand/multiqc_light.svg){style="height:46px;"}
+:::
+
+[Processing]{.nm data-id="nm-proc"}
+
+[[]{.i .i-mdi-check-bold}Standardised]{.badge .solid style="--c:#2F9E44;"}
+
+[Pipelines and modules from nf-core.]{.ds}
+
+::: tags
+[[]{.i .i-mdi-sync style="color:#2F9E44;"}Reproducible, scalable]{.nochip}
+[[]{.i .i-mdi-source-branch style="color:#2F9E44;"}Same outputs, every lab]{.nochip}
+[[]{.i .i-mdi-file-chart-outline style="color:#2F9E44;"}One MultiQC report]{.nochip}
+:::
+:::
+:::
+
+[[]{.i .i-mdi-chevron-right .chev}]{.cv .fragment .custom fragment-index=2}
+
+::: {.stage .ko style="--w:284px;"}
+::: in
+::: {.lg .four}
+![](assets/logos/fw/jupyter.svg){alt="Jupyter"}[]{.i .i-simple-icons-quarto style="font-size:40px;color:#39729E;"}![](assets/logos/fw/shiny_hex.png)![Streamlit](assets/logos/fw/streamlit.svg)![](assets/logos/fw/plotly.svg)
+:::
+
+[Dashboards]{.nm data-id="nm-ana"}
+
+[[]{.i .i-mdi-alert-circle-outline}By hand, in every lab]{.badge .solid .hl .fragment .custom fragment-index=1 style="--c:var(--dp-orange);"}
+
+[Apps and reports, one per paper.]{.ds}
+
+::: tags
+[[]{.i .i-mdi-code-braces style="color:var(--dp-orange);"}Built per dataset]{.nochip}
+[[]{.i .i-mdi-server style="color:var(--dp-orange);"}Hosted by you]{.nochip}
+[[]{.i .i-mdi-newspaper-variant-outline style="color:var(--dp-orange);"}A companion to the paper]{.nochip}
+:::
+:::
+:::
+:::
+
+::: {.punch .fragment fragment-index=3}
+[[]{.i .i-mdi-check-bold}Standard up to [results/]{.mono}]{.ok}[]{.i .i-mdi-arrow-right .ar}[[]{.i .i-mdi-pencil-outline}then every lab starts again, by hand]{.ko}
+:::
+
+::: notes
+[2:40] Six real companion apps. Open a recent paper in genomics or imaging, and chances are it comes with a companion app: Shiny, Streamlit, Dash. Interactive dashboards have become the natural way to explore results, and to share them.
+
+[CLICK 1: the stamp, the orange badge] But each of these was built by hand, for that one dataset.
+
+[CLICK 2: the apps fold away, Data and Processing open] And yet the step before was entirely standard. The raw data went through an nf-core pipeline, Nextflow made the run reproducible and scalable, and MultiQC turned the quality control into one standard report. Same pipeline, same outputs, in every lab.
+
+[CLICK 3] So everything is standard up to the results folder, and then every lab builds its dashboard again, from a blank notebook.
+:::
+
+<!-- From the Summit 26 deck, slide 3: one column per stage. -->
+
+## Depictio: [a standard dashboard for each pipeline]{.acc} {.port .acc-why pill="The idea" pill-icon="mdi-lightbulb-outline" auto-animate="true" auto-animate-duration="0.8"}
+
+::: {.row .grow .stretch .g10 style="margin-top:12px;"}
+::: {.col .g8 style="flex:0 0 86px;"}
+::: {.life .mini}
+::: {.stage style="flex:1;justify-content:center;padding:10px 6px;"}
+[Data]{.nm data-id="nm-data" style="font-size:18px;"}
+:::
+:::
+
+::: {.card .col .center .g16 style="flex:1;padding:10px 4px;align-items:center;justify-content:center;background:var(--gray-0);border-color:var(--gray-2);"}
+[]{.i .i-mdi-dna style="font-size:30px;color:var(--gray-6);"}
+[]{.i .i-mdi-file-delimited-outline style="font-size:30px;color:var(--gray-6);"}
+[]{.i .i-mdi-file-table-outline style="font-size:30px;color:var(--gray-6);"}
+[]{.i .i-mdi-image-outline style="font-size:30px;color:var(--gray-6);"}
+:::
+:::
+
+[]{.i .i-mdi-chevron-right style="font-size:26px;color:var(--gray-4);align-self:center;"}
+
+::: {.col .g8 style="flex:0 0 272px;"}
+::: {.life .mini}
+::: {.stage .ok style="flex:1;"}
+![](assets/brand/nf-core_icon.svg){data-id="lg-nfc"}[Processing]{.nm data-id="nm-proc"}[]{.i .i-mdi-check-bold style="color:#2F9E44;margin-left:auto;"}
+:::
+:::
+
+```{.term style="flex:none;font-size:14px;padding:9px 12px;line-height:1.5;"}
+$ nextflow run ==nf-core/ampliseq==
+```
+
+::: {.card .col .g8 style="flex:1;padding:10px 12px;justify-content:space-evenly;"}
+[results/]{.mono .strong style="font-size:14px;color:var(--gray-7);"}
+
+::: {.row .g10}
+[![](assets/brand/multiqc_light.svg)]{.thumb .sm .logo style="--c:var(--dp-orange);width:30px;height:30px;"}[multiqc_report.html]{.mono style="font-size:14px;"}
+:::
+
+::: {.row .g10}
+[[]{.i .i-mdi-table}]{.thumb .sm style="--c:var(--dp-blue);width:30px;height:30px;"}[ASV_table.tsv]{.mono style="font-size:14px;"}
+:::
+
+::: {.row .g10}
+[[]{.i .i-mdi-table}]{.thumb .sm style="--c:var(--dp-blue);width:30px;height:30px;"}[rel-table-3.tsv]{.mono style="font-size:14px;"}
+:::
+
+::: {.row .g10}
+[[]{.i .i-mdi-chart-line}]{.thumb .sm style="--c:var(--dp-blue);width:30px;height:30px;"}[faith_pd.csv]{.mono style="font-size:14px;"}
+:::
+
+::: {.row .g10}
+[[]{.i .i-mdi-code-braces}]{.thumb .sm style="--c:var(--gray-6);width:30px;height:30px;"}[params.json]{.mono style="font-size:14px;"}
+:::
+:::
+:::
+
+[]{.i .i-mdi-chevron-right style="font-size:26px;color:var(--gray-4);align-self:center;"}
+
+::: {.col .g8 style="flex:1;min-width:0;"}
+::: {.life .mini}
+::: {.stage .ok style="flex:1;"}
+[Dashboards]{.nm data-id="nm-ana"}[with]{.t-sm style="font-size:16px;white-space:nowrap;"}![](assets/brand/logo_hd.svg){style="height:30px;width:auto;"}[]{.i .i-mdi-check-bold style="color:#2F9E44;margin-left:auto;"}
+:::
+:::
+
+![](assets/video/step3_tabs.mp4){.frame .nobar .nozoom .grow poster="assets/video/step3_tabs.png" fit="cover" pos="center" label="Template dashboards one after another: nf-core/ampliseq, viralrecon and scrnaseq"}
+:::
+:::
+
+[nf-core outputs are standard, so a template can know them in advance: written once per pipeline version, it turns any run's results/ into the same dashboard.]{.t-cap style="margin-top:10px;"}
+
+::: notes
+[2:00] Left to right, one column per stage. You bring the data: the reads, a samplesheet, the metadata of your samples. The pipeline, here nf-core/ampliseq, turns them into a results folder. Because it is an nf-core pipeline, the same version always writes the same files at the same paths: a MultiQC report, tables, some JSON. That is what makes the next step possible. A Depictio template is written once per pipeline version: it already knows those files and how they link together. So the same template turns any run of that pipeline into the same dashboard, with every output filterable and MultiQC inside it. On the right: three of them, ampliseq, viralrecon and scrnaseq.
+:::
+
+## Today, [three roles]{.acc} {.port .acc-why pill="Three episodes" pill-icon="mdi-account-multiple-outline"}
+
+::: {.roles4 .rolechain}
+
+::: {.rc4 style="--c:#6495ED;--t:#eef3fd;"}
+
+[[[]{.i .i-ph-eye-light}]{.av}[Reader]{.nm}]{.top}
+
+[[]{.i .i-ph-monitor-light}[Opens a **shared** or **public** dashboard]{}]{.do}
+
+[[]{.i .i-ph-funnel-simple-light}[Filters, groups, labels, comments]{}]{.do}
+
+[[For example]{.wk}[[]{.i .i-ph-handshake-light}[collaborator]{}]{}[[]{.i .i-ph-chalkboard-teacher-light}[PI]{}]{}[[]{.i .i-ph-magnifying-glass-light}[reviewer]{}]{}[[]{.i .i-ph-globe-light}[public visitor]{}]{}]{.who}
+
+[[Changes to the project]{.k}[[]{.i .i-ph-lock-simple-light}Nothing]{.v}]{.chg .zero}
+
+[[1 · Read]{.ep style="--e:#6495ED;"}]{.eps}
+
+:::
+
+::: {.rc4 style="--c:#9966CC;--t:#f5effb;"}
+
+[[[]{.i .i-ph-pencil-simple-light}]{.av}[Designer]{.nm}]{.top}
+
+[[]{.i .i-ph-squares-four-light}[Builds dashboards on a project's data]{}]{.do}
+
+[[]{.i .i-ph-copy-light}[Edits **its own copy**, never the data]{}]{.do}
+
+[[For example]{.wk}[[]{.i .i-ph-student-light}[PhD student]{}]{}[[]{.i .i-ph-flask-light}[postdoc]{}]{}[[]{.i .i-ph-chart-line-light}[data analyst]{}]{}]{.who}
+
+[[Changes to the project]{.k}[[]{.i .i-ph-squares-four-light}Its own dashboards]{.v}]{.chg}
+
+[[2 · Edit]{.ep style="--e:#9966CC;"}]{.eps}
+
+:::
+
+::: {.rc4 style="--c:#45B8AC;--t:#ecf8f6;"}
+
+[[[]{.i .i-ph-database-light}]{.av}[Creator]{.nm}]{.top}
+
+[[]{.i .i-ph-upload-simple-light}[Creates the project **from files or a run**]{}]{.do}
+
+[[]{.i .i-ph-stack-light}[Owns the project and its data]{}]{.do}
+
+[[For example]{.wk}[[]{.i .i-ph-buildings-light}[core facility]{}]{}[[]{.i .i-ph-terminal-window-light}[bioinformatician]{}]{}[[]{.i .i-ph-git-branch-light}[pipeline developer]{}]{}]{.who .one}
+
+[[Changes to the project]{.k}[[]{.i .i-ph-database-light}Everything]{.v}]{.chg}
+
+[[3 · Run]{.ep style="--e:#45B8AC;"}]{.eps}
+
+:::
+
+:::
+
+::: notes
+[0:45] Three roles today, and each adds to the one before: a designer also reads, a creator also reads and designs. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters, groups and labels stay with them; only their comments are shared. Episode 1. The designer is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
+:::
+
+## Today's dataset: [an nf-core test run]{.acc} {mark="assets/brand/nf-core_icon.svg"}
+
+::: ds3
+
+::: tcard
+
+![](assets/brand/nf-core-ampliseq_logo.png){.lg}
+
+[Test dataset]{.tg}
+
+[The full-size test that nf-core runs on AWS for every ampliseq release; here **2.18.0**.]{.ds}
+
+[[]{.i .i-mdi-dna}16S amplicon sequencing, public reads]{.fx}
+[[]{.i .i-mdi-test-tube}12 samples, 4 habitats, 3 each]{.fx}
+[[]{.i .i-mdi-folder-play-outline}One run: the results folder Depictio reads]{.fx}
+
+[[nf-core/test-datasets, ampliseq branch](https://github.com/nf-core/test-datasets/tree/ampliseq) · pipeline: Straub *et al.*, *Front. Microbiol.* 2020]{.cite}
+
+:::
+
+::: {.dsr}
+
+::: {.habs .h22}
+
+::: {.hab2 style="--c:#4C9BE8;"}
+
+[[]{.i .i-mdi-water-outline}]{.hi} [Groundwater]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070132]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070133]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070141]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#2BA3B5;"}
+
+[[]{.i .i-mdi-waves}]{.hi} [Riverwater]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070130]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070131]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070134]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#A9784A;"}
+
+[[]{.i .i-mdi-layers-outline}]{.hi} [Sediment]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070149]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070150]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070151]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#5DA83A;"}
+
+[[]{.i .i-mdi-sprout-outline}]{.hi} [Soil]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10102392]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10102393]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10102394]{.sm}
+
+
+:::
+
+:::
+
+::: {.demo-note}
+[]{.i .i-mdi-information-outline}[Sampling date, location and physico-chemical columns were **added for this demo**: they are not measurements.]{}
+:::
+
+:::
+
+:::
+
+::: notes
+[1:00] Our example for the whole morning is nf-core/ampliseq, which analyses amplicon sequencing data such as 16S. It is a test dataset: the full-size run nf-core itself launches on AWS to test each release, here version 2.18.0, on public data. Twelve samples from four habitats, three each: groundwater, river water, sediment and soil. On the right, the dashboard Depictio builds from it, the one you open in a moment. One warning: the sampling date, the location and the physico-chemical columns were added for this demo; they are not measurements.
+:::
+
+## A template dashboard, [live]{.acc} {.wide pill="Live · showcases" pill-icon="mdi-monitor-dashboard"}
+
+::: {.apppage src="https://showcases.depictio.embl.org/dashboard/646b0f3c1e4a2d7f8e5b8ca2" title="showcases.depictio.embl.org › nf-core/ampliseq"}
+:::
+
+::: notes
+[1:30] [LIVE DEMO in the slide] The ampliseq template on the public showcases server, live in the slide: no sign-in, it is public. The Overview tab answers the first questions about the run: how many samples, how diverse, what differs. I pick a habitat in the filters, and every component follows. I open the Guide for a second: every template dashboard explains itself. Full screen shows it alone; Back to the slide returns here. This is the dashboard you will read in episode 1, on another run.
+:::

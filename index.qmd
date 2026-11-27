@@ -1,0 +1,22 @@
+---
+pagetitle: "Depictio hands-on workshop, Day 1"
+author: "Thomas Weber"
+lang: en
+format:
+  depictio-deck-revealjs: default
+execute:
+  eval: false
+  echo: true
+---
+
+{{< include slides/01-welcome.qmd >}}
+
+{{< include slides/02-intro.qmd >}}
+
+{{< include slides/03-explore.qmd >}}
+
+{{< include slides/04-design.qmd >}}
+
+{{< include slides/05-load.qmd >}}
+
+{{< include slides/06-wrap-up.qmd >}}

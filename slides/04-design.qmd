@@ -1,0 +1,261 @@
+# 2. Make your own copy and edit it {short="2 · Edit" icon="mdi-pencil-outline"}
+
+::: notes
+[0:15] You have used a dashboard as a reader. Now you design one: you make your own copy and change it.
+:::
+
+## Copy first, [then edit]{.acc} {.port pill="Your copy" pill-icon="mdi-content-copy"}
+
+::: {.anim}
+![](assets/diagrams/your-copy.png)
+
+[]{.cv .fragment .fade-out fragment-index=1 style="left:2.4%;top:12%;width:49.8%;height:19.5%;"}[]{.cv .fragment .fade-out fragment-index=2 style="left:51.6%;top:0%;width:48.4%;height:100%;"}
+:::
+
+::: facts
+[[]{.i .i-mdi-pencil-outline}[Only **you**, and the project's editors, can change your copy.]{}]{.fact .fragment fragment-index=1}
+[[]{.i .i-mdi-eye-outline}[Everyone who opens the project **sees** it: rename it with your name.]{}]{.fact .fragment fragment-index=2}
+:::
+
+::: notes
+[1:00] A shared dashboard is read-only for you, so you start from a copy, rather than from an empty dashboard. On Dashboards, open the menu of nf-core/ampliseq and click Duplicate. The copy lands in the same project, and it is yours: only you, and the editors of the project, can change it; the original stays as it is. It is not hidden, though: everyone who can open the project sees your copy in the list, read-only. With thirty of us, rename it with your first name, so you find yours. Then open it, and the pencil in the bottom toolbar switches to Edit.
+:::
+
+## [Edit]{.acc} mode {.wide}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+![](assets/video/edit.mp4){.frame}
+
+::: {.list .side}
+- [Edit]{icon=mdi-pencil-outline} In the bottom bar
+- [Add a component]{icon=mdi-puzzle-outline} **+**, then **Component**
+- [Three steps]{icon=mdi-tune-variant} Type, data, design
+- [Exit Edit]{icon=mdi-check-circle} When you are done
+:::
+:::
+
+::: notes
+[2:15] The Edit button in the bottom toolbar switches the dashboard to editing. The plus button then offers a component or a section, and a component opens a chooser: you can start a new component, or pick a ready-made one from the catalogue of what Depictio recognised in your data. A new component takes three steps: the type, the data collection, and the design, with a live preview. In this clip I add a scatter plot from the differential abundance table: log fold change against significance, coloured by contrast. It appears in the tab, and you can drag it where you want it and resize it.
+:::
+
+## Every component [in three steps]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+::: {.anim}
+![](assets/diagrams/component-steps.png)
+
+[]{.cv .fragment .fade-out fragment-index=1 style="left:32.9%;top:0%;width:32.2%;height:100%;"}[]{.cv .fragment .fade-out fragment-index=2 style="left:65.1%;top:0%;width:34.9%;height:100%;"}
+:::
+
+[The builder's own steps and labels: Component type, Data source, Design, then Create component.]{.t-cap style="margin-top:2px;"}
+
+::: notes
+[1:00] Whatever the component, the builder has the same three steps. Component type: figure, card, table, MultiQC and the others. Data source: the one data collection it reads. Design: what to show, here a figure's two columns and its colour, with a live preview. Create component, and it lands on the tab you are on.
+:::
+
+## The figure component: [two ways to build it]{.acc} {.port pill="UI Mode or Code Mode" pill-icon="mdi-graph-box"}
+
+::: fm2
+
+::: ui2
+
+[[[]{.i .i-mdi-cursor-default-click}UI Mode]{.hd}[everyone, live preview]{.sb}]{.hh}
+
+[[Data]{.k}[ancombc_results]{.v}]{.row}
+[[Type]{.k}[Scatter]{.v}]{.row}
+[[x · y]{.k}[lfc · neg_log10_qval]{.v}]{.row}
+[[Color]{.k}[contrast]{.v}]{.row}
+
+![](assets/charts/fig-scatter.png){.res}
+
+:::
+
+::: code2
+
+[[[]{.i .i-mdi-language-python}Code Mode]{.hd}[the dashboard's owner, if the server allows it]{.sb}]{.hh}
+
+::: {.ex .fragment fragment-index=1}
+
+[[Same figure, in one line]{.t}]{.exh}
+
+```python
+fig = px.scatter(df, x="lfc", y="neg_log10_qval", color="contrast")
+```
+
+:::
+
+::: {.ex .th .fragment fragment-index=2}
+
+[[Group by two columns]{.t}[UI cannot]{.tg}]{.exh}
+
+```python
+df_modified = df.group_by(["habitat", "Phylum"]).agg(
+    pl.col("count").sum())
+fig = px.bar(df_modified, x="Phylum", y="count",
+             color="habitat", barmode="group")
+```
+
+![](assets/charts/fig-groupbar.png){.res}
+
+:::
+
+::: {.ex .th .fragment fragment-index=3}
+
+[[A chart the builder lacks]{.t}[UI cannot]{.tg}]{.exh}
+
+```python
+df_modified = df.group_by("Phylum").agg(
+    pl.col("count").sum())
+fig = px.pie(df_modified, names="Phylum",
+             values="count")
+```
+
+![](assets/charts/fig-pie.png){.res}
+
+:::
+
+:::
+
+:::
+
+[`df` is the data collection, filtered. Plotly Express, graph_objects, pandas, polars, numpy; no imports, no files: a sandbox.]{.t-cap style="margin-top:6px;"}
+
+::: notes
+[1:30] A figure can be made two ways. In UI Mode you pick the data collection, the type and the columns, with a live preview: that is what everyone does in the exercise.
+
+[CLICK 1] Code Mode gives the same figure in one line of Python with Plotly Express: df is the data collection.
+
+[CLICK 2] And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters.
+
+[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; no imports and no file access, the code runs in a sandbox. Code Mode is for the owner of the dashboard, so it works on your copy, and a server can switch it off.
+:::
+
+## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-pencil-outline}]{.av}
+
+[Designer]{.nm}
+
+[Builds and edits dashboards on a project's data]{.rl}
+
+[The shared dashboard is close to what you need, but one figure is missing.]{.v}
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“Can I add it without changing the dashboard for everyone?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-content-copy}]{.si}[[Duplicate, rename]{.a}[Dashboards, the ⋮ menu]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[[]{.i .i-mdi-puzzle-outline}]{.si}[[Add a figure]{.a}[Edit mode, UI or Code]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-check-circle}]{.si}[[Save]{.a}[your copy]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: notes
+[0:30] Episode 2, you are the designer: the analyst. The shared dashboard is close to what you need, but one figure is missing. It is read-only for you and should stay as it is for the others, so you start from a copy: duplicate, rename, add components, save.
+:::
+
+## [Hands-on 2:]{.acc} copy the dashboard and edit it {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}Live demo: step 1, then your turn]{.live}
+
+::: {.cols .hands widths="0.82fr 1.5fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-content-copy" title="Make your copy"}
+On **Dashboards**, **Duplicate** nf-core/ampliseq; **rename** it with your name. Open it, then **Edit**.
+:::
+
+::: {.card .hstep num="2" icon="mdi-graph-box" color="figure" title="Add a figure"}
+From `ancombc_results`: `lfc`, `neg_log10_qval`, colour by `contrast`. Python? Redo it in **Code** mode.
+:::
+
+::: {.card .hstep num="3" icon="mdi-check-circle" title="Save"}
+**Save**. Time left? A **table** or a **MultiQC** plot: see the bonus in the lesson.
+:::
+:::
+
+![](assets/shots/hands_figure.jpg){.frame height=338}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 10 min]{.yt-h}
+
+[Training material › 2. Make your own copy and edit it › Hands-on 2]{.yt-where}
+
+[depictio.github.io/depictio-docs/tutorials/workshop/edit-your-copy]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/edit-your-copy/#make-your-copy]
+
+[SCREEN → app for step 1 only: Duplicate, rename, Edit; then back to this slide.]
+
+[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Add one figure: if you have no idea of your own, take the data collection ancombc_results, with lfc on x, neg_log10_qval on y, and colour by contrast; it is the data behind the Differential Abundance tab. If you know Python, redo it in Code mode, as one line of Plotly Express. Then save. If you finish early, the lesson has bonus steps: a table, a MultiQC plot, a card, a filter.
+:::
+
+## Hands-on 2: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/edit-your-copy/#make-your-copy"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 2: the steps on the left, Dashboards on the right. I duplicate the ampliseq dashboard, rename my copy, and open Edit, then you do the same with yours.
+:::
+
+## Questions [before the break]{.acc}
+
+::: {.cols n=2}
+::: {.card .big icon="mdi-message-question-outline" title="In the chat"}
+Francesco brings up the questions that concern **everyone**.
+:::
+
+::: {.card .big icon="mdi-eye-outline" title="Done so far"}
+You read a dashboard, then made **your own copy**. After the break: a dashboard **from an nf-core run**.
+:::
+:::
+
+::: notes
+[2:30] Francesco, which questions should we take?
+:::
+
+## Break {.no-head}
+
+::: {.ask .center}
+Break
+:::
+
+::: notes
+Ten-minute break, 11:00 to 11:10. Leave the Depictio tab open.
+:::

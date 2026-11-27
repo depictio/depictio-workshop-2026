@@ -1,0 +1,284 @@
+## {.cover .no-foot}
+
+::: {.cover-mosaic}
+
+::: {.tl .t-fig style="--d:0;"}
+
+[[[]{.i .i-mdi-graph-box}]{.ct .sm .c-figure}[Figure]{.tt}]{.th}
+
+::: cbars
+
+[]{style="--h:46%;--i:1"}[]{style="--h:78%;--i:2"}[]{style="--h:34%;--i:3"}[]{style="--h:62%;--i:4"}[]{style="--h:90%;--i:5"}[]{style="--h:52%;--i:6"}
+
+:::
+
+:::
+
+::: {.tl .t-mqc style="--d:1;"}
+
+[[![](assets/brand/multiqc_light.svg)]{.ct .sm .logo .c-multiqc}[MultiQC]{.tt}]{.th}
+
+::: gs2
+
+[[S1]{.sn}[]{style="--w:94%;--a:72%"}]{}[[S2]{.sn}[]{style="--w:81%;--a:66%"}]{}[[S3]{.sn}[]{style="--w:98%;--a:77%"}]{}
+
+:::
+
+:::
+
+::: {.tl .t-card style="--d:2;"}
+
+[[[]{.i .i-formkit-number}]{.ct .sm .c-card}[Card]{.tt}]{.th}
+
+[223]{.num}
+
+:::
+
+::: {.tl .t-map style="--d:3;"}
+
+[[[]{.i .i-mdi-map-marker-multiple}]{.ct .sm .c-map}[Map]{.tt}]{.th}
+
+::: pins
+
+[]{.i .i-mdi-map-marker style="left:18%;top:14%"}[]{.i .i-mdi-map-marker style="left:56%;top:36%"}[]{.i .i-mdi-map-marker style="left:24%;top:60%"}[]{.i .i-mdi-map-marker style="left:62%;top:76%"}
+
+:::
+
+:::
+
+::: {.tl .t-int style="--d:4;"}
+
+[[[]{.i .i-bx-slider-alt}]{.ct .sm .c-interactive}[Interactive]{.tt}]{.th}
+
+::: pick
+
+[Adelie]{.on}[Gentoo]{}[Chinstrap]{}
+
+:::
+
+:::
+
+::: {.tl .t-img style="--d:5;"}
+
+[[[]{.i .i-mdi-image-area}]{.ct .sm .c-image}[Image]{.tt}]{.th}
+
+::: thumbs
+
+![](assets/img/cover_img1.jpg)![](assets/img/cover_img2.jpg)![](assets/img/cover_img3.jpg)![](assets/img/cover_img4.jpg)
+
+:::
+
+:::
+
+::: {.tl .t-tab style="--d:6;"}
+
+[[[]{.i .i-octicon-table-24}]{.ct .sm .c-table}[Table]{.tt}]{.th}
+
+::: rows
+
+[[season_2007]{}[109]{}]{}[[season_2008]{}[+114]{}]{}
+
+:::
+
+:::
+
+::: {.tl .t-sc .t-cli style="--d:7;"}
+
+[[[]{.i .i-mdi-console}]{.ct .sm .c-advviz}[Terminal]{.tt}[the Depictio CLI]{.sb2}]{.th}
+
+::: cli
+
+[[$]{.p} depictio ingest megatest/]{}[✓ nf-core/ampliseq 2.18.0]{.ok}[✓ 25 data collections]{.ok}
+
+:::
+
+:::
+
+::: {.tl .t-dna style="--d:8;"}
+
+[[[]{.i .i-mdi-dna}]{.ct .sm .c-jbrowse}[Genome browser]{.tt}]{.th}
+
+::: gb
+
+[]{.axis}[[]{.ex style="left:6%;width:12%"}[]{.ex style="left:30%;width:18%"}[]{.ex style="left:60%;width:9%"}[]{.ex style="left:80%;width:14%"}]{.gene}[[]{style="--h:20%"}[]{style="--h:35%"}[]{style="--h:70%"}[]{style="--h:90%"}[]{style="--h:60%"}[]{style="--h:30%"}[]{style="--h:45%"}[]{style="--h:85%"}[]{style="--h:100%"}[]{style="--h:75%"}[]{style="--h:40%"}[]{style="--h:25%"}[]{style="--h:50%"}[]{style="--h:80%"}[]{style="--h:65%"}[]{style="--h:35%"}[]{style="--h:20%"}[]{style="--h:55%"}[]{style="--h:88%"}[]{style="--h:60%"}]{.cov}
+
+:::
+
+:::
+
+:::
+
+::: {.title-col}
+![](assets/brand/logo_hd.svg){.brand}
+
+::: {.cover-eyebrow}
+Hands-on workshop · Day 2 of 2
+:::
+
+::: {.cover-title}
+From the command line [to a Depictio project]{.acc}
+:::
+
+::: {.cover-meta}
+[[]{.i .i-mdi-calendar-blank-outline}16 December 2026]{} [[]{.i .i-mdi-web}Online, on Zoom]{}
+:::
+
+
+::: {.funding .cv}
+:::
+:::
+
+::: notes
+[0:30] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: your own tables, an nf-core run from the terminal, then working together and exporting. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
+:::
+
+# Welcome {short="Welcome" icon="mdi-home-outline"}
+
+::: notes
+[0:10] Where we left off, and how today works.
+:::
+
+## Yesterday, [in the browser]{.acc} {.port}
+
+::: did
+::: {.dd style="--c:#6495ED;"}
+::: hd
+[[]{.i .i-mdi-eye-outline}]{.ct .md}[[As a reader]{.who style="display:block;"}[Explored]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_groups.jpg){.frame .nobar label="Explored"}
+
+::: pts
+[Read a shared dashboard]{}[Filtered by habitat]{}[Compared your own groups]{}
+:::
+:::
+
+::: {.dd style="--c:#9966CC;"}
+::: hd
+[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_figure.jpg){.frame .nobar label="Designed"}
+
+::: pts
+[Made your own copy]{}[Added a figure]{}[Saved it]{}
+:::
+:::
+
+::: {.dd style="--c:#45B8AC;"}
+::: hd
+[[]{.i .i-mdi-database-import-outline}]{.ct .md}[[As a creator]{.who style="display:block;"}[Created]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_checks.jpg){.frame .nobar label="Created"}
+
+::: pts
+[A project from an nf-core run]{}[Its template, its dashboard]{}[42 pipeline templates]{}
+:::
+:::
+
+:::
+
+::: {.message icon="mdi-console"}
+Today: **your own tables**, the **terminal**, and **working together**
+:::
+
+::: notes
+[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As a designer, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: your own tables when there is no template, the same thing from the terminal with an nf-core run, and back in the browser to work together on yesterday's dashboard.
+:::
+
+## How [today]{.acc} works
+
+::: {.agenda .six}
+
+::: {.pt style="--c:#7A5DC7;"}
+
+[![](assets/brand/logo_icon.png)]{.av .lg}
+
+[Welcome]{.nm}
+
+[10:00]{.rl}
+
+[Yesterday, today]{.ho}
+
+:::
+
+::: {.pt style="--c:#6495ED;"}
+
+[1]{.av .num}
+
+[Your own tables, no template]{.nm}
+
+[10:05 · Browser]{.rl}
+
+[Hands-on 1 · 10 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#9966CC;"}
+
+[[]{.i .i-mdi-console}]{.av}
+
+[The command line]{.nm}
+
+[10:25 · Setup]{.rl}
+
+[Your CLI.yaml]{.ho}
+
+:::
+
+::: {.pt style="--c:#45B8AC;"}
+
+[2]{.av .num}
+
+[An nf-core run from the terminal]{.nm}
+
+[10:35 · Terminal]{.rl}
+
+[Hands-on 2 · 15 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#F68B33;"}
+
+[3]{.av .num}
+
+[Collaborate and export]{.nm}
+
+[11:10 · Browser]{.rl}
+
+[Hands-on 3 · 15 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#E6779F;"}
+
+[[]{.i .i-mdi-message-question-outline}]{.av}
+
+[Wrap-up & questions]{.nm}
+
+[11:35]{.rl}
+
+[25 min, until 12:00]{.ho}
+
+:::
+
+:::
+
+::: helpbar
+
+[[]{.i .i-mdi-message-question-outline}[[Questions]{.k}[in the Zoom chat]{.s}]{.tx}]{.hb}
+
+[![](assets/people/tabaro.jpg)[[Francesco]{.k}[helps online]{.s}]{.tx}]{.hb}
+
+[[]{.i .i-mdi-school-outline}[[Step by step]{.k}[Learn › Hands-on courses]{.s}]{.tx}]{.hb}
+
+[[]{.i .i-mdi-robot-outline}[[Stuck?]{.k}[Ask DocBot in the docs]{.s}]{.tx}]{.hb}
+
+[[]{.i .i-mdi-coffee}[[Break]{.k}[11:00, 10 min]{.s}]{.tx}]{.hb}
+
+:::
+
+::: notes
+[1:00] Two hours, three episodes, and then a wrap-up with fifteen minutes for your questions at the end. One, in the browser: your own tables, when no template exists, with the Project Builder. While you do it, those who still need the command line can finish installing it with Francesco. Then ten minutes on the command line: your CLI.yaml and one command. Two: an nf-core run sent from the terminal, the ampliseq run of yesterday, now as a folder. Break at eleven. Three, back in the browser, on the ampliseq dashboard you made yesterday: label samples, comment, annotate, keep versions, export it to a file that opens without a server. Every step is in the documentation, linked in the chat, and DocBot answers in the docs if you are stuck.
+:::

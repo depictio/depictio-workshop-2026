@@ -1,0 +1,364 @@
+// Day 1: the "Your turn" flag on every hands-on step slide.
+// Zoom shares the screen as video, so the address on the slide is only a name to read:
+// the presenter pastes the link in the chat. The strip takes the place of the bottom line.
+// Layout: the title on the left; on the right, the pill on the first row; the address on its own
+// second row, across the width of the strip, so it never runs under the pill.
+//
+//   ::: {.yourturn}
+//   [[]{.i .i-mdi-hand-pointing-right}Your turn]{.yt-h}
+//   [Training material › 3. From a run › Name the project]{.yt-where}
+//   [depictio.github.io/depictio-docs/tutorials/workshop/from-nf-core-run]{.yt-url}
+//   [[]{.i .i-mdi-message-text-outline}Link in the Zoom chat]{.yt-chat}
+//   :::
+.yourturn {
+  flex: none; margin-top: 10px; padding: 9px 14px 9px 18px; border-radius: 14px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; align-items: center;
+  // the episode colour, a little darker so the white text keeps its contrast
+  background: color-mix(in srgb, var(--act) 74%, #000); color: #fff;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--act) 80%, #000);
+}
+.yourturn > p { display: contents; }
+.yourturn .yt-h {
+  grid-row: 1 / span 2; grid-column: 1; display: inline-flex; align-items: center; gap: 10px;
+  font-size: 29px; font-weight: 800; line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+}
+.yourturn .yt-h .i { font-size: 33px; }
+.yourturn .yt-where {
+  grid-row: 1; grid-column: 2; align-self: center;
+  font-size: 15.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yourturn .yt-url {
+  grid-row: 2; grid-column: 2 / span 2; align-self: start; margin-top: 1px;
+  font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: 12.5px; font-weight: 500; line-height: 1.2;
+  white-space: nowrap; color: rgba(255, 255, 255, .9);
+}
+.yourturn .yt-chat {
+  grid-row: 1; grid-column: 3; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px; background: #fff; white-space: nowrap;
+  color: color-mix(in srgb, var(--act) 70%, #000); font-size: 14px; font-weight: 800;
+}
+.yourturn .yt-chat .i { font-size: 18px; }
+
+// The Day 2 rule `.cols.hands > .frame.shot img` (full width, auto height) also reaches the
+// Day 1 step slides. It suits wide screenshots; the near-square What's new panel keeps its height.
+.cols.hands > .frame.shot img[src*="ep5_whatsnew_join"] { width: auto !important; height: 338px !important; }
+
+// Day 1: screenshots shown one per click, in the same place (an .r-stack of frames).
+// The right-hand list follows them: item i shows with the screenshot of fragment index i.
+.r-stack.stk > div { display: flex; justify-content: center; align-items: center; }
+.r-stack.stk .frame.shot { margin: 0; }
+
+// "Where data can come from": three source cards, a tag at the top right of each; the two interfaces as chips at the bottom.
+.cols.srcs { gap: 14px !important; align-items: stretch; }
+.cols.srcs { margin-top: 8px; margin-bottom: 8px; flex: 1 1 0; min-height: 0; }
+.srcs .card { position: relative; padding: 10px 14px 10px; gap: 6px; min-height: 0; }
+.srcs .card .row.between { align-items: center; }
+.srcs .cnum {
+  font-size: 12.5px; font-weight: 800; letter-spacing: 0; opacity: 1; white-space: nowrap;
+  padding: 3px 10px; border-radius: 999px; background: var(--act); color: #fff;
+}
+.srcs .cbody { flex: 1 1 auto; }
+.srcs .cbody > p:last-child { margin-top: auto; }
+.srcs .via { padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.srcs .vc {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--gray-7); background: var(--gray-1, #f1f3f5); border: 1px solid var(--hair, #dee2e6);
+}
+.srcs .vc .i { font-size: 16px; color: var(--act); }
+.srcs .wip {
+  display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+  background: var(--gray-2); color: var(--gray-7); vertical-align: 1px; white-space: nowrap;
+}
+.srcnote {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 8px; font-size: 16.5px; font-weight: 700; color: var(--gray-8);
+}
+.srcnote .i { font-size: 22px; color: var(--act); flex: none; }
+.srcs .cbody ul { margin: 0; padding-left: 22px; list-style: disc; display: flex; flex-direction: column; gap: 5px; font-size: 16.5px; line-height: 1.2; color: var(--gray-8); }
+.srcs .cbody li { display: list-item; }
+.srcs .cbody li::marker { color: var(--act); }
+.srcs .cbody li code { font-size: 15px; }
+
+// "Without a server": four formats, then two steps that follow the screenshots; smaller than the usual side list.
+.cols.bigside.exp { gap: 22px !important; }
+.cols.bigside.exp .list.side { gap: 9px !important; }
+.cols.bigside.exp .list.side .thumb.sm { width: 36px !important; height: 36px !important; border-radius: 10px; }
+.cols.bigside.exp .list.side .thumb.sm .i { font-size: 20px !important; }
+.cols.bigside.exp .list.side .ttl { font-size: 16.5px !important; line-height: 1.15; }
+.cols.bigside.exp .list.side .sub { font-size: 13.5px !important; line-height: 1.25; }
+.cols.bigside.exp .list.side.steps .li { padding: 6px 12px; }
+
+// Agenda: episode 5 is optional (its slides are the backup section at the end), so its tile is lighter.
+.agenda .pt.opt { opacity: .72; }
+.agenda .pt.opt .av { background: color-mix(in srgb, var(--c) 55%, #fff); }
+
+// Part colours follow position (theme.scss section.pN). Day 1 now ends with the wrap-up, then the backup
+// section: the wrap-up (7th part) keeps the violet of the old 8th part, the backup (8th part) takes the pink of
+// episode 5. Day 2 has six parts, so these two rules never match there.
+section.p7 { --act: var(--dp-violet); }
+section.p8 { --act: #E6779F; }
+
+// Roles slide (Day 1): a chevron between the cards, each role adds to the one before.
+.roles4.rolechain > .rc4 { position: relative; overflow: visible; }
+.roles4.rolechain > .rc4:not(:last-child)::after {
+  content: "›"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 50%; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg, #fff); border: 1px solid #d9dce3; color: #6b7280;
+  font-size: 20px; line-height: 1; font-weight: 600;
+}
+
+// "Who are you?" poll (Day 1 welcome): two question columns.
+.whopoll { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; flex: 1; min-height: 0; margin-top: 4px; max-height: 590px; }
+.whopoll p { margin: 0; }
+.whopoll .wq { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid var(--gray-3, #e5e7eb);
+  border-radius: 18px; padding: 16px 18px; }
+.whopoll .qh { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: var(--gray-9); margin-top: 2px; }
+.whopoll .qh .n { width: 30px; height: 30px; border-radius: 50%; background: var(--act); color: #fff; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.whopoll .wopts { display: flex; flex-direction: column; gap: 6px; }
+.whopoll .wo { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--gray-8, #374151); line-height: 1.2;
+  padding: 5px 10px; border-radius: 10px; background: var(--gray-0, #f8f9fa); }
+.whopoll .wo .let { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--act); color: var(--act);
+  font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.whopoll .wo .i { font-size: 22px; color: var(--act); flex: none; }
+.whopoll .wfree { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--gray-7); line-height: 1.3;
+  padding: 10px 12px; border-radius: 10px; border: 1.5px dashed var(--gray-4, #ced4da); }
+.whopoll .wfree .i { font-size: 22px; color: var(--act); flex: none; }
+
+// Live Mentimeter results (Day 1 polls): the embed fills the slide body.
+.menti-live { flex: 1; min-height: 0; margin-top: 6px; border-radius: 16px; overflow: hidden; border: 1px solid var(--gray-3, #e5e7eb); background: #fff; }
+.menti-live iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+.menti.menti-empty { flex: 1; min-height: 0; margin-top: 6px; border-radius: 16px; border: 2px dashed var(--gray-4, #ced4da);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: var(--gray-6); }
+.menti.menti-empty p, .menti.menti-empty > span { margin: 0; display: block; }
+.menti.menti-empty .i { font-size: 64px; color: var(--act); }
+.menti.menti-empty strong { color: var(--gray-9); }
+
+// Poll 2 (Day 1): bigger pipeline logos, kept inside their card.
+.poll.qpoll .opt { gap: 6px; }
+.poll.qpoll .nfl { min-height: 0; gap: 6px 14px; flex-wrap: nowrap; }
+.poll.qpoll .nfl img { height: 32px; }
+
+/* A lesson page in a slide (.docpage, components.lua + after.html) */
+.reveal .docpage { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 6px;
+  border: 1px solid var(--gray-3, #e5e7eb); border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .08); }
+.docpage .df-bar { display: flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px;
+  background: var(--gray-1, #f8f9fa); border-bottom: 1px solid var(--gray-3, #e5e7eb); font-size: 15px; }
+.docpage .df-bar > .i { width: 18px; height: 18px; color: var(--acc, #6c5ce7); }
+.docpage .df-title { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docpage .df-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 8px;
+  border: 1px solid var(--gray-3, #dee2e6); background: #fff; color: #212529; font: inherit; font-size: 13px;
+  line-height: 1.4; cursor: pointer; text-decoration: none; }
+.docpage .df-btn:hover { border-color: var(--acc, #6c5ce7); color: var(--acc, #6c5ce7); }
+.docpage .df-btn .i { width: 16px; height: 16px; }
+.docpage .df-nav .df-l { display: none; }
+.docpage iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: #fff; }
+.docpage.apppage .df-bar > .i { color: var(--p2, #3b82f6); }
+.apppage.apppage-empty { flex: 1; min-height: 0; margin-top: 6px; border-radius: 14px; border: 2px dashed var(--gray-4, #ced4da);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--gray-7, #495057); text-align: center; }
+.apppage.apppage-empty p { margin: 0; }
+.apppage.apppage-empty .i { width: 44px; height: 44px; color: var(--gray-5, #adb5bd); }
+.docpage .df-view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.docpage .df-view > iframe { position: absolute; top: 0; left: 0; width: calc(100% / var(--z, 1)); height: calc(100% / var(--z, 1));
+  max-width: none; max-height: none; transform: scale(var(--z, 1)); transform-origin: 0 0; }
+
+/* Docs and Depictio side by side (after.html): fixed over the slide's .ws-slot, or
+   over the whole tab; the iframes never move, so they never reload. */
+.reveal .ws-slot { flex: 1; min-height: 0; margin-top: 6px; }
+html.wso-drag iframe { pointer-events: none; }
+.wso { display: none; position: fixed; z-index: 60; flex-direction: column; background: #fff; border: 1px solid #dee2e6;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, .1);
+  font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #212529; }
+html.wso-on .wso { display: flex; }
+html.wso-full .wso { border-radius: 0; border: 0; box-shadow: none; }
+.wso button, .wso a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 8px; border-radius: 7px;
+  border: 1px solid #dee2e6; background: #fff; color: #212529; font: inherit; line-height: 1.35; cursor: pointer; text-decoration: none; }
+.wso button:hover, .wso a:hover { border-color: #6c5ce7; color: #6c5ce7; }
+.wso .i { width: 16px; height: 16px; }
+.wso .on { background: #efeefe; border-color: #6c5ce7; color: #5b4bd6; }
+.wso-sp { flex: 1; }
+.wso-panes { flex: 1; min-height: 0; display: flex; }
+.wso-pane { display: flex; flex-direction: column; min-width: 0; }
+.wso-pane[data-k=docs] { flex: 0 0 calc((100% - 34px) * var(--split, .5)); }
+.wso-pane[data-k=app] { flex: 1 1 0; }
+.wso-nodocs .wso-pane[data-k=docs], .wso-noapp .wso-pane[data-k=app] { display: none; }
+.wso-noapp .wso-pane[data-k=docs] { flex: 1 1 0; }
+.wso-pane header { display: flex; align-items: center; gap: 5px; padding: 3px 6px; background: #f8f9fa; border-bottom: 1px solid #dee2e6;
+  color: #495057; white-space: nowrap; overflow: hidden; }
+.wso-pane header b { color: #212529; }
+.wso-pane header a { padding: 2px 5px; }
+.wso-view { position: relative; flex: 1; min-height: 0; }
+.wso-view { overflow: hidden; }
+.wso-view iframe { position: absolute; top: 0; left: 0; width: calc(100% / var(--z, 1)); height: calc(100% / var(--z, 1));
+  max-width: none; max-height: none; transform: scale(var(--z, 1)); transform-origin: 0 0; border: 0; background: #fff; }
+.wso-zoom { display: inline-flex; }
+.wso .wso-zoom button { padding: 2px 7px; border-radius: 0; margin-left: -1px; }
+.wso .wso-zoom button:first-child { border-radius: 7px 0 0 7px; }
+.wso .wso-zoom button:last-child { border-radius: 0 7px 7px 0; }
+.wso .wso-pct { min-width: 46px; font-variant-numeric: tabular-nums; }
+.wso-narrow [data-w=follow] span, .wso-narrow [data-w=full] span { display: none; }
+.wso-div { flex: 0 0 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: #f1f3f5; border-left: 1px solid #dee2e6; border-right: 1px solid #dee2e6; cursor: col-resize; outline: none; }
+.wso-div:hover, .wso-div:focus-visible { background: #e9e7fd; }
+.wso .wso-div button { width: 28px; height: 34px; padding: 0; border-radius: 8px; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.wso .wso-div button:disabled { opacity: .35; cursor: default; }
+.wso .wso-div .i { width: 20px; height: 20px; }
+.wso .wso-div .wso-ratio { height: auto; padding: 3px 0; flex-direction: column; gap: 0; font-size: 10px; line-height: 1.25; font-variant-numeric: tabular-nums; color: #495057; }
+.wso .wso-div .wso-ratio span:first-child { border-bottom: 1px solid #dee2e6; }
+.wso-pane[data-k=docs] { transition: flex-basis .18s ease; }
+html.wso-drag .wso-pane[data-k=docs] { transition: none; }
+.wso-ask { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 20px; text-align: center; color: #495057; background: #fff; }
+.wso-asking .wso-ask { display: flex; }
+.wso-ask > .i { width: 36px; height: 36px; color: #adb5bd; }
+.wso-ask b { font-size: 16px; color: #212529; }
+.wso-ask input { width: min(380px, 92%); padding: 7px 10px; border: 1px solid #ced4da; border-radius: 8px; font: inherit; }
+.wso .wso-ask button { border: 0; background: #6c5ce7; color: #fff; font-weight: 600; padding: 6px 16px; }
+.ws-toggle { position: fixed; z-index: 50; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid #dee2e6; background: rgba(255, 255, 255, .9); color: #495057; font: 13px Inter, system-ui, sans-serif;
+  cursor: pointer; opacity: .45; transition: opacity .15s; }
+.ws-toggle:hover { opacity: 1; color: #6c5ce7; border-color: #6c5ce7; }
+.ws-toggle .i { width: 16px; height: 16px; }
+html.wso-full .ws-toggle { display: none; }
+.reveal section:has(.ws-slot) .t-h1 { font-size: 28px; }
+.reveal section:has(.ws-slot) .head { margin-bottom: 4px; }
+.reveal .ws-slot { margin-top: 2px; }
+
+// Access modes slide: three cards of the same shape, then the same icon lines below
+.reveal .roles4.authmodes { flex: none; max-height: none; grid-auto-rows: 1fr; margin-top: 6px; }
+.reveal .roles4.authmodes .rc4 { gap: 10px; padding: 14px 18px; }
+.reveal .roles4.authmodes .rc4 .do { min-height: 0; }
+.reveal .authlists { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-top: 18px; padding: 0 4px; }
+.reveal .authcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.reveal .authcol .dos { display: flex; flex-direction: column; gap: 10px; }
+.reveal .authcol .dos.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+.reveal .authcol p { margin: 0; }
+.reveal .authcol .do { display: flex; align-items: flex-start; gap: 9px; font-size: 15px; line-height: 1.3; color: var(--gray-8); }
+.reveal .authcol .do > .i { flex: none; font-size: 20px; color: var(--c); margin-top: -1px; }
+.reveal .authcol .do strong { color: var(--gray-9); }
+
+// "One dataset, many questions": two cards of the access slide's shape, creator then readers
+.reveal .roles4.authmodes.share2 { grid-template-columns: 1fr 1fr; gap: 34px; }
+.reveal .authlists:has(> .authcol:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; gap: 34px; }
+
+// "What Depictio changes": a comparison grid, the Depictio column lifted
+.reveal .cmpgrid { display: grid; grid-template-columns: 1.05fr 1fr 1fr 1fr 1.15fr; column-gap: 10px; row-gap: 0; margin-top: 4px; }
+.reveal .cmpgrid > p { margin: 0; display: flex; }
+.reveal .cmpgrid .colh, .reveal .cmpgrid .cell, .reveal .cmpgrid .rowh { flex: 1; display: flex; padding: 10px 12px; }
+.reveal .cmpgrid .colh { flex-direction: column; align-items: flex-start; gap: 2px; padding-bottom: 12px; border-bottom: 2px solid var(--gray-2); }
+.reveal .cmpgrid .colh > .i { font-size: 26px; color: var(--gray-6); margin-bottom: 4px; }
+.reveal .cmpgrid .colh .lg { height: 30px; width: auto; margin: 0 0 4px; }
+.reveal .cmpgrid .colh .h { font-size: 17px; font-weight: 800; color: var(--gray-9); }
+.reveal .cmpgrid .colh .s { font-size: 13px; color: var(--gray-6); }
+.reveal .cmpgrid .rowh { flex-direction: column; justify-content: center; border-bottom: 1px solid var(--gray-2); }
+.reveal .cmpgrid .rowh .rt { font-size: 16px; font-weight: 800; color: var(--gray-9); }
+.reveal .cmpgrid .rowh .rs { font-size: 13px; color: var(--gray-6); }
+.reveal .cmpgrid .cell { align-items: center; gap: 9px; font-size: 14.5px; line-height: 1.25; color: var(--gray-7); border-bottom: 1px solid var(--gray-2); }
+.reveal .cmpgrid .cell > .i { flex: none; font-size: 24px; }
+.reveal .cmpgrid .cell.yes > .i { color: #2f9e44; }
+.reveal .cmpgrid .cell.half > .i { color: #f08c00; }
+.reveal .cmpgrid .cell.no > .i { color: #e03131; }
+.reveal .cmpgrid .cell.na > .i { color: var(--gray-5); }
+.reveal .cmpgrid .dp { background: #f3f0ff; border-left: 3px solid #7048e8; color: var(--gray-9); font-weight: 700; }
+.reveal .cmpgrid .colh.dp { border-radius: 14px 14px 0 0; border-bottom-color: #d0bfff; }
+.reveal .cmpgrid .colh.dp .h { color: #6741d9; }
+.reveal .cmpgrid > p:last-child .dp { border-radius: 0 0 14px 0; }
+
+// compact pass: horizontal column heads, tighter rows, room for the strip below
+.reveal .cmpgrid .colh { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 0; align-items: center; padding: 8px 12px 10px; }
+.reveal .cmpgrid .colh > .i, .reveal .cmpgrid .colh .lg { grid-row: span 2; margin: 0; }
+.reveal .cmpgrid .colh .lg { height: 28px; }
+.reveal .cmpgrid .cell, .reveal .cmpgrid .rowh { padding: 7px 12px; min-height: 58px; }
+.reveal .cmpgrid .cell { font-size: 14px; }
+.reveal .cmpgrid .cell > .i { font-size: 22px; }
+.reveal .cmpgrid .rowh .rt { font-size: 15px; }
+.reveal .cmpgrid .rowh .rs { font-size: 12.5px; }
+.reveal section:has(.cmpgrid) .authlists { margin-top: 14px; }
+.reveal .cmpgrid { flex: none; align-content: start; grid-auto-rows: auto; height: auto; }
+.reveal .cmpgrid .cell, .reveal .cmpgrid .rowh { min-height: 0; padding: 6px 10px; }
+.reveal .cmpgrid .cell { font-size: 13px; }
+.reveal .cmpgrid .cell > .i { font-size: 19px; }
+.reveal .cmpgrid .rowh .rt { font-size: 14px; }
+.reveal .cmpgrid .rowh .rs { font-size: 11.5px; }
+.reveal .cmpgrid .colh { padding: 6px 10px 8px; }
+.reveal .cmpgrid .colh .h { font-size: 15px; }
+.reveal .cmpgrid .colh .s { font-size: 11.5px; }
+.reveal .cmpgrid .colh > .i { font-size: 22px; }
+.reveal .cmpgrid .colh .lg { height: 24px; }
+.reveal section:has(.cmpgrid) .authcol .do { font-size: 13.5px; }
+.reveal section:has(.cmpgrid) .authlists.authlists.authlists { grid-template-columns: 1fr 1.9fr; }
+
+// real logos: inline in column heads and cells, in place of the icon on integration lines
+.reveal .cmpgrid img.lgs { display: inline-block; height: 14px; width: auto; max-width: none; margin: 0 4px 0 0; vertical-align: -2px; box-shadow: none; border: 0; }
+.reveal .cmpgrid img.lgs.wide { height: 13px; }
+.reveal .cmpgrid .colh .s { display: block; }
+.reveal .cmpgrid .cell img.lgs { height: 15px; }
+.reveal .authcol .do > img.lgi { flex: none; width: 22px; height: 22px; object-fit: contain; margin: 0; box-shadow: none; border: 0; }
+
+// logo pass 2: wider Depictio column, logo sizes per mark, integrations as four logo-topped columns
+.reveal .cmpgrid { grid-template-columns: 1fr .95fr .95fr .95fr 1.3fr; }
+.reveal .cmpgrid .colh .s { white-space: nowrap; }
+.reveal .cmpgrid img.lgs.ebi { height: 12px; }
+.reveal .cmpgrid img.lgs.zen { height: 20px; vertical-align: -6px; }
+.reveal .cmpgrid .cell, .reveal .cmpgrid .rowh { padding-top: 5px; padding-bottom: 5px; }
+.reveal section:has(.cmpgrid) .authlists.authlists.authlists { grid-template-columns: 1fr 2.6fr; gap: 28px; margin-top: 10px; }
+.reveal .authcol .dos.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reveal .authcol .dos.four .do { flex-direction: column; gap: 6px; }
+.reveal .authcol .dos.four .do > img.lgi { width: auto; height: 22px; max-width: 100%; object-fit: contain; object-position: left center; }
+.reveal .cmpgrid img.lgs.ebi { height: 14px; }
+.reveal .cmpgrid img.lgs.zen { height: 13px; vertical-align: -1px; }
+.reveal .authcol .dos.four .do > img.lgi { height: 24px; }
+.reveal .cmpgrid { grid-template-columns: 1.1fr .95fr .95fr .95fr 1.3fr; }
+.reveal .cmpgrid { grid-template-columns: 1.05fr .9fr .9fr .95fr 1.45fr; }
+.reveal .cmpgrid { grid-template-columns: 1.15fr .85fr .85fr .9fr 1.45fr; }
+.reveal .cmpgrid .rowh .rt { white-space: nowrap; }
+.reveal section:has(.cmpgrid) .authcol .gl { white-space: nowrap; letter-spacing: .08em; }
+.reveal section:has(.cmpgrid) .authcol:first-child .gl { white-space: normal; }
+.reveal .cmpgrid .nw { white-space: nowrap; }
+// logo-led lines inside a cell: logo at left, text after, one line each
+.reveal .cmpgrid .lns { display: flex; flex-direction: column; gap: 3px; }
+.reveal .cmpgrid .lns .ln { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.reveal .cmpgrid .lns .ln > img.lgs { flex: none; width: 17px; height: 17px; object-fit: contain; margin: 0; vertical-align: 0; }
+.reveal .cmpgrid .lns .ln > .i { flex: none; width: 17px; font-size: 17px; color: var(--gray-7); }
+.reveal .cmpgrid > p { min-width: 0; }
+.reveal .cmpgrid { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,.9fr) minmax(0,1.45fr); }
+.reveal .cmpgrid .lns .ln { white-space: normal; }
+.reveal .cmpgrid { grid-template-columns: minmax(0,1fr) minmax(0,1.02fr) minmax(0,.95fr) minmax(0,1.02fr) minmax(0,1.3fr); }
+
+// Paper look for the side lists (Depictio "Paper": white panel, hairline, light icons, one line each)
+.reveal .cols .list.side.annside.paper { align-self: center; justify-content: flex-start !important; gap: 0 !important; padding: 6px 22px; background: #fff; border: 1px solid var(--gray-2); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05); }
+.reveal .cols .list.side.annside.paper > .li { display: flex; align-items: flex-start; gap: 14px; padding: 15px 0 !important; background: none; border: 0; border-bottom: 1px solid var(--gray-2); border-radius: 0; box-shadow: none; }
+.reveal .cols .list.side.annside.paper > .li:last-child { border-bottom: 0; }
+.reveal .cols .list.side.annside.paper > .li .thumb { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--gc, #7048e8) 9%, #fff); box-shadow: none; border: 0; transition: background .2s; }
+.reveal .cols .list.side.annside.paper > .li .thumb .i { font-size: 22px; color: var(--gc, #7048e8); }
+.reveal .cols .list.side.annside.paper > .li .ttl { color: var(--gray-9); font-size: 17px; font-weight: 700; line-height: 1.25; }
+.reveal .cols .list.side.annside.paper > .li .sub { color: var(--gray-6); font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.reveal .cols .list.side.annside.paper > .li.current-fragment .thumb { background: var(--gc, #7048e8); }
+.reveal .cols .list.side.annside.paper > .li.current-fragment .thumb .i { color: #fff; }
+.reveal .cols .list.side.annside.paper > .li .ttl { font-size: 16px !important; font-weight: 700 !important; }
+.reveal .cols .list.side.annside.paper > .li .sub { font-size: 13px !important; }
+.reveal .cols .list.side.annside.paper > .li { padding: 11px 0 !important; }
+.reveal .cols .list.side.annside.paper > .li .thumb { width: 32px !important; height: 32px !important; border-radius: 9px !important; }
+.reveal .cols .list.side.annside.paper > .li .thumb .i { font-size: 19px !important; }
+
+// Review flags (temporary): slides proposed for cut / move / merge
+.reveal .slides section[data-flag]::after { content: attr(data-flag); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 50; padding: 6px 16px; border-radius: 999px; font: 700 15px/1.2 var(--font-sans, Inter, sans-serif); letter-spacing: .01em; white-space: nowrap; pointer-events: none; background: #fff4e6; color: #d9480f; border: 2px dashed #fd7e14; }
+.reveal .slides section[data-flagk="cut"]::after { background: #fff5f5; color: #c92a2a; border-color: #fa5252; }
+.reveal .slides section[data-flagk="merge"]::after { background: #f3f0ff; color: #6741d9; border-color: #845ef7; }
+.reveal .slides section[data-flag]::after { top: 2px; left: auto; right: 18px; transform: none; font-size: 12.5px; padding: 3px 12px; }
+
+// Anatomy: the six colours of the lesson (ws-g1..6), on the marks and on the legend bands
+.reveal .anat .mk { background: var(--ag) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 2px 8px rgba(0,0,0,.18) !important; }
+.reveal .anat .legend { gap: 8px; }
+.reveal .anat .it { padding: 8px 12px; border-left: 3px solid var(--ag); background: color-mix(in srgb, var(--ag) 7%, #fff); border-radius: 0 8px 8px 0; align-items: center; }
+.reveal .anat .it .n { background: var(--ag) !important; }
+.reveal .anat .it .t { font-size: 16px; }
+.reveal .anat .it .d { font-size: 13px; }
+.reveal .anat .shot .mk:nth-of-type(1), .reveal .anat .legend > .it:nth-of-type(1) { --ag: #6495ED; }
+.reveal .anat .shot .mk:nth-of-type(2), .reveal .anat .legend > .it:nth-of-type(2) { --ag: #9966CC; }
+.reveal .anat .shot .mk:nth-of-type(3), .reveal .anat .legend > .it:nth-of-type(3) { --ag: #12b886; }
+.reveal .anat .shot .mk:nth-of-type(4), .reveal .anat .legend > .it:nth-of-type(4) { --ag: #F68B33; }
+.reveal .anat .shot .mk:nth-of-type(5), .reveal .anat .legend > .it:nth-of-type(5) { --ag: #E6779F; }
+.reveal .anat .shot .mk:nth-of-type(6), .reveal .anat .legend > .it:nth-of-type(6) { --ag: #1098AD; }
+.reveal .cols img.archfig { width: 100%; height: auto; max-height: 560px; object-fit: contain; border: 0; box-shadow: none; }

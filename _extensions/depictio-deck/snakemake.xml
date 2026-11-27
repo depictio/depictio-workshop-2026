@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language SYSTEM "language.dtd">
+<language name="Snakemake" section="Scripts" extensions="Snakefile;*.smk" version="1" kateversion="5.0" casesensitive="1">
+  <highlighting>
+    <list name="directives"><item>rule</item><item>checkpoint</item><item>input</item><item>output</item><item>params</item><item>threads</item><item>resources</item><item>shell</item><item>script</item><item>run</item><item>conda</item><item>container</item><item>envmodules</item><item>localrule</item><item>wildcards</item><item>expand</item><item>storage</item><item>temp</item></list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <keyword attribute="Directive" String="directives" context="#stay"/>
+        <IncludeRules context="##Python"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Directive" defStyleNum="dsKeyword"/>
+    </itemDatas>
+  </highlighting>
+</language>

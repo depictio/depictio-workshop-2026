@@ -1,0 +1,23 @@
+---
+pagetitle: "Depictio hands-on workshop, Day 2"
+author: "Thomas Weber"
+lang: en
+format:
+  depictio-deck-revealjs:
+    output-file: day2.html
+execute:
+  eval: false
+  echo: true
+---
+
+{{< include slides/day2/01-welcome.qmd >}}
+
+{{< include slides/day2/02-builder.qmd >}}
+
+{{< include slides/day2/03-cli.qmd >}}
+
+{{< include slides/day2/04-nf-core-run.qmd >}}
+
+{{< include slides/day2/05-collaborate.qmd >}}
+
+{{< include slides/day2/06-wrap-up.qmd >}}

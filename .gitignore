@@ -1,0 +1,20 @@
+.DS_Store
+.quarto/
+/index_files/
+/index.html
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Not for the public repository
+participants/
+.backup-*/
+.claude/
+plans/
+openwebui-kb/
+local/
+
+# Old test decks, not part of the workshop
+/day2-a*
+/day2-b*
+/index_files/

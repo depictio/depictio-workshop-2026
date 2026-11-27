@@ -1,0 +1,387 @@
+<script src="assets/js/rose.js"></script>
+<script>
+/* Titles stay on one line and clear the corner pill (same logic as the Summit 26 deck). */
+(function () {
+  const MIN_FS = 24;
+  function apply() {
+    document.querySelectorAll('.reveal .slides section').forEach(s => {
+      const h1 = s.querySelector('.head .t-h1');
+      if (!h1) return;
+      const pill = s.querySelector('.pill.corner');
+      const prev = s.style.display;
+      s.style.display = 'block';
+      const k = (window.Reveal && Reveal.getScale) ? Reveal.getScale() : 1;
+      if (h1.dataset.fitBase === undefined) h1.dataset.fitBase = h1.style.fontSize || '';
+      h1.style.fontSize = h1.dataset.fitBase;
+      h1.style.setProperty('--pillgap', '0px');
+      let gap = 0;
+      if (pill && pill.getClientRects().length) {   // a hidden pill (Paper style) takes no room
+        const over = (h1.getBoundingClientRect().right - pill.getBoundingClientRect().left) / k;
+        gap = Math.max(0, Math.round(over) + 14);
+        h1.style.setProperty('--pillgap', gap + 'px');
+      }
+      const probe = h1.cloneNode(true);
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;width:max-content;--pillgap:0px;';
+      probe.style.fontSize = getComputedStyle(h1).fontSize;
+      h1.parentElement.appendChild(probe);
+      const nat = probe.getBoundingClientRect().width / k;
+      probe.remove();
+      const room = h1.getBoundingClientRect().width / k - gap;
+      const base = parseFloat(getComputedStyle(h1).fontSize);
+      if (room > 0 && nat > room) h1.style.fontSize = Math.max(MIN_FS, Math.floor(base * room / nat * 2) / 2) + 'px';
+      s.style.display = prev;
+    });
+  }
+  (function wait() {
+    if (!(window.Reveal && Reveal.on)) return setTimeout(wait, 100);
+    Reveal.on('ready', apply);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+    apply();
+  })();
+})();
+
+/* A click grows a clip to the full slide and back, and the clip keeps playing. */
+(function () {
+  function flip(el, on) {
+    if (!el || el.classList.contains('zoomed') === on) return;
+    const k = (window.Reveal && Reveal.getScale) ? Reveal.getScale() : 1;
+    const a = el.getBoundingClientRect();
+    el.classList.toggle('zoomed', on);
+    const b = el.getBoundingClientRect();
+    el.style.transition = 'none';
+    el.style.transformOrigin = '0 0';
+    el.style.transform = 'translate(' + (a.left - b.left) / k + 'px,' + (a.top - b.top) / k + 'px) scale(' + a.width / b.width + ',' + a.height / b.height + ')';
+    el.getBoundingClientRect();
+    el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+    el.style.transform = '';
+  }
+  document.querySelectorAll('.zoomable').forEach(el => el.addEventListener('click', () => flip(el, !el.classList.contains('zoomed'))));
+  (function wait() {
+    if (!(window.Reveal && Reveal.on)) return setTimeout(wait, 100);
+    Reveal.on('slidechanged', e => { if (e.previousSlide) e.previousSlide.querySelectorAll('.zoomable.zoomed').forEach(el => el.classList.remove('zoomed')); });
+  })();
+})();
+
+/* A clip and its tiles (Summit 26, slide 5): the tile the clip is showing lights up and
+   fills with its progress, a click on a tile or on the strip under the clip jumps there.
+   The cues sit on the tiles' container: cues="tile:start,tile:start,..." in seconds. */
+(function () {
+  document.querySelectorAll('.vsteps[data-cues]').forEach(steps => {
+    const CUES = steps.dataset.cues.split(',').map(c => c.split(':').map(Number));
+    const sec = steps.closest('section');
+    const video = sec && sec.querySelector('video');
+    const bar = sec && sec.querySelector('.vbar');
+    const chips = Array.from(steps.querySelectorAll('[data-cue]'));
+    if (!video || !chips.length) return;
+    const byChip = new Map(chips.map(c => [+c.dataset.cue, c]));
+    let segs = [];
+    function link(chip, on) {
+      const tile = byChip.get(chip);
+      if (tile) tile.classList.toggle('linked', on);
+      segs.forEach(s => { if (s.chip === chip) s.el.classList.toggle('linked', on); });
+    }
+    chips.forEach(c => {
+      const prog = document.createElement('div');
+      prog.className = 'prog';
+      prog.innerHTML = '<i></i>';
+      c.appendChild(prog);
+      const first = CUES.find(q => q[0] === +c.dataset.cue);
+      if (!first) return;
+      c.classList.add('seekable');
+      c.addEventListener('click', () => { video.currentTime = first[1] + 0.05; video.play(); });
+      c.addEventListener('mouseenter', () => link(+c.dataset.cue, true));
+      c.addEventListener('mouseleave', () => link(+c.dataset.cue, false));
+    });
+    function build() {
+      const dur = video.duration;
+      if (!bar || !dur || !isFinite(dur) || segs.length) return;
+      segs = CUES.map((c, i) => {
+        const a = c[1], b = i + 1 < CUES.length ? CUES[i + 1][1] : dur;
+        const el = document.createElement('div');
+        el.className = 'seg';
+        el.style.flex = (b - a) + ' 0 0';
+        el.innerHTML = '<div class="fill"></div>';
+        el.addEventListener('click', () => { video.currentTime = a + 0.05; video.play(); });
+        el.addEventListener('mouseenter', () => link(c[0], true));
+        el.addEventListener('mouseleave', () => link(c[0], false));
+        bar.appendChild(el);
+        return { a, b, el, chip: c[0], fill: el.firstChild };
+      });
+    }
+    let current = -2;
+    function apply() {
+      build();
+      const t = video.currentTime;
+      let hit = -1, span = null;
+      for (let i = 0; i < CUES.length; i++) {
+        const a = CUES[i][1], b = i + 1 < CUES.length ? CUES[i + 1][1] : Infinity;
+        if (t >= a && t < b) { hit = CUES[i][0]; span = [a, Math.min(b, video.duration || b)]; break; }
+      }
+      segs.forEach(s => {
+        const p = Math.max(0, Math.min(1, (t - s.a) / (s.b - s.a)));
+        s.fill.style.width = (p * 100) + '%';
+        s.el.classList.toggle('done', t >= s.b);
+      });
+      if (span) {
+        const tile = byChip.get(hit);
+        if (tile) tile.querySelector('.prog i').style.width = (Math.max(0, Math.min(1, (t - span[0]) / (span[1] - span[0]))) * 100) + '%';
+      }
+      if (hit === current) return;
+      current = hit;
+      steps.classList.toggle('cueing', hit >= 0);
+      chips.forEach(c => {
+        const on = +c.dataset.cue === hit;
+        c.classList.toggle('cued', on);
+        if (!on) c.querySelector('.prog i').style.width = '0%';
+      });
+    }
+    ['timeupdate', 'seeked', 'loadedmetadata'].forEach(e => video.addEventListener(e, apply));
+    apply();
+  });
+})();
+
+/* Title slide: the logo drawn as a polar-area chart. */
+(function () {
+  const svg = document.getElementById('rose-title');
+  if (!svg || !window.DepictioRose) return;
+  const cfg = { variant: 'fan', speed: 1.2, hold: 1.2, zeta: .35, disc: .7 };
+  const wedges = DepictioRose.build(svg, 'rt');
+  const go = () => DepictioRose.play(wedges, cfg.variant, cfg);
+  (function wait() {
+    if (!(window.Reveal && Reveal.on)) return setTimeout(wait, 100);
+    Reveal.on('slidechanged', e => { if (e.indexh === 0) go(); });
+    go();
+  })();
+})();
+</script>
+<script>
+/* Docs and Depictio, side by side: the training material on the left and a Depictio
+   server on the right, in two iframes that stay loaded for the whole deck (sign-in,
+   scroll position). They show where a slide has a .workspace block, or over the
+   whole tab (Full tab, or the D key, from any slide). Both sides follow the slides:
+   - Docs: the slide's .workspace doc=, its .docpage, or its longest lesson link.
+   - Depictio: the slide's .workspace app=, its .apppage, or the `app-pages` map
+     (local/workshop.yml: from a slide on, a page), on `app-base`; without an
+     address, one pasted once in the side, kept in this browser only.
+   The slide buttons of the bar work in Full tab too: the sides follow. */
+(function () {
+  function cfg() { return window.DEPICTIO_DECK_CONFIG || {}; }
+  var PUB = 'https://depictio.github.io/depictio-docs/latest/';
+  var KEY = 'depictio-deck:workspace';
+  var STOPS = [0, 0.3, 0.5, 0.7, 1];
+  var root = document.documentElement, ov = null, frames = {}, full = false;
+  var ZOOMS = [0.5, 0.6, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+  /* zoom per side, on the slide and in Full tab: the server is laid out wider
+     (1/zoom) and scaled down, so a whole dashboard fits the slide */
+  var st = { split: 0.5, follow: true, app: '', zoom: { slot: { docs: 0.9, app: 0.75 }, full: { docs: 1, app: 1 } } };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (!(saved.zoom && saved.zoom.slot && saved.zoom.full)) delete saved.zoom;
+    Object.assign(st, saved);
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function docsBase() { return cfg().docs || PUB; }
+  function appBase() { var b = cfg().app || st.app || ''; return b ? b.replace(/\/*$/, '/') : ''; }
+  function abs(base, u) { return /^https?:\/\//.test(u) ? u : (base ? base + u.replace(/^\/+/, '') : null); }
+  function icon(n) { return '<span class="i i-' + n + '"></span>'; }
+  function cur() { return window.Reveal && Reveal.getCurrentSlide(); }
+
+  function pane(k, name, ic, left, right) {
+    return '<section class="wso-pane" data-k="' + k + '"><header>' + (left || '') + icon(ic) + '<b>' + name + '</b><span class="wso-sp"></span>' +
+      '<span class="wso-zoom"><button type="button" data-w="zoom" data-k="' + k + '" data-d="-1" title="Zoom out">−</button>' +
+      '<button type="button" data-w="zoom" data-k="' + k + '" data-d="0" class="wso-pct" title="Back to the default zoom"></button>' +
+      '<button type="button" data-w="zoom" data-k="' + k + '" data-d="1" title="Zoom in">+</button></span>' +
+      '<a data-w="open" data-k="' + k + '" target="_blank" rel="noopener" title="Open in a new tab">' + icon('mdi-open-in-new') + '</a>' +
+      (right || '') + '</header><div class="wso-view"></div></section>';
+  }
+  function build() {
+    ov = document.createElement('div');
+    ov.className = 'wso';
+    ov.innerHTML =
+      '<div class="wso-panes">' +
+        pane('docs', 'Docs', 'mdi-book-open-page-variant-outline',
+          '<button type="button" data-w="prev" title="Previous slide">' + icon('mdi-chevron-left') + '</button>' +
+          '<button type="button" data-w="next" title="Next slide">' + icon('mdi-chevron-right') + '</button>') +
+        '<div class="wso-div" title="Drag to resize, or use the arrows">' +
+          '<button type="button" data-w="wider" data-k="app" title="Move the divider left: more room for Depictio">' + icon('mdi-chevron-left') + '</button>' +
+          '<button type="button" data-w="half" class="wso-ratio" title="Back to half and half"></button>' +
+          '<button type="button" data-w="wider" data-k="docs" title="Move the divider right: more room for the docs">' + icon('mdi-chevron-right') + '</button>' +
+        '</div>' +
+        pane('app', 'Depictio', 'mdi-monitor-dashboard', '',
+          '<button type="button" data-w="follow" title="Both sides follow the slides">' + icon('mdi-link-variant') + '<span>Follow</span></button>' +
+          '<button type="button" data-w="full"></button>') +
+      '</div>';
+    ['docs', 'app'].forEach(function (k) {
+      var f = document.createElement('iframe');
+      f.title = k === 'docs' ? 'Training material' : 'Depictio';
+      if (k === 'app') f.allow = 'clipboard-write; fullscreen';
+      ov.querySelector('.wso-pane[data-k=' + k + '] .wso-view').appendChild(f);
+      frames[k] = f;
+    });
+    var ask = document.createElement('form');
+    ask.className = 'wso-ask';
+    ask.innerHTML = icon('mdi-monitor-dashboard') + '<b>Depictio server</b>' +
+      '<span>Paste its address once: it stays in this browser, not in the slides.</span>' +
+      '<input type="url" placeholder="https://..." required><button type="submit">Open</button>';
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault(); st.app = ask.querySelector('input').value.trim(); save(); follow(true);
+    });
+    ov.querySelector('.wso-pane[data-k=app] .wso-view').appendChild(ask);
+    ov.addEventListener('click', onClick);
+    drag(ov.querySelector('.wso-div'));
+    document.body.appendChild(ov);
+  }
+
+  /* What each side shows for a slide. */
+  function targets(slide) {
+    var t = {}, w = slide && slide.querySelector('.ws-slot');
+    if (!slide) return t;
+    if (w && w.dataset.doc) t.docs = abs(docsBase(), w.dataset.doc);
+    if (w && w.dataset.app) t.app = abs(appBase(), w.dataset.app);
+    if (!t.docs) {
+      var d = slide.querySelector('.docpage:not(.apppage) [data-df=tab]');
+      if (d) t.docs = d.dataset.url;
+      else slide.querySelectorAll('a[href*="depictio-docs/latest/tutorials/"]').forEach(function (a) {
+        var h = a.getAttribute('href').replace(PUB, docsBase());
+        if (!t.docs || h.length > t.docs.length) t.docs = h;
+      });
+    }
+    if (!t.app) {
+      var a = slide.querySelector('.apppage [data-df=tab]');
+      if (a) t.app = a.dataset.url;
+      else {
+        var map = {}; (cfg().pages || []).forEach(function (p) { map[p[0]] = p[1]; });
+        var all = Reveal.getSlides(), i = all.indexOf(slide);
+        for (; i >= 0 && !t.app; i--) if (map[all[i].id]) t.app = abs(appBase(), map[all[i].id]);
+      }
+    }
+    return t;
+  }
+  function load(k, url) {
+    if (!url || frames[k].dataset.url === url) return;
+    frames[k].dataset.url = url; frames[k].src = url;
+  }
+  function follow(force) {
+    if (!ov || !root.classList.contains('wso-on')) return;
+    if (st.follow || force) {
+      var t = targets(cur());
+      load('docs', t.docs); load('app', t.app);
+    }
+    if (!frames.docs.dataset.url) load('docs', docsBase() + 'tutorials/workshop/');
+    if (!frames.app.dataset.url && appBase()) load('app', appBase() + 'dashboards');
+    paint();
+  }
+  function zoomOf(k) { return st.zoom[full ? 'full' : 'slot'][k]; }
+  function paint() {
+    ov.style.setProperty('--split', st.split);
+    ['docs', 'app'].forEach(function (k) {
+      var z = zoomOf(k);
+      ov.querySelector('.wso-pane[data-k=' + k + ']').style.setProperty('--z', z);
+      ov.querySelector('.wso-pane[data-k=' + k + '] .wso-pct').textContent = Math.round(z * 100) + '%';
+    });
+    var pd = Math.round(st.split * 100);
+    ov.querySelector('.wso-ratio').innerHTML = '<span>' + pd + '</span><span>' + (100 - pd) + '</span>';
+    ov.querySelector('[data-w=wider][data-k=app]').disabled = st.split <= 0;
+    ov.querySelector('[data-w=wider][data-k=docs]').disabled = st.split >= 1;
+    ov.classList.toggle('wso-nodocs', st.split <= 0);
+    ov.classList.toggle('wso-noapp', st.split >= 1);
+    ov.classList.toggle('wso-asking', !frames.app.dataset.url);
+    ov.querySelector('[data-w=follow]').classList.toggle('on', st.follow);
+    ov.querySelector('[data-w=full]').innerHTML = full
+      ? icon('mdi-arrow-collapse') + '<span>Back to the slide</span>'
+      : icon('mdi-arrow-expand') + '<span>Full tab</span>';
+    ov.classList.toggle('wso-narrow', ov.getBoundingClientRect().width < 900);
+    ov.querySelectorAll('[data-w=open]').forEach(function (a) { a.href = frames[a.dataset.k].dataset.url || '#'; });
+  }
+  /* Where the two sides sit: the slide's .workspace block, or the whole tab. */
+  function place() {
+    var slot = cur() && cur().querySelector('.ws-slot');
+    var show = !!ov && (full || !!slot) && !root.classList.contains('wso-overview');
+    if (!ov && slot) { build(); show = true; }
+    root.classList.toggle('wso-on', show);
+    root.classList.toggle('wso-full', show && full);
+    if (!show) return;
+    /* On a slide: from under its title to the edges of the window (the slide is
+       letterboxed when the window is not 16:9), so both sides get every pixel. */
+    var g = 8, top = full ? 0 : slot.getBoundingClientRect().top;
+    var r = full ? { left: 0, top: 0, width: innerWidth, height: innerHeight }
+                 : { left: g, top: top, width: innerWidth - 2 * g, height: innerHeight - top - g };
+    ov.style.left = r.left + 'px'; ov.style.top = r.top + 'px';
+    ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
+    follow();
+  }
+  function setFull(on) { if (!ov) build(); full = on; place(); }
+  function onClick(e) {
+    var b = e.target.closest('[data-w]');
+    if (!b || b.dataset.w === 'open') return;
+    e.preventDefault();
+    var w = b.dataset.w;
+    if (w === 'prev') Reveal.prev();
+    else if (w === 'next') Reveal.next();
+    else if (w === 'follow') { st.follow = !st.follow; save(); follow(); }
+    else if (w === 'full') setFull(!full);
+    else if (w === 'half') { st.split = 0.5; save(); paint(); }
+    else if (w === 'zoom') {
+      var mode = full ? 'full' : 'slot', k = b.dataset.k, z = st.zoom[mode][k], d = +b.dataset.d;
+      st.zoom[mode][k] = d === 0 ? (mode === 'full' ? 1 : (k === 'app' ? 0.75 : 0.9))
+        : d > 0 ? (ZOOMS.filter(function (x) { return x > z + 0.001; })[0] || z)
+        : (ZOOMS.filter(function (x) { return x < z - 0.001; }).pop() || z);
+      save(); paint();
+    }
+    else if (w === 'wider') nudge(b.dataset.k === 'docs' ? 1 : -1);
+  }
+  function nudge(dir) {
+    var s = st.split;
+    st.split = dir > 0 ? (STOPS.filter(function (x) { return x > s + 0.01; })[0] ?? 1)
+                       : (STOPS.filter(function (x) { return x < s - 0.01; }).pop() ?? 0);
+    save(); paint();
+  }
+  function drag(d) {
+    d.tabIndex = 0;
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); nudge(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    d.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      e.preventDefault(); d.setPointerCapture(e.pointerId); root.classList.add('wso-drag');
+      var box = ov.querySelector('.wso-panes').getBoundingClientRect();
+      function move(ev) {
+        st.split = Math.round(Math.min(1, Math.max(0, (ev.clientX - box.left) / box.width)) * 100) / 100;
+        paint();
+      }
+      function up() { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); root.classList.remove('wso-drag'); save(); }
+      d.addEventListener('pointermove', move); d.addEventListener('pointerup', up);
+    });
+  }
+
+  /* Full tab buttons of the .docpage / .apppage slides: that page, both sides, whole tab. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.docpage [data-df]');
+    if (!b) return;
+    if (b.dataset.df === 'tab') { setFull(true); load(b.dataset.k, b.dataset.url); paint(); }
+    else b.dataset.df === 'next' ? Reveal.next() : Reveal.prev();
+  });
+
+  (function wait() {
+    /* the config script comes after this one, at the end of the page */
+    if (document.readyState === 'loading' || !(window.Reveal && Reveal.isReady && Reveal.isReady())) return setTimeout(wait, 100);
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'ws-toggle'; t.title = 'Docs and Depictio, over the whole tab (D)';
+    t.innerHTML = icon('mdi-dock-window') + '<span>Docs · Depictio</span>';
+    t.addEventListener('click', function () { setFull(true); });
+    document.body.appendChild(t);
+    Reveal.addKeyBinding({ keyCode: 68, key: 'D', description: 'Docs and Depictio, full tab' }, function () { setFull(!full); });
+    /* Shift + left / right arrow: move the divider while the deck has the keyboard */
+    document.addEventListener('keydown', function (e) {
+      if (!e.shiftKey || !root.classList.contains('wso-on') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault(); e.stopImmediatePropagation(); nudge(e.key === 'ArrowRight' ? 1 : -1);
+    }, true);
+    Reveal.on('slidechanged', function () { requestAnimationFrame(place); });
+    Reveal.on('resize', function () { requestAnimationFrame(place); });
+    Reveal.on('overviewshown', function () { root.classList.add('wso-overview'); place(); });
+    Reveal.on('overviewhidden', function () { root.classList.remove('wso-overview'); place(); });
+    window.addEventListener('resize', function () { requestAnimationFrame(place); });
+    place();
+  })();
+})();
+</script>

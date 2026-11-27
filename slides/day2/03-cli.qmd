@@ -1,0 +1,191 @@
+# The command line {short="CLI" icon="mdi-console"}
+
+::: notes
+[0:10] Ten minutes on the command line: your CLI.yaml, then one command.
+:::
+
+## Get your [CLI.yaml]{.acc}
+
+::: {.cols .hands widths="1.05fr 1fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-link-variant" title="Sign in"}
+The **workshop server** link is in the **Zoom chat**. Today's account is new: **choose your own password**. Until then the server refuses everything else, the CLI included.
+:::
+
+::: {.card .hstep num="2" icon="mdi-key-outline" title="Create and download"}
+**Profile badge** → **Account settings** → **CLI agents** → **Add configuration**. A **name**, **Create**, then **Download**: shown **only once**.
+:::
+
+::: {.card .hstep num="3" icon="mdi-file-code-outline" title="Put it in place"}
+Move it where the CLI looks for it: `mv ~/Downloads/CLI.yaml ~/.depictio/CLI.yaml`
+:::
+:::
+
+![](assets/shots/day2/setup_cliagents.jpg){.frame height=338}
+:::
+
+::: {.message}
+**Copy** works too: paste the content into `~/.depictio/CLI.yaml` yourself.
+:::
+
+::: notes
+[2:00] [LIVE DEMO: create and download a configuration with the instructor's learner account]
+
+The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server's storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today's accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as laptop, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: move it to ~/.depictio/CLI.yaml; create the folder first with mkdir -p ~/.depictio if you do not have it. One trap: if Downloads already holds a CLI.yaml from earlier, the new one lands as CLI (1).yaml, and the move would take the old file — move the one you just downloaded. Copy works too: paste the content into ~/.depictio/CLI.yaml yourself. I do all of this on screen with a learner account now; my secrets stay masked.
+:::
+
+## What is in your [CLI.yaml]{.acc} {.wide}
+
+::: {.cols .bigside .annot .cliyaml widths="1.1fr 1fr"}
+```{.term .framed style="font-size:15px;line-height:1.55;padding:12px 0;"}
+api_base_url: https://… [[1]]
+user: [[2]]
+  email: you@… [[2]]
+  token: [[2]]
+    access_token: ••• [[2]]
+    refresh_token: ••• [[2]]
+    expire_datetime: … [[2]]
+s3_storage: [[3]]
+  external_host: … [[3]]
+  bucket: … [[3]]
+  root_user: … [[3]]
+  root_password: ••• [[3]]
+```
+
+::: {.list .side .annside}
+- [1 · Which server]{icon=mdi-server-outline} The workshop server the CLI talks to.
+- [2 · Who you are]{icon=mdi-key-outline} Your account: an access token, a refresh token, and until when they work.
+- [3 · Where your tables go]{icon=mdi-database-outline} The server's storage: the CLI writes your tables there itself.
+- [Keep it private]{icon=mdi-lock-outline} It works like a **password**: never in the chat, never in git. Lost it? Create another one.
+:::
+:::
+
+::: notes
+[2:00] Three groups in the file. [CLICK] One, the address: which server the CLI talks to. Two, the token: who you are, an access token, a refresh token, and the date until which they work. Three, the storage: where the CLI writes your tables, with the storage endpoint, the bucket and the keys. Why is a storage key in your file at all? Because the CLI writes the tables itself, straight to the server's object storage, without a detour through the API. On a shared server every learner gets that key, so the workshop server is a throwaway one: the storage keys are rotated just before the session, and the server and its storage are deleted after it. Treat the file like a password: never paste it in the chat, never commit it; if you lose it, create another configuration. depictio config show prints the file with the token and the storage password masked.
+:::
+
+## Is your [CLI ready?]{.acc} {.wide}
+
+::: {.cols .d2ready widths="1.35fr 1fr"}
+```{.term .console .framed style="font-size:14.5px;line-height:1.6;padding:14px 20px;"}
+$ depictio --version
+Depictio CLI version: 1.24.0
+$ depictio config check
+• Server: https://… (configuration ~/.depictio/CLI.yaml)
+• Checking server accessibility...
+✓ Depictio CLI configuration is model-compliant. [[1]]
+✓ Server accessible - User: you@… [[2]]
+… Checking S3 storage configuration...
+✓ S3 storage configuration is valid [[3]]
+```
+
+::: ready2
+
+::: {.rd .ok}
+
+[[]{.i .i-mdi-check-circle}]{.big}
+
+[Ready]{.nm}
+
+[**1.24.0** and the three ✓ lines.\
+Keep the terminal open.]{.ds}
+
+:::
+
+::: {.rd .no}
+
+[[]{.i .i-mdi-alert-circle-outline}]{.big}
+
+[Not yet]{.nm}
+
+[A ✗ line or an error:\
+write in the **chat**.]{.ds}
+
+:::
+
+:::
+:::
+
+::: notes
+[2:30] Two commands, in the environment you activated. depictio --version must read 1.24.0, the version the workshop server runs. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps while I introduce the command line.
+:::
+
+## One CLI, [wherever the results are]{.acc} {.wide .nw}
+
+[The CLI runs **where the files are**: one Python package, one command, one server.]{.lj-lead}
+
+::: {.cols .hubx widths="1.7fr 40px 1fr"}
+::: {.cols n=2}
+::: {.card .hstep icon="mdi-console" color="p2" title="Your laptop"}
+Today: an nf-core run folder.
+:::
+
+::: {.card .hstep icon="mdi-server-outline" color="p3" title="Lab server, cluster"}
+Where the results land.
+:::
+
+::: {.card .hstep logo="assets/logos/nextflow-mark.svg" color="nf" title="End of a Nextflow run"}
+The run sends itself.
+:::
+
+::: {.card .hstep icon="mdi-history" color="p5" title="A scheduled job"}
+New results land, the project follows.
+:::
+:::
+
+[[]{.i .i-mdi-arrow-right}]{.arw}
+
+::: {.card .srvn icon="mdi-server-outline" color="gray" title="The same Depictio server"}
+All four send to its API and its storage.
+
+Files are read where they are: only the **tables** are sent.
+:::
+:::
+
+::: {.cols .inst3 widths="44px 1fr 1fr"}
+![](assets/logos/fw/python.svg){style="height:40px;width:auto;"}
+
+::: {.ib .now}
+[Today]{.tg} `pip install "depictio[multiqc]==1.24.0"`
+
+[with the MultiQC reader, for the nf-core run]{.d}
+:::
+
+::: {.ib}
+[Without nf-core runs]{.tg} `pip install "depictio==1.24.0"`
+
+[the CLI alone: lighter]{.d}
+:::
+:::
+
+::: notes
+[1:30] The CLI is a Python package: it runs wherever Python runs, and that is the point: it runs where the files are. Today, on your own computer, where the nf-core run folder is. On a lab server or a cluster, where the results land. At the end of a Nextflow run: the run sends itself to Depictio when the pipeline ends, as we saw yesterday. And in a scheduled job, where new results arrive on their own. All four send to the same Depictio server, its API and its storage. The files are read where they are, and only the tables reach the server. Installing it: today, pip install depictio with the multiqc extra, at version 1.24.0, as in the setup page: the extra adds MultiQC, which reads the MultiQC report of the nf-core run in episode 2. Outside the workshop, if you do not ingest nf-core runs, pip install depictio at the same version is enough: the CLI alone, a lighter install.
+:::
+
+## The [commands]{.acc} of today {.wide .nw}
+
+::: {.cols .cmds widths="1fr 1.15fr 1fr"}
+::: {.card .cc icon="mdi-check-circle-outline" color="ok" title="Check"}
+`depictio config check`\
+[the server and the storage answer]{.d}
+:::
+
+::: {.card .cc icon="mdi-database-import-outline" color="p2" title="Ingest"}
+`depictio ingest <run folder>`, with:
+
+`--dry-run` [nothing is sent]{.d}
+
+`--project` [your own name]{.d}
+
+`--var` [set a template variable]{.d}
+:::
+
+::: {.card .cc icon="mdi-web" color="p3" title="Then, in the browser"}
+The project, its dashboard\
+[the same server as this morning]{.d}
+:::
+:::
+
+::: notes
+[1:30] Today, one command. config check: is the CLI ready. Then ingest, given the run folder: with --dry-run it reads the folder, recognises the pipeline and says what it would create, and sends nothing; --project gives the project your own name; --var sets a template variable when the dry run asks for one. The result opens in the browser, on the same server. Five more commands are outside today's session, each with a section in Going further: template export, catalog list, watch, local up, and config nextflow, which makes a finished Nextflow run send itself; you see that one at the end.
+:::

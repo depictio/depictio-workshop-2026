@@ -1,0 +1,1979 @@
+# Showcases {short="Showcases" icon="mdi-monitor-dashboard"}
+
+::: notes
+[0:10] Before we close: you made one dashboard from one run. There is already one for most of the pipelines you told us you run.
+:::
+
+## Showcases: [a dashboard for the pipelines you run]{.acc} {.wide pill="Live · showcases" pill-icon="mdi-monitor-dashboard"}
+
+::: {.apppage src="https://showcases.depictio.embl.org/dashboards" title="showcases.depictio.embl.org › Dashboards"}
+:::
+
+::: notes
+[5:00] [LIVE DEMO in the slide] The public showcases server: no sign-in, every dashboard is public. Each of the 42 pipeline templates has its dashboard here, built from that pipeline's nf-core test run. Go back to the Poll 2 results and open the pipelines the room runs most: for example rnaseq, sarek, viralrecon, scrnaseq. Point out that they all share the anatomy of episode 1: tabs on the left, the Guide, filters that reach every component, MultiQC inside. Switch to the Thumbnails view to show the whole catalogue at once. Then: your turn.
+:::
+
+## [Hands-on:]{.acc} the showcase of your pipeline {.wide pill="Hands-on · 5 min" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}Right after the tour: your turn]{.live}
+
+::: {.cols .hands widths="0.82fr 1.5fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-web" title="Open the showcases"}
+**showcases.depictio.embl.org**: no sign-in, all public.
+:::
+
+::: {.card .hstep num="2" icon="mdi-dna" title="Pick your pipeline"}
+One you run. None of yours? Take one from the poll.
+:::
+
+::: {.card .hstep num="3" icon="mdi-filter-variant" title="Read it like episode 1"}
+The **Guide**, one **filter**. What would you want to see for **your** data? Tell us in the chat.
+:::
+:::
+
+![](assets/shots/v124/showcases_thumbs.jpg){.frame height=338}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 5 min]{.yt-h}
+
+[Training material › 4. Showcases]{.yt-where}
+
+[showcases.depictio.embl.org]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://showcases.depictio.embl.org/dashboards]
+
+[5:00] Five minutes. Open the showcases server, pick a pipeline you run, or one from the poll, and read its dashboard the way you read ampliseq this morning: the Guide, then one filter. Then tell us in the chat what you would want to see for your own data: that is how the templates improve.
+:::
+
+# Wrap-up {short="Wrap-up" icon="mdi-clipboard-check-outline"}
+
+::: notes
+[0:10] Let's finish.
+:::
+
+## What you [did today]{.acc} {.port}
+
+::: did
+::: {.dd .fragment style="--c:#6495ED;"}
+::: hd
+[[]{.i .i-mdi-eye-outline}]{.ct .md}[[As a reader]{.who style="display:block;"}[Explored]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_groups.jpg){.frame .nobar label="Explored"}
+
+::: pts
+[Checked the run in MultiQC]{}[Filtered by habitat]{}[Compared your own groups]{}[Opened a showcase]{}
+:::
+:::
+
+::: {.dd .fragment style="--c:#9966CC;"}
+::: hd
+[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_figure.jpg){.frame .nobar label="Designed"}
+
+::: pts
+[Made your own copy]{}[Added a figure]{}[Saved it]{}
+:::
+:::
+
+::: {.dd .fragment style="--c:#45B8AC;"}
+::: hd
+[[]{.i .i-mdi-database-import-outline}]{.ct .md}[[As a creator]{.who style="display:block;"}[Created]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_checks.jpg){.frame .nobar label="Created"}
+
+::: pts
+[Pointed at a run]{}[Read the checks]{}[Got the dashboard]{}
+:::
+:::
+
+:::
+
+::: notes
+[1:00] Three things you did today, in three roles. As a reader, you explored a dashboard someone shared: MultiQC, a filter, your own groups; and you opened the showcase of a pipeline you run. As a designer, you made your own copy and added a figure. And as a creator, you turned an nf-core results folder into a project: the template recognised the run, the checks told you what it found, and you got the same dashboard. Everything we skipped, comments, annotations, versions, projects from your own files, is in the bonus sections of the lesson pages.
+:::
+
+## 42 pipelines have a template: [contributing more]{.acc} {.port .acc-next pill="The ask" pill-icon="mdi-account-group-outline"}
+
+::: {.row .grow .stretch .g24}
+::: {.col .g10 style="flex:0 0 478px;min-width:0;"}
+::: {.stairs .compact .grow}
+::: {.sc style="flex:0 0 108px;"}
+::: {.step .st-draft style="height:112px;"}
+::: hd
+[]{.i .i-mdi-pencil-outline}[0]{.n}
+:::
+
+[Draft]{.lb}
+
+[Not yet reviewed]{.ds}
+:::
+:::
+
+::: {.sc style="flex:0 0 120px;"}
+::: {.slotc style="--c:var(--st-experimental);"}
+[]{.i .i-mdi-play-circle-outline}[Yours, run on real data]{.sub}
+:::
+
+::: {.step .st-experimental style="height:150px;"}
+::: hd
+[]{.i .i-mdi-flask-outline}[40]{.n}
+:::
+
+[Experimental]{.lb}
+
+[Shared as-is]{.ds}
+:::
+:::
+
+::: {.sc style="flex:0 0 112px;"}
+::: {.col style="gap:8px;align-items:center;"}
+![](assets/brand/nf-core-ampliseq_logo.png){style="width:100px;height:auto;"}
+
+![](assets/brand/nf-core-viralrecon_logo.png){style="width:100px;height:auto;"}
+:::
+
+::: {.step .st-reviewed style="height:188px;"}
+::: hd
+[]{.i .i-mdi-check-circle-outline}[2]{.n}
+:::
+
+[Reviewed]{.lb}
+
+[Tested, CI passes]{.ds}
+:::
+:::
+
+::: {.sc .grow}
+::: {.slotc style="--c:var(--st-certified);"}
+[]{.i .i-mdi-account-check-outline}[Your pipeline?]{.sub}
+:::
+
+::: {.step .st-certified style="height:226px;"}
+::: hd
+[]{.i .i-mdi-shield-check}[0]{.n}
+:::
+
+[Certified]{.lb}
+
+[Validated by the pipeline lead]{.ds}
+:::
+:::
+:::
+
+[[Source: templates catalogue, Depictio docs, Nov. 2026](https://depictio.github.io/depictio-docs/latest/pipeline-templates/)]{.t-cap}
+:::
+
+::: {.cta .grow}
+::: hd
+[]{.i .i-mdi-source-pull}Open to contributions
+:::
+
+::: ri
+[[]{.i .i-mdi-play-circle-outline}]{.ic}
+
+::: {}
+[Run a template on your data]{.ttl}
+
+[Tell us what it gets wrong]{.sub}
+:::
+:::
+
+::: ri
+[[]{.i .i-mdi-shield-check}]{.ic}
+
+::: {}
+[Lead a pipeline?]{.ttl}
+
+[Certify its template]{.sub}
+:::
+:::
+
+::: ri
+[[]{.i .i-mdi-hammer-wrench}]{.ic}
+
+::: {}
+[Add your tool]{.ttl}
+
+[Tool Studio, in the browser]{.sub}
+:::
+:::
+
+::: url
+[]{.i .i-mdi-github}github.com/depictio/depictio
+:::
+:::
+:::
+
+::: notes
+[1:30] Read the staircase left to right. Forty-two nf-core pipelines have a template. Forty are experimental: run on real data and shared as they are. Two are reviewed, ampliseq and viralrecon. Certified means the lead developer of the pipeline validated it, and that step is empty. Many of you use these pipelines, and some of you develop them. Run a template on your data and tell us what it gets wrong; if you lead a pipeline, certify its template; add your tool with Tool Studio. Everything is open to contributions.
+:::
+
+## Next [steps]{.acc}
+
+::: nx
+::: {.nc style="--c:var(--dp-blue);"}
+::: nh
+[[]{.i .i-mdi-console}]{.av}
+![](assets/img/EMBL_logo_colour_DIGITAL.png){.embl}
+:::
+
+[Day 2 · 16 December]{.nm}
+
+[For EMBL participants]{.rl}
+
+[Your own tables, an nf-core run **from the terminal**, then annotate and export. **Python 3.11 to 3.13**; details by e-mail.]{.ds}
+:::
+
+::: {.nc .star style="--c:#E0A800;"}
+::: nh
+[[]{.i .i-mdi-github}]{.av}
+[[]{.i .i-mdi-star}[]{.i .i-mdi-star}[]{.i .i-mdi-star}]{.stars}
+:::
+
+[Star Depictio on GitHub]{.nm}
+
+[[github.com/depictio/depictio](https://github.com/depictio/depictio)]{.rl}
+
+[If today was useful, a **star** helps us show the tool is used. Issues: tell us what is missing for your pipeline.]{.ds}
+:::
+
+::: {.nc style="--c:var(--dp-violet);"}
+::: nh
+[[]{.i .i-mdi-school-outline}]{.av}
+:::
+
+[Training material]{.nm}
+
+[[Hands-on course, Day 1 and Day 2](https://depictio.github.io/depictio-docs/latest/tutorials/workshop/)]{.rl}
+
+![](assets/img/qr-training-round.svg){.qr}
+:::
+:::
+
+::: {.message}
+Please fill in the **feedback form**: Zoom opens it when the meeting ends.
+:::
+
+::: notes
+[2:00] Tomorrow is Day 2, for the EMBL participants who registered: your own tables in the browser, then an nf-core run ingested from the terminal, and last, comments, annotations and exports on your ampliseq copy. Your account and everything you made today stay, so you pick up where you stopped. You will need Python 3.11 to 3.13, and the details come by e-mail. If today was useful, please give Depictio a star on GitHub: it is how we show funders and the community that the tool is used; and the issue tracker is the best place to tell us what is missing for your pipeline. The training material stays online: every hands-on of today, step by step, with its solutions; the QR code opens it. When the meeting ends, Zoom opens a short feedback form: two minutes, and it helps us improve this workshop. If you used the backup environment, it stops on its own, and you can delete it from your GitHub Codespaces page.
+:::
+
+## Your [questions]{.acc}
+
+::: {.cols n=2}
+::: {.card .big icon="mdi-message-question-outline" title="Ask now"}
+In the **Zoom chat** or **unmute**: about today, your pipeline, your data.
+:::
+
+::: {.card .big icon="mdi-school-outline" title="Later"}
+The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
+:::
+:::
+
+::: notes
+[15:00] Fifteen minutes for your questions, until noon. Francesco brings up those from the chat. If the room is quiet: which pipeline would you want a template for? What is missing for your own data? Close on the Thank you slide at 12:00.
+:::
+
+## Thank you {.closing .no-head .no-foot}
+
+::: thanks
+::: l
+![](assets/brand/logo_hd.svg){.mk}
+
+[Thank [you!]{.acc}]{.big}
+
+[Questions after today: an issue on GitHub, or the documentation.]{.lead}
+
+:::
+
+::: r
+::: lk
+[[]{.i .i-mdi-star}[[Star us on GitHub]{.t1}[github.com/depictio/depictio](https://github.com/depictio/depictio){.t2}]{.tt}]{.ln}
+[[]{.i .i-mdi-school-outline}[[Training material]{.t1}[Learn › Hands-on courses](https://depictio.github.io/depictio-docs/latest/tutorials/workshop/){.t2}]{.tt}]{.ln}
+[[]{.i .i-mdi-book-open-variant}[[Documentation]{.t1}[depictio.github.io/depictio-docs](https://depictio.github.io/depictio-docs/latest/){.t2}]{.tt}]{.ln}
+[[]{.i .i-mdi-web}[[Public dashboards]{.t1}[showcases.depictio.embl.org](https://showcases.depictio.embl.org/){.t2}]{.tt}]{.ln}
+:::
+
+::: qr
+![](assets/img/qr-training-round.svg)
+
+[Training material]{.cap}
+:::
+:::
+:::
+
+::: {.closing-thanks}
+EMBL Data Science Centre · EMBL IT · the ARISE board · SciLifeLab Data Centre · the nf-core community
+:::
+
+::: {.funding .compact}
+:::
+
+::: notes
+[1:00] Thank you for your time and your questions, and thanks to Francesco for the help in the chat. Thanks also to the people and funders who make this work possible.
+:::
+
+# Backup {short="Backup" icon="mdi-lifebuoy"}
+
+::: notes
+[0:10] Backup section, for the lesson page or if we have time left: a project you follow gets a new run, and where data can come from.
+:::
+
+## Depictio: [the platform]{.acc} {.port .acc-why pill="The platform" pill-icon="mdi-view-dashboard-outline" mark="assets/brand/logo_icon.png"}
+
+::: {.pillars .tall .flow}
+::: {.pillar style="--c:#12b886;"}
+::: top
+[[]{.i .i-mdi-database-import-outline}]{.ic}[01]{.no}
+:::
+
+[Ingest]{.ttl}
+
+[A results folder, read where it is, or files you upload. In the web interface, or with the [depictio]{.mono} command.]{.sub}
+
+[[]{.i .i-mdi-table}data collections]{.out}
+:::
+
+::: {.pillar .fragment fragment-index=1 style="--c:#868e96;"}
+::: top
+[[]{.i .i-mdi-link-variant}]{.ic}[02]{.no}
+:::
+
+[Link]{.ttl}
+
+[Say which identifiers match between collections: a sample, a file, a genomic region.]{.sub}
+
+[[]{.i .i-mdi-filter-variant}a filter reaches all]{.out}
+:::
+
+::: {.pillar .fragment fragment-index=2 style="--c:#fd7e14;"}
+::: top
+[[]{.i .i-mdi-view-dashboard}]{.ic}[03]{.no}
+:::
+
+[Visualise]{.ttl}
+
+[From a template or from scratch; in the interface, in code or in YAML.]{.sub}
+
+[[]{.i .i-mdi-view-dashboard}dashboards]{.out}
+:::
+
+::: {.pillar .fragment fragment-index=3 style="--c:#228be6;"}
+::: top
+[[]{.i .i-mdi-share-variant-outline}]{.ic}[04]{.no}
+:::
+
+[Share]{.ttl}
+
+[Private, with a group, or public. Or one HTML file that opens without a server.]{.sub}
+
+[[]{.i .i-mdi-account-group-outline}your readers]{.out}
+:::
+:::
+
+::: {.row .g20 .fragment fragment-index=4 style="margin-top:16px;align-items:flex-end;"}
+::: {.col .g8 style="flex:none;"}
+[10 components, bioimage next]{.gl}
+
+::: {.cmprow style="display:grid;grid-template-columns:repeat(11,36px);gap:6px;"}
+[[]{.i .i-mdi-graph-box}]{.ct .sm .c-figure}
+[[]{.i .i-formkit-number}]{.ct .sm .c-card}
+[[]{.i .i-bx-slider-alt}]{.ct .sm .c-interactive}
+[[]{.i .i-octicon-table-24}]{.ct .sm .c-table}
+[![](assets/brand/multiqc_light.svg)]{.ct .sm .logo .c-multiqc}
+[[]{.i .i-mdi-image-area}]{.ct .sm .c-image}
+[[]{.i .i-mdi-map-marker-multiple}]{.ct .sm .c-map}
+[[]{.i .i-mdi-dna}]{.ct .sm .c-jbrowse}
+[[]{.i .i-mdi-text-box-edit}]{.ct .sm .c-text}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.ct .sm .c-advviz}
+[[]{.i .i-mdi-microscope}]{.ct .sm .soon}
+:::
+:::
+
+[]{.vsep}
+
+::: {.col .g8 .runson style="flex:1;min-width:0;"}
+[Deploys on]{.gl}
+
+::: {.row .g8}
+[![](assets/logos/fw/python.svg)Python]{.hostchip}
+[![](assets/logos/docker_logo.svg)Compose]{.hostchip}
+[![](assets/logos/kubernetes_logo.svg)Helm]{.hostchip}
+[![](assets/brand/scilifelab_symbol.png)Serve]{.hostchip}
+:::
+:::
+:::
+
+::: {.hsep style="margin-top:auto;"}
+:::
+
+::: {.nots .fragment fragment-index=5 style="margin-top:14px;"}
+[It is not]{.gl style="margin-right:4px;"}
+[[]{.i .i-mdi-close-circle-outline}A run monitor]{.nochip}
+[[]{.i .i-mdi-close-circle-outline}A LIMS]{.nochip}
+[[]{.i .i-mdi-close-circle-outline}A host for custom apps]{.nochip}
+:::
+
+::: notes
+[CLICKS: Link, Visualise, Share, then components and hosts, then what it is not] [1:50] Four steps, in the colours the app gives them: data collections teal, links grey, dashboards orange. Each one hands its result to the next. Ingest: Depictio reads a results folder where it is, or files you upload, from the web interface or with the depictio command; Nextflow can call that command when a run ends. Out come data collections. Link: you say which identifiers match between collections, a sample, a file name, a genomic region, so a filter on one narrows the others. Visualise: dashboards, from a template or from scratch, built in the interface, in code or in YAML. Share: private, with a group, public, or as one HTML file that opens without a server, as a MultiQC report does. Ten component types at the bottom; the dashed one, a bioimage viewer, comes next. It deploys on your laptop from Python, pip install depictio then depictio local up, with Docker Compose, with Helm on Kubernetes, or on SciLifeLab Serve; how it is built is in the backup.
+
+Last line, quickly: it is not a run monitor, not a LIMS, and not a host for your own apps: it serves dashboards built from your data.
+:::
+
+## From sign-in [to the dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/view/#guide" app="dashboards"}
+:::
+
+::: notes
+[1:30] [LIVE DEMO: sign in once on the right; it stays signed in for the whole deck] One walk, the one everyone does in a minute. After you sign in you land on Dashboards: every dashboard you can open, one row each. I open nf-core/ampliseq. The box About this dashboard: See how this dashboard works opens the Guide. In the Guide, Show me the filter, then Back to Overview. That is all you need for the hands-on. The rest of the interface comes when you need it: the Dashboards page again in episode 2, to copy one; a project in episode 3; your profile in episode 4. The arrows in the middle bar, or Shift and the left or right arrow, give one side more room; Full tab shows both over the whole window.
+:::
+
+## [Metadata]{.acc} mode: label your samples {.port .m-meta pill="Readers too" pill-icon="mdi-account-eye-outline"}
+
+[[]{.i .i-ph-lightbulb-light}[Read-only? **Add your own labels** and compare by them. **The project and its data do not change.**]{}]{.why}
+
+::: meta-ed2
+
+::: mtwrap
+
+[[[]{.i .i-mdi-lock-outline}from the project, read-only]{.lgp}[[]{.i .i-mdi-pencil-outline}yours]{.lgy}]{.lgs}
+
+::: {.mt title="metadata" icon="mdi-table-eye" key="sample"}
+| sample | habitat | my_group |
+|---|---|---|
+| SRR10070130 | Riverwater | water |
+| SRR10070132 | Groundwater | water |
+| SRR10070141 | Groundwater | water |
+| SRR10070149 | Sediment | solid |
+| SRR10070151 | Sediment | solid |
+| SRR10102392 | Soil | solid |
+:::
+
+:::
+
+::: steps3
+
+::: stp
+[1]{.no}[[Open **Metadata**]{.nm}[In the bottom bar, beside the dashboard]{.ds}]{}
+:::
+
+::: stp
+[2]{.no}[[Add a label column]{.nm}[Type one per sample, or paste a column]{.ds}]{}
+:::
+
+::: {.stp .ana}
+[3]{.no}[[Compare by it in **Analysis**]{.nm}[Colour figures, split cards: water vs solid]{.ds}]{}
+:::
+
+::: keep
+[]{.i .i-mdi-eye-lock-outline}[**Only you see your labels.** An editor can share a label column with every reader.]{}
+:::
+
+:::
+
+:::
+
+::: notes
+[2:15] The second mode, Metadata, in green. You are a reader here: the dashboard is read-only for you, shared with you or public, and nothing you do changes the project or its data. Groups drawn with a lasso are quick, but sometimes you know the groups from outside the data. The Metadata panel opens the sample sheet beside the dashboard. You add a column of your own, here my_group, and type a label for each sample, or paste a whole column. In Analysis you then colour the figures or split the cards by that column, exactly as with a saved group. Where are the labels kept? Signed in, on your account: only you see them, from any computer. On a public dashboard without an account, in this browser only. An editor of the dashboard can share a label column with every reader. You can export the sheet with your labels.
+:::
+
+## Comments [on a figure]{.acc} {.port pill="Readers too" pill-icon="mdi-comment-text-multiple-outline"}
+
+::: co2
+
+![](assets/shots/collab_scatter.jpg){.frame .nobar label="A figure with its comment count in the corner, and annotations made visible to viewers"}
+
+![](assets/shots/collab_comments_v2.jpg){.frame .nobar label="The Comments panel: a thread on the whole tab, with Reply and Resolve"}
+
+:::
+
+::: pts3
+
+[[1]{.n}[[Open a thread]{.t}[From the **comment icon** in a figure's corner, or the header for the whole tab]{.d}]{}]{.pt}
+
+[[2]{.n}[[Write]{.t}[The comment keeps the **filters and the selection** you had]{.d}]{}]{.pt}
+
+[[3]{.n}[[Reply, then resolve]{.t}[**Resolved** threads leave the Open list]{.d}]{}]{.pt}
+
+:::
+
+[Screenshots: Depictio documentation, comments and annotations guide. Writing needs you to be signed in.]{.t-cap}
+
+::: notes
+[1:00] [Workshop server: DEPICTIO_COMMENTS_VIEWERS_CAN_COMMENT is true in values-embl-workshop.yaml. Tested with several users: a comment restores its filters and selection for the reader; someone else's new comment shows after closing and reopening the Comments panel.] A shared dashboard is also a place to discuss. The icon in a figure's corner shows how many threads it has, and opens them; in the header it opens every thread of the tab. A comment remembers the filters and the selection it was written with: clicking the thread brings them back, so your colleague sees exactly what you saw. Reply, and resolve the thread when it is settled. You need to be signed in to write. In the next exercise, leave a comment on the figure where your groups differ.
+:::
+
+## Dashboards: [everything you can open]{.acc} {.wide pill="Episode 2" pill-icon="mdi-eye-outline"}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/ep1_reader_dashboards.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/ep1_basics_dash_thumbnails2.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-3 .fragment fragment-index=3}
+![](assets/shots/v124/ep1_basics_dash_hover.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-4 .fragment fragment-index=4}
+![](assets/shots/v124/ep1_basics_dash_actions.jpg){.frame .shot height=340}
+:::
+:::
+
+::: {.list .side .steps .annside .paper}
+- [All you can open, in one list]{icon=ph-squares-four-light} public, shared with you or your group, or yours
+- [A table, or cards]{icon=ph-table-light} search, filter, sort; the star pins one to the top
+- [A preview before you open]{icon=ph-eye-light} hover a card
+- [Open, copy, export]{icon=ph-dots-three-vertical-light} edit and delete are for its owners
+:::
+:::
+
+::: notes
+[CLICKS: 1 to 4] [1:45] Before you copy one, the page where every dashboard lives: you landed on it this morning. A dashboard is tabs of components that read the data of one project.
+
+[CLICK 1] After you sign in, Depictio opens Dashboards: every dashboard you can open, one row each, with its category, project, owner and dates. The Category says why you can see it: Public, Accessed when it was shared with you or your group, nf-core dashboards for the ones built from a pipeline template, Owned for your own.
+
+[CLICK 2] The last icon of the toolbar changes the view. Thumbnails shows a card with a preview of each dashboard, grouped in Owned, Accessed, Public and nf-core dashboards. Owned is empty for now; it fills in episode 2. To find a dashboard: the search box, the Filters panel by project, owner or visibility, and a click on a column title to sort. The star pins a dashboard to the top; the star in the toolbar shows only your pinned ones. The link icon copies a link to the list as you see it.
+
+[CLICK 3] Hover a card: a larger preview opens, with the dashboard's tabs and its first page, so you can tell the copies apart before opening one.
+
+[CLICK 4] The three dots at the end of a row: what you can do with this dashboard. On one you do not own: Open, Duplicate, which makes your own copy, and Export JSON, the dashboard as a JSON file. Edit and Delete are greyed out: they are for its owners. On today's server everyone's copies show up too, named "(copy)": search for yours and pin it.
+:::
+
+## Component [types]{.acc} {.port pill="10 component types" pill-icon="mdi-puzzle-outline"}
+
+::: {.blocks .app}
+::: {.bk .c-figure .today}
+[[]{.i .i-mdi-graph-box}]{.tile}
+
+[Figure]{.nm}
+
+[Interactive data visualizations]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-card .today}
+[[]{.i .i-formkit-number}]{.tile}
+
+[Card]{.nm}
+
+[Statistical summary cards]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-interactive .today}
+[[]{.i .i-bx-slider-alt}]{.tile}
+
+[Interactive]{.nm}
+
+[Interactive data controls]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-table .today}
+[[]{.i .i-octicon-table-24}]{.tile}
+
+[Table]{.nm}
+
+[Data tables and grids]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-multiqc .today}
+[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
+
+[MultiQC]{.nm}
+
+[MultiQC quality control reports and visualizations]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-image}
+[[]{.i .i-mdi-image-area}]{.tile}
+
+[Image]{.nm}
+
+[Interactive image grid with modal viewer]{.ds}
+:::
+
+::: {.bk .c-map .today}
+[[]{.i .i-mdi-map-marker-multiple}]{.tile}
+
+[Map]{.nm}
+
+[Geospatial map visualization with markers]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-jbrowse}
+[[]{.i .i-mdi-dna}]{.tile}
+
+[Genome browser]{.nm}
+
+[Genome browser over a collection of genomic tracks]{.ds}
+:::
+
+::: {.bk .c-text .today}
+[[]{.i .i-mdi-text-box-edit}]{.tile}
+
+[Text]{.nm}
+
+[Section headings and notes to document the dashboard]{.ds}
+
+[Today]{.tg}
+:::
+
+::: {.bk .c-advviz}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
+
+[Advanced viz]{.nm}
+
+[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+:::
+
+::: {.bk .c-soon}
+[[]{.i .i-mdi-microscope}]{.tile .soon}
+
+[Bioimage]{.nm}
+
+[OME-TIFF, OME-Zarr and SpatialData images, in a viewer]{.ds}
+
+[Next]{.tg .soon}
+:::
+
+::: {.bk .leg}
+[Every component reads **one data collection**, and follows the filters.]{.ds}
+
+[The chooser of the app, in its order and colours.]{.ds style="font-size:12px;color:var(--gray-5);"}
+:::
+:::
+
+::: notes
+[2:00] These are the building blocks, as the app shows them when you add a component: ten types, same order, same colours. Seven are marked "Today": in the exercise you add a figure, a table and a MultiQC plot first, then a card, a filter, a map of the sampling sites and a text if you have time. Cards show a summary value. Interactive components are the filters. Images come as a grid, a map places the samples, the genome browser is JBrowse 2, text adds notes and headings, and advanced visualisations cover composite plots such as volcano, clustering, Manhattan or taxonomy bars. The dashed one is next: a bioimage viewer for OME-TIFF, OME-Zarr and SpatialData, in review. Each component reads one data collection, and follows the filters.
+:::
+
+## Annotations [on a figure]{.acc} {.port pill="Editors" pill-icon="mdi-draw" sub="Drawn on the figure by an editor, from the Annotate panel: four kinds, here on one scatter plot."}
+
+::: an2
+
+![](assets/shots/annot_numbered.jpg){.frame .nobar label="A scatter plot with its four annotations outlined and numbered: a range, a line, a note and a group of points"}
+
+::: kinds
+
+[[1]{.n style="--c:#1c7ed6;"}[[]{.i .i-mdi-arrow-expand-horizontal}Range]{.k}[*Mass overlap band*: a band across an axis]{.d}]{.kd}
+
+[[2]{.n style="--c:#f08c00;"}[[]{.i .i-mdi-vector-line}Line]{.k}[*Gentoo threshold*: a line at one value]{.d}]{.kd}
+
+[[3]{.n style="--c:#e03131;"}[[]{.i .i-mdi-note-text-outline}Note]{.k}[*Lightest bird: 2.7 kg*: a label pointing at a point]{.d}]{.kd}
+
+[[4]{.n style="--c:#7048e8;"}[[]{.i .i-mdi-selection-ellipse}Group of points]{.k}[*Heaviest Gentoo*: points marked with the lasso]{.d}]{.kd}
+
+[[]{.i .i-mdi-eye-outline}[Editors see them first; **Visible to viewers** shows them to every reader.]{}]{.pt}
+
+[[]{.i .i-mdi-comment-text-multiple-outline}[Each annotation has its own discussion thread.]{}]{.pt}
+
+:::
+
+:::
+
+[Screenshot: Depictio documentation, comments and annotations guide; outlines and numbers added.]{.t-cap style="margin-top:4px;"}
+
+::: notes
+[1:00] As a designer you can also draw on a chart, from the Annotate panel. Four kinds, all on this one scatter plot from the documentation: one, a range, the band where the species overlap in body mass; two, a line, a threshold on flipper length; three, a note pointing at the lightest bird; four, a group of points drawn with the lasso, the heaviest Gentoo. Each annotation has a label, a colour, and its own discussion thread. It stays with the editors until you switch on Visible to viewers: then every reader sees it on the chart. Try it on your copy in the exercise: mark the significant points of your volcano.
+:::
+
+## Dashboard [versions]{.acc} {.port pill="Editors" pill-icon="mdi-history"}
+
+::: co
+::: {.big}
+![](assets/shots/collab_compare.jpg){.frame .nobar label="Component history: an earlier version beside the current one, with Restore this component"}
+:::
+
+::: side4
+![](assets/shots/collab_history.jpg){.frame .nobar .small label="The dashboard history: versions, bookmarks, preview in a new tab"}
+
+::: pts
+[[]{.i .i-mdi-history}[Every **save** is a version of the whole dashboard.]{}]{.pt}
+
+[[]{.i .i-mdi-select-group}[**History**, in a component's menu: preview, **compare** two, restore **just that one**.]{}]{.pt}
+
+[[]{.i .i-mdi-tag-outline}[**Bookmark** a version to find it again.]{}]{.pt}
+:::
+:::
+:::
+
+[Screenshots: Depictio documentation, versioning guide.]{.t-cap style="margin-top:4px;"}
+
+::: notes
+[1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure, save, then restore the previous version.
+:::
+
+## Arrange, save, [then share your copy]{.acc} {.port}
+
+::: lss
+::: shot
+![](assets/shots/edit_layout.jpg){.frame .nobar label="Edit mode: a figure resized on the grid, with Save and Exit Edit at the top right"}
+:::
+
+::: acts
+::: act
+[[]{.i .i-mdi-cursor-move}]{.thumb style="--c:var(--dp-blue);"}[[Layout]{.nm}[Drag and resize on the grid. Organise in **tabs** and sections.]{.ds}]{}
+:::
+
+::: act
+[[]{.i .i-mdi-check-circle}]{.thumb style="--c:var(--ok);"}[[Save]{.nm}[**Save**, then **Exit Edit**: back to the read-only dashboard.]{.ds}]{}
+:::
+
+::: act
+[[]{.i .i-mdi-eye-outline}]{.thumb style="--c:var(--dp-violet);"}[[Who sees it]{.nm}[Everyone who opens the project, **read-only**. Sharing a project of your own: Hands-on 4b.]{.ds}]{}
+:::
+:::
+:::
+
+::: notes
+[1:30] A few things to finish a dashboard. In edit mode you drag and resize the components on the grid, and organise them in tabs and sections. You save, and leave with Exit Edit. Who sees it: everyone who can open the project, read-only; only you and the project's editors can change it. Sharing a project of your own, with a group or with everyone, comes in Hands-on 4b.
+:::
+
+## Without [a server]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
+
+::: {.cols .bigside .exp widths="1.6fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/export_menu.jpg){.frame .shot height=330}
+:::
+
+::: {.stk-2 .fragment fragment-index=1}
+![](assets/shots/v124/export_tiers.jpg){.frame .shot height=330}
+:::
+
+::: {.stk-3 .fragment fragment-index=2}
+![](assets/shots/v124/export_offline.jpg){.frame .shot height=330}
+:::
+:::
+
+::: {.col .g12}
+::: {.list .side}
+- [Report (HTML / PDF)]{icon=mdi-file-document-outline} The dashboard written up as a document
+- [Report + dashboard]{icon=mdi-file-document-multiple-outline} One HTML file: the report and the dashboard
+- [Dashboard only]{icon=mdi-monitor-dashboard} Serverless: one HTML file, no server
+- [Quarto notebook (.qmd)]{icon=mdi-notebook-outline} The report's source, to render yourself
+:::
+
+::: {.list .side .steps .annside}
+- [Live 81 · Frozen 6 · Omitted 1]{icon=mdi-view-dashboard-outline} What the export keeps interactive, what it freezes
+- [Opened from disk]{icon=mdi-wifi-off} No server, no network
+:::
+:::
+:::
+
+::: notes
+[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/edit-your-copy/#without-a-server]
+
+[2:00] [LIVE DEMO: dashboard, gear, Dashboard settings, Export, on your own copy, then Dashboard only. The three screens are here as a backup. Only Dashboard only was run and checked; the report formats are shown as offered.] You have edited your copy; now, how do you hand it to someone who has no account, or no server? Dashboard settings, Export. Every format uses the filters you have right now. Four formats. Report, as HTML or PDF: the dashboard written up as a document, with a cover and text around the figures. Report plus dashboard: one HTML file to send, with the rendered report and the whole interactive dashboard one click away. Dashboard only, serverless: the interactive dashboard alone, as one HTML file that opens without a server. And a Quarto notebook, a .qmd: the report's source, to render and keep working in yourself. The workshop server has the static export and the notebook export switched on; both are off by default in 1.24.0.
+
+[CLICK 1] Dashboard only first lists what it can keep. Live: 81 components are redrawn in the browser. Frozen: 6 are computed at the filters you have now, and keep that view if a reader changes the filters. Omitted: 1 is left out. For some figures, group comparisons and the PCA, PCoA and t-SNE plots, an optional in-browser Python add-on keeps them interactive; without it they keep their export-time snapshot.
+
+[CLICK 2] The result is one HTML file, 16 megabytes for the ampliseq dashboard. We opened it from disk with every network request blocked: 0 requests, 0 errors. The tabs, the filter panel, the cards and the figures work; a frozen figure carries a Frozen badge. It is offered to whoever may export the dashboard.
+:::
+
+## A filter on today's run: [the numbers]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
+
+::: oc
+::: mtcol
+::: ostep
+[1]{.n}[Filter the metadata]{}[[]{.i .i-mdi-filter-variant}Habitat = Soil]{.fchip .f-filter .fragment fragment-index=1}
+:::
+
+::: {.mt .meta title="metadata" icon="mdi-table" key="sample" hl="SRR10102392,SRR10102393,SRR10102394"}
+| sample | habitat |
+|---|---|
+| SRR10070130 | Riverwater |
+| SRR10070131 | Riverwater |
+| SRR10070132 | Groundwater |
+| SRR10070133 | Groundwater |
+| SRR10070134 | Riverwater |
+| SRR10070141 | Groundwater |
+| SRR10070149 | Sediment |
+| SRR10070150 | Sediment |
+| SRR10070151 | Sediment |
+| SRR10102392 | Soil |
+| SRR10102393 | Soil |
+| SRR10102394 | Soil |
+
+:::
+:::
+
+::: {.ocl .f-link .fragment fragment-index=2}
+[[]{.i .i-mdi-link-variant}sample]{.chip}
+
+[]{.i .i-mdi-arrow-right .ar}
+
+[Linked on the sample:\
+the same 3 samples,\
+with all their rows]{.lb}
+:::
+
+::: {.mtcol .fragment .fade-in fragment-index=2}
+::: ostep
+[2]{.n style="background:#18A860;"}[Linked collection]{}
+:::
+
+::: {.mt .alpha title="taxonomy_composition" icon="mdi-table" key="sample" hl="SRR10102392,SRR10102393,SRR10102394"}
+| sample | Phylum |
+|---|---|
+| SRR10070130 | Pseudomonadota |
+| SRR10070130 | Bacteroidota |
+| SRR10070132 | Pseudomonadota |
+| SRR10070132 | Thermoproteota |
+| SRR10070149 | Pseudomonadota |
+| SRR10070149 | Desulfobacterota |
+| SRR10102392 | Acidobacteriota |
+| SRR10102392 | Pseudomonadota |
+| SRR10102393 | Acidobacteriota |
+| SRR10102393 | Pseudomonadota |
+| SRR10102394 | Acidobacteriota |
+| SRR10102394 | Pseudomonadota |
+
+[412 rows, one per sample and phylum. Here: 2 phyla for 6 of the 12 samples.]{.more}
+:::
+:::
+
+::: {.res .fragment fragment-index=3}
+::: ostep
+[3]{.n}[Every view follows]{}
+:::
+
+::: kpi
+[[]{.i .i-formkit-number}]{.ct .md .c-card}[[Samples]{.lb}[[12]{.was}[]{.i .i-mdi-arrow-right}3]{.v}]{.kv}
+:::
+
+::: kpi
+[[]{.i .i-formkit-number}]{.ct .md .c-card}[[Phyla detected]{.lb}[[57]{.was}[]{.i .i-mdi-arrow-right}26]{.v}]{.kv}
+:::
+
+::: also
+[Same click, other collections]{.al}
+
+[[[]{.i .i-mdi-table}read_tracking]{.nmx}[12→3]{.n2}]{.ex}
+
+[[![](assets/brand/multiqc_light.svg)multiqc_data]{.nmx}[156→39]{.n2}]{.ex}
+
+[[[]{.i .i-mdi-table}taxonomy_composition]{.nmx}[412→79]{.n2}]{.ex}
+
+[[[]{.i .i-mdi-table}alpha_rarefaction]{.nmx}[24,670→6,870]{.n2}]{.ex}
+
+:::
+:::
+:::
+
+[Values and row counts: today's nf-core/ampliseq run. Phyla: the Community & Diversity tab.]{.t-cap style="margin-top:6px;"}
+
+::: notes
+[2:10] Here is why a single click changes every view. On the left, the sample metadata: twelve samples, four habitats.
+
+[CLICK 1] You filter Habitat equals Soil. In the metadata, three rows are left.
+
+[CLICK 2] The taxonomy table is different: one row per sample and per phylum, 412 rows. It is linked to the metadata on the sample, so the filter keeps every row of the three soil samples, all their phyla, and drops the others. The same happens in every linked collection: the read counts go from 12 rows to 3, the MultiQC statistics from 156 to 39, the rarefaction curves from about 24,700 points to 6,900.
+
+[CLICK 3] So every component follows: twelve samples become three, the phyla drop from fifty-seven to twenty-six, and every collection below loses the rows of the other samples. You will do exactly this in the first exercise.
+:::
+
+## A project: [the data behind the dashboards]{.acc} {.wide pill="Episode 3" pill-icon="mdi-eye-outline"}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/ep1_reader_projects.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/ep1_basics_project_top.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-3 .fragment fragment-index=3}
+![](assets/shots/v124/ep1_basics_project_links.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-4 .fragment fragment-index=4}
+![](assets/shots/v124/ep1_basics_project_activity.jpg){.frame .shot height=340}
+:::
+:::
+
+::: {.list .side .steps .annside .paper}
+- [The data of one study]{icon=ph-folder-simple-light} a pipeline run, or your files; Public or Private
+- [Tables, and the dashboards that read them]{icon=ph-database-light} data collections by type
+- [Links between tables]{icon=ph-graph-light} why one filter reaches every tab
+- [Its history, its owners]{icon=ph-clock-counter-clockwise-light} how it was filled; only owners change it
+:::
+:::
+
+::: notes
+[CLICKS: 1 to 4] [2:00] A project is the data of one study: the tables of a pipeline run, or files you upload, with the links between them, the dashboards that read them, and who can use them. One project, many dashboards. In a moment you build one.
+
+[CLICK 1] Projects lists them: the name, what it holds, Public or Private, the pipeline and the owner. The toolbar works as on Dashboards.
+
+[CLICK 2] Click a name and you are inside the project. At the top: the pipeline, nf-core/ampliseq 2.18.0, the run, the data collections by type, 21 tables, a MultiQC report and a phylogenetic tree, and where the data comes from. Below, its dashboards, then its data.
+
+[CLICK 3] Cross-DC links: which data collections are linked, and by which column. Here metadata, the sample metadata, is linked to 15 others. That is why, in a minute, one filter on habitat will reach every tab: every figure that reads one of those 15 follows.
+
+[CLICK 4] Activity tells how the project was filled: the nf-core/ampliseq template, Healthy, 11 of 11 required tables found. As a reader you look: Add data, Add link, and the actions of each table are greyed out, for the owners. Create a dashboard, at the top, is for everyone: episode 2.
+:::
+
+## The tools catalog: [ready-made components, tool by tool]{.acc} {.port .acc-cat pill="Tools catalog" pill-icon="mdi-hammer-wrench" mark="assets/catalog/tools_catalog_icon.webp"}
+
+::: kpi3
+
+::: {.kt .fragment fragment-index=1 style="--c:#9870FF;"}
+
+[[136]{.num}[tools · **471** outputs]{.sub}]{.fig}
+
+[with ready-made components]{.lb}
+
+[[![](assets/brand/multiqc_light.svg)MultiQC]{.ch}[STAR]{.ch}[Salmon]{.ch}[![](assets/catalog/deseq2.webp)DESeq2]{.ch}[Cell Ranger]{.ch}[Bismark]{.ch}[MACS2]{.ch}[BUSCO]{.ch}[Prokka]{.ch}[SnpEff]{.ch}[![](assets/catalog/nextclade.svg)Nextclade]{.ch}[![](assets/catalog/pangolin.webp)Pangolin]{.ch}[+ 113 more]{.ch .more}]{.chips}
+
+:::
+
+::: {.kt .fragment fragment-index=2 style="--c:#20c997;"}
+
+[[2217]{.num}]{.fig}
+
+[ready-made renders]{.lb}
+
+[[]{style="width:43.1%;background:#20c997;"}[]{style="width:18.9%;background:#d6336c;"}[]{style="width:18.0%;background:#4dabf7;"}[]{style="width:11.3%;background:#9775fa;"}[]{style="width:6.0%;background:#94d82d;"}[]{style="width:2.8%;background:#1a1b3a;"}]{.bar}
+
+[[[]{.dot style="background:#20c997;"}[Card]{.nm}[956]{.n}]{.lg}[[]{.dot style="background:#d6336c;"}[Advanced viz]{.nm}[418]{.n}]{.lg}[[]{.dot style="background:#4dabf7;"}[Table]{.nm}[398]{.n}]{.lg}[[]{.dot style="background:#9775fa;"}[Figure]{.nm}[251]{.n}]{.lg}[[]{.dot style="background:#94d82d;"}[Interactive]{.nm}[133]{.n}]{.lg}[[]{.dot style="background:#1a1b3a;"}[MultiQC]{.nm}[61]{.n}]{.lg}]{.legend}
+
+:::
+
+::: {.kt .fragment fragment-index=3 style="--c:#d6336c;"}
+
+[[54]{.num}]{.fig}
+
+[kinds of advanced visualization, each with its own controls]{.lb}
+
+[![](assets/catalog/volcano_light.webp)![](assets/catalog/sunburst_light.webp)![](assets/catalog/manhattan_light.webp)![](assets/catalog/complex_heatmap_light.webp)![](assets/catalog/sankey_light.webp)![](assets/catalog/oncoplot_light.webp)]{.thumbs}
+
+:::
+
+:::
+
+::: {.chain .fragment fragment-index=4}
+
+[Example]{.k}[![](assets/catalog/qiime2.webp)qiime2/ancombc]{.st .tool}[]{.i .i-mdi-chevron-right}[lfc_slice.csv]{.st .file}[]{.i .i-mdi-chevron-right}[3 plots · 4 cards · 1 table]{.st}[]{.i .i-mdi-chevron-right}[![](assets/brand/nf-core_icon.svg)**Differential Abundance** tab]{.st .tab}
+
+:::
+
+::: {.studio .fragment fragment-index=5}
+
+[[]{.i .i-mdi-hammer-wrench}]{.ic}[[Tool Studio: contribute a tool]{.t}[Drop an output file in the browser, bind its columns, preview: it opens the pull request for you.]{.d}]{.tx}[depictio.github.io/depictio-tool-studio]{.mono}
+
+:::
+
+[Counts: the Depictio Tools Catalog front page, build of 20 November 2026. Tool Studio v0.2.0.]{.t-cap style="margin-top:6px;"}
+
+::: notes
+[2:00] [CLICKS: tools, renders, advanced viz, example, Tool Studio] [LIVE DEMO optional: the catalog site, then Tool Studio.] Under every template sits the tools catalog: one entry per tool, built on the nf-core modules. Today it holds 136 tools and 471 outputs, each with ready-made components. [CLICK] That makes 2,217 ready-made renders: cards, advanced visualisations, tables, figures, interactive controls and MultiQC. [CLICK] 54 kinds of advanced visualisation, each with its own controls: volcano, sunburst, Manhattan, heatmaps, Sankey, oncoplot. [CLICK] One example from today's run: qiime2 ANCOM-BC writes lfc_slice.csv files; a recipe reshapes them; the entry renders three omics plots, four cards and a table; the ampliseq template uses it for the Differential Abundance tab in your project. Any template that runs ANCOM-BC gets the same. [CLICK] A tool the catalog lacks: Tool Studio, a static website. Drop an output file, bind its columns, preview, and it opens the pull request for you.
+:::
+
+## No template? [The Project Builder]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
+
+::: {.cols .bigside .pb widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/builder_1_choice.jpg){.frame .shot height=330}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/builder_2_source.jpg){.frame .shot height=330}
+:::
+
+::: {.stk-3 .fragment fragment-index=3}
+![](assets/shots/v124/builder_3_collection.jpg){.frame .shot height=330}
+:::
+
+::: {.stk-4 .fragment fragment-index=4}
+![](assets/shots/v124/builder_4_review.jpg){.frame .shot height=330}
+:::
+:::
+
+::: {.list .side .steps .annside}
+- [Custom workflows]{icon=mdi-puzzle-outline} Then **Open the Project Builder**
+- [Source & project]{icon=mdi-folder-search-outline} Pipeline recognised, or build from scratch
+- [Pick a file]{icon=mdi-table-search} Define the collection
+- [Review]{icon=mdi-clipboard-check-outline} **Preview the ingestion**, **Create project**, **Download YAML**
+:::
+:::
+
+[An AI assistant to draft these definitions is planned.]{.t-cap}
+
+::: notes
+[2:30] [LIVE DEMO: Add data, option 2, Open the Project Builder, on a throwaway project; the four screens are here as a backup.] Not every pipeline has a template, and not every project comes from a pipeline. For those, the same Add data form has a second option, Custom workflows: collections you define yourself, grouped by the workflow that made them. No dashboards to start with; the definition is kept as a template for the next runs. You did not need it in the exercise: today's run has its template. This is what the form offers when no template fits. You meet that form on the next slide.
+
+[CLICK 1] Pick Custom workflows and click Open the Project Builder. It is a page of its own, with three steps: Source and project, Data collections, Review and create.
+
+[CLICK 2] Step one, where the files are: an s3 location, Browse, and a switch if the bucket needs credentials. Depictio lists the folder. When it knows the pipeline, here nf-core/ampliseq 2.18.0, it says so, and you can start from its template and change only what you need, or keep building from scratch.
+
+[CLICK 3] Step two, the data collections. The files are in a tree on the left, the workflows on the right. Click a file, here input/Metadata_full.tsv: you see its first rows and the type of each column. Then you define the collection: a tag, the workflow, the type, one file or a scan over many, the format. One scan can cover every sample: the names that differ become wildcards. Add to main.
+
+[CLICK 4] Step three, the review. The collections per workflow, the links you can add. Preview the ingestion is a dry run: nothing is created. Create project comes after it. On the right is the project definition as a YAML file, with Download YAML. Its header says how to use it: run depictio ingest against the same folder, or any other with the same layout, with this file as the template. Dashboards are built afterwards, in the editor. An AI assistant to draft these definitions is planned; nothing more to say about it today.
+:::
+
+<!-- From the Summit 26 deck, slide 9. -->
+
+## [Hands-on 4a:]{.acc} as a creator, from the web interface {.port pill="Hands-on" pill-icon="mdi-database-import-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-database-import-outline}]{.av}
+
+[Creator]{.nm}
+
+[Loads the data, shares the project, adds new runs]{.rl}
+
+[Two seasons of penguin field data, 2007 and 2008, in two spreadsheets: a census (species, island, sex, year) and the measurements (bill, flipper, body mass).]{.v}
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“Can I filter by species, and plot species against the measurements?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-upload-outline}]{.si}[[Upload]{.a}[both files, one table each]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[[]{.i .i-mdi-set-center}]{.si}[[Join]{.a}[watch, then do it: both tables into a new one]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter and plot]{.a}[a new dashboard]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: notes
+[0:30] Episode 4, still the creator, now with files and no pipeline. Here, two seasons of penguin field data in two spreadsheets, a census and the measurements, and no pipeline. You upload both files. A figure reads one data collection, so to plot species against the measurements you join the two tables into a third one, on the penguin's id. Then a small dashboard.
+:::
+
+## Link vs join: [two different things]{.acc} {.port pill="Episode 4" pill-icon="mdi-upload-outline"}
+
+[A **link** connects data collections of **any type**. A **join** merges **two tables** into a new one.]{.lj-lead}
+
+::: lj2
+
+::: {.ljp .lnk}
+
+[[[]{.i .i-ph-link-simple-light}Link]{.h}[nothing written]{.tag}]{.top}
+
+::: {.fz .fan}
+::: src
+[[]{.i .i-ph-table-light}metadata]{.f}
+:::
+::: out
+[[[]{.i .i-ph-link-simple-light}]{.cc}]{.lk2}
+
+::: tgts
+[[]{.i .i-ph-table-light}counts[table]{.ty}]{.f}
+[![](assets/brand/multiqc_light.svg)multiqc_data[MultiQC]{.ty}]{.f}
+[[]{.i .i-ph-image-light}microscopy[images]{.ty}]{.f}
+[[]{.i .i-ph-dna-light}variants[tracks]{.ty}]{.f}
+:::
+:::
+:::
+
+[[]{.i .i-ph-funnel-simple-light}[A filter on the metadata **narrows them all**, whatever their type]{}]{.pt}
+
+[[]{.i .i-ph-check-light}[Read when you filter: **every data collection stays as it is**]{}]{.pt}
+
+[[Use it to]{.k}[connect a project's data collections]{}]{.use}
+
+:::
+
+::: {.ljp .join .fragment fragment-index=1}
+
+[[[]{.i .i-ph-intersect-light}Join]{.h}[writes a new table]{.tag}]{.top}
+
+::: fz
+::: src
+[[]{.i .i-ph-table-light}demographic_data]{.f}
+[[]{.i .i-ph-table-light}physical_features]{.f}
+:::
+::: out
+[]{.i .i-ph-arrow-right-light .ar}
+[[]{.i .i-ph-file-plus-light}joined_penguins]{.f .new}
+:::
+:::
+
+[[]{.i .i-ph-table-light}[**Two tables only**, matched on a shared column]{}]{.pt}
+
+[[]{.i .i-ph-database-light}[**A new table is stored** next to the two others]{}]{.pt}
+
+[[]{.i .i-ph-arrows-clockwise-light}[Never edited by hand: **rebuilt** when either table changes]{}]{.pt}
+
+[[Use it to]{.k}[put columns of both in one figure]{}]{.use}
+
+:::
+
+:::
+
+::: notes
+[1:30] [CLICK: the join] Two words you will meet in this episode, and they are two different things. A link connects the data collections of a project, of any type: here a metadata table linked to a table of counts, a MultiQC report, images and genomic tracks. It writes nothing: every data collection stays as it is, and the link is read when you filter. Filter the metadata, and all of them follow, whatever their type. That is what you used this morning. [CLICK] A join is narrower and does something else: it takes two tables, matches their rows on a shared column, and writes a new table with the columns of both. Here, the census and the measurements of the penguins become joined_penguins, stored next to them and rebuilt whenever one of the two changes. You need it when one figure needs columns of both: measurements coloured by species. In the hands-on, the penguins need a join: the dialog offers links too, you can pass them. I show the join first, then you do it yourselves.
+:::
+
+## [Hands-on 4a:]{.acc} create a project from files {.wide pill="Hands-on" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}Live demo: the join, then your turn]{.live}
+
+::: {.cols .hands .h3a widths="1fr 1.05fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-upload-outline" title="Create"}
+**New project** · **Add data**: drop `demographic_data.csv` and `physical_features.csv` (files in the chat). **Create project**, then **Open project**: no link needed.
+:::
+
+::: {.card .hstep num="2" icon="mdi-set-center" title="Join"}
+**Add join**, name `penguins`, the rest is preselected. **Create join**: *223 rows · 9 columns*.
+:::
+
+::: {.card .hstep num="3" icon="mdi-filter-variant" title="Filter and plot"}
+Dashboard on `joined_penguins`: **Interactive** `species`, **Figure** bill × flipper. Pick *Gentoo*: how many points?
+:::
+:::
+
+![](assets/shots/ep3_addjoin.jpg){.frame style="width:100%;height:auto;max-height:none;align-self:center;"}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn]{.yt-h}
+
+[Training material › 4. Create a project from files › Hands-on 4a]{.yt-where}
+
+[depictio.github.io/depictio-docs/tutorials/workshop/from-a-file]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#create-the-project]
+
+[SCREEN → app: step 1 quickly, then [LIVE DEMO: join] on the project page, Cross-DC links, Add join, name penguins, Create join. Watch, then do it. Then back to this slide.]
+
+[8:00] Download the two files from the link in the chat, demographic_data.csv and physical_features.csv: the 2007 and 2008 seasons, 223 penguins. Projects, New project, your own name, Add data, and drop both files. Create the project with two tables; the dialog then offers links: you do not need them, open the project. On the project page, Cross-DC links, Add join. Name it penguins: the new table will be joined_penguins. Depictio has already chosen demographic_data on the left, physical_features on the right, individual_id and a left join: every penguin of the census, with its measurements. The preview reads 223 rows and 9 columns. Create join. Then Create a dashboard on joined_penguins: an Interactive on species, and a Figure, bill length against flipper length, coloured by species. Save. In the filter, pick Gentoo: 80 points, one per Gentoo penguin of these two seasons. Keep this project and its dashboard: you need them in episode 5.
+:::
+
+## Hands-on 4a: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/from-a-file/#create-the-project"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 4a: the steps on the left, Projects on the right. I create the project from the two penguin tables, then show the join, then you do it.
+:::
+
+## Your [profile]{.acc} {.wide pill="Episode 4" pill-icon="mdi-eye-outline"}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/ep1_basics_profile.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/ep1_basics_profile_prefs.jpg){.frame .shot height=340}
+:::
+:::
+
+::: {.list .side .steps .annside .paper}
+- [Account]{icon=ph-user-circle-light} top right: your picture, your role, your groups: what is shared with you
+- [Preferences]{icon=ph-palette-light} theme, look, font size; the page tours again
+- [Server]{icon=ph-info-light} the Depictio version; Sign out
+:::
+:::
+
+::: notes
+[CLICKS: 1 to 3] [1:00] [CLICK 1] The avatar at the top right of every page opens your profile. Account: click the picture to add or change it; signed in with Google, its picture is used until you add one. Account says who you are signed in as, your role, and your groups. Groups matter now: you share your project with a group, and everyone in it sees it.
+
+[CLICK 2] The other parts open with a click. Password. CLI agents, the tokens for the command line, are for Day 2. Preferences: light or dark, the Paper or Classic look, and the font size of the figures and tables. Getting started offers the page tours again.
+
+[CLICK 3] Server gives the Depictio version, 1.24, and a link to report an issue. Sign out is at the bottom.
+:::
+
+## [Hands-on 4b:]{.acc} sharing your project {.port pill="Hands-on" pill-icon="mdi-database-import-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-database-import-outline}]{.av}
+
+[Creator]{.nm}
+
+[Loads the data, shares the project, adds new runs]{.rl}
+
+[Your project is private: only you see it. Your group should see it first; then, once checked, everyone.]{.v}
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“Who can open my project, and can they comment?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-account-group-outline}]{.si}[[Add your group]{.a}[Permissions]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[[]{.i .i-mdi-comment-text-multiple-outline}]{.si}[[Comment]{.a}[another group's dashboard]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-earth}]{.si}[[Make it public]{.a}[one volunteer per group]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: notes
+[0:20] Your project is private. You add your group, comment on another group's dashboard, and one volunteer per group makes theirs public.
+:::
+
+## [Hands-on 4b:]{.acc} share with your group, then with everyone {.wide pill="Hands-on" pill-icon="mdi-cursor-default-click-outline"}
+
+::: {.cols .hands widths="0.9fr 1.3fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-account-group-outline" title="Your group"}
+Your project from **Hands-on 4a**, then **Permissions**. Under **Groups**, add []{.i .i-mdi-tea} **Tea lovers** or []{.i .i-mdi-coffee} **Coffee lovers**: yours is in the chat. It joins as **Viewer**.
+:::
+
+::: {.card .hstep num="2" icon="mdi-comment-text-multiple-outline" title="Look around"}
+**Dashboards** now lists the projects of your group. Open one and **comment** on a figure. The other group does not see them.
+:::
+
+::: {.card .hstep num="3" icon="mdi-earth" title="Everyone"}
+One volunteer per group: switch **Private** to **Public**. Every signed-in account now sees that project.
+:::
+:::
+
+![](assets/shots/hands_share.jpg){.frame height=300}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn]{.yt-h}
+
+[Training material › 4. Create a project from files › Hands-on 4b]{.yt-where}
+
+[depictio.github.io/depictio-docs/tutorials/workshop/from-a-file]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#share-it-your-group-then-everyone]
+
+[4:00] Until now, what you created was yours alone. You are in one of two groups, Tea lovers or Coffee lovers: the list is in the chat. Open the penguin project you created in Hands-on 4a, then Permissions. Under Groups, type your group's name and add it: it joins as Viewer, and Everyone with access lists the people it adds. Sharing is per project: everyone you share it with sees all of its dashboards. Then go to Dashboards: you now see the projects of everyone in your group, and only theirs. Open one and leave a comment on a figure. Last, one volunteer per group switches their project from Private to Public: every signed-in account sees it, including the other group. Only the owner of a project can share it.
+:::
+
+## Hands-on 4b: [lesson and project]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/from-a-file/#share-it-your-group-then-everyone"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 4b: the steps on the left, your project on the right. I open Permissions, preview the group, share, then make it Public.
+:::
+
+## Sharing on [SciLifeLab Serve]{.acc} {.port pill="The goal" pill-icon="mdi-rocket-launch-outline" mark="assets/brand/scilifelab_symbol.png"}
+
+::: srv
+::: shot
+![](assets/brand/serve_catalog.png){.frame label="The SciLifeLab Serve catalogue of apps and models, with Depictio among the frameworks"}
+
+[SciLifeLab Serve, app catalogue, June 2026.]{.t-cap}
+:::
+
+::: side2
+::: facts
+::: fact
+[375]{.v}[apps and models hosted]{.l}
+:::
+
+::: fact
+[155]{.v}[of them public]{.l}
+:::
+:::
+
+::: {.fact style="display:flex;align-items:center;gap:10px;"}
+![](assets/logos/fw/shiny_hex.png){style="height:26px;"}![](assets/logos/fw/streamlit.svg){style="height:16px;"}![](assets/logos/fw/gradio-icon.svg){style="height:24px;"}![](assets/brand/logo_icon.png){style="height:26px;"}[Shiny, Dash, Streamlit, Gradio, FastAPI, and **Depictio**]{.l}
+:::
+
+::: who
+::: {.r .ok}
+![](assets/brand/scilifelab_symbol.png)[[Today: a partnership with Serve]{style="display:block;font-weight:800;color:var(--gray-9);"}Depictio dashboards on SciLifeLab Serve, for **EMBL and Swedish researchers**.]{.t}
+:::
+
+::: {.r .wait}
+![](assets/brand/embl_mark.png)[[The goal: the same at EMBL]{style="display:block;font-weight:800;color:var(--gray-9);"}Publish a finished dashboard **read-only, with a DOI**, as Serve does. The EMBL infrastructure is not there yet.]{.t}
+:::
+:::
+:::
+:::
+
+::: notes
+[1:10] Once a dashboard is finished, where does it go? Today, the end of a dashboard's life is a link on a server. SciLifeLab Serve, the Swedish platform for research apps, goes further: 375 apps and models in June, 155 of them public, built with Shiny, Dash, Streamlit, Gradio or FastAPI, and Depictio is one of its frameworks. We have a partnership with Serve, for EMBL and for researchers in Sweden: a Depictio dashboard can be published there. That is the goal for EMBL as well: publish a finished dashboard read-only, with a DOI, so a paper can cite it. We are working towards it, but the EMBL infrastructure is not there yet.
+:::
+
+## Send a project [to another server]{.acc} {.port pill="New · v1.21.0 beta" pill-icon="mdi-update"}
+
+::: migx
+::: {.mst .fragment fragment-index=0}
+[1]{.n}[[On the target server]{.nm}[An admin clicks **Import**, **From another instance**: a URL and a code, shown once.]{.ds}]{}
+:::
+
+::: {.mst .fragment fragment-index=1}
+[2]{.n}[[On your server]{.nm}[In the project settings, **Send**, **Send to another instance**: paste both.]{.ds}]{}
+:::
+
+::: {.mst .fragment fragment-index=2}
+[3]{.n}[[The copy is published]{.nm}[Read-only on the target. The same code sends your **updates**, as new versions.]{.ds}]{}
+:::
+
+:::
+
+::: notes
+[1:00] How a finished project gets there: it leaves your laptop or your group's server. A server admin turns it on. An admin of the target server, for example a public instance or a Serve app, issues an invite: a URL and a code, shown once. You, the owner, open the project settings, Send to another instance, and paste both. The project arrives as a published, read-only copy, and the same code later sends your updates, as new versions. That is the road to the read-only dashboard with a DOI I just mentioned.
+:::
+
+## Public dashboards: [advanced use cases]{.acc} {.port pill="Public dashboards" pill-icon="mdi-web"}
+
+::: adv
+::: uc
+![](assets/video/genome.mp4){.bare label="The genome browser inside the nf-core/chipseq dashboard"}
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-dna}]{.ct .c-jbrowse}Genome browser]{.t}[JBrowse 2 in the dashboard: nf-core/chipseq, cutandrun]{.s}
+:::
+:::
+
+::: uc
+![](assets/video/structure.mp4){.bare label="A predicted protein structure in 3D in the nf-core/proteinfold dashboard"}
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.ct .c-advviz}3D structures]{.t}[nf-core/proteinfold, coloured by confidence]{.s}
+:::
+:::
+
+::: uc
+![](assets/shots/raredisease_parts.jpg)
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-sitemap}]{.ct .c-figure}Rare disease ranking]{.t}[nf-core/raredisease: variants ranked against the pedigree]{.s}
+:::
+:::
+
+::: uc
+![](assets/shots/bioimage_mcmicro.jpg)
+
+[Next]{.st .soon}
+
+::: ov
+[[[]{.i .i-mdi-microscope}]{.ct .soon}Imaging]{.t}[nf-core/mcmicro: cells where they sit; full-resolution viewer next]{.s}
+:::
+:::
+
+::: uc
+![](assets/shots/ai_generate.png)
+
+[In review]{.st .soon}
+
+::: ov
+[[[]{.i .i-mdi-robot-outline}]{.ct style="--c:var(--gray-7);"}AI-assisted generation]{.t}[Describe the dashboard; review the draft it builds. Opt-in.]{.s}
+:::
+:::
+
+::: {.uc style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;"}
+![](assets/img/qr-showcases-round.svg){style="position:static;width:104px;height:104px;object-fit:contain;"}
+
+[showcases.depictio.embl.org]{.mono style="font-size:13px;font-weight:700;color:var(--gray-8);"}
+
+[No account needed. Look for **your own pipeline**.]{style="font-size:13px;color:var(--gray-6);text-align:center;"}
+:::
+:::
+
+::: notes
+[2:30] Depictio does more than what you did today, and I'd like you to explore it on the public server, no account needed. The genome browser is JBrowse 2, embedded in the dashboard: take the chipseq or the cutandrun dashboard and step through the peaks. Protein structures are shown in 3D for proteinfold, coloured by the confidence of the prediction and linked to per-residue information. For nf-core/raredisease, the dashboard follows a family from the alignment to the variants, ranked by GENMOD against the pedigree: here, why the twenty best variants rank where they do. Imaging is the youngest part: the template for nf-core/mcmicro shows segmented cells where they sit in the tissue; a viewer for full-resolution OME-TIFF and OME-Zarr images is next. And an opt-in AI assistant, still in review: you describe the dashboard you want, it plans and builds a draft, and you review it before anything is saved. Try the dashboards for the pipeline you use, and tell us what you would want for it.
+:::
+
+## Ingesting a run [at the end of Nextflow]{.acc} {.port .acc-nf pill="How it works · Nextflow" pill-icon="mdi-cog-outline" mark-icon="simple-icons-nextflow" sub="The same command, called by Nextflow when the run ends. Opt in once, then keep running Nextflow." auto-animate="true" auto-animate-duration="0.8"}
+
+::: {.col .grow .center}
+::: {.row .stretch .g32 style="height:270px;"}
+```{.term .framed box="flex:0 0 584px;display:flex;" style="font-size:15px;padding:18px 18px;display:flex;flex-direction:column;justify-content:center;width:100%;"}
+$ depictio config nextflow ~~--install~~ ==--default-disabled==
+✅ Copied the handler to ~/.depictio/nextflow.config
+✅ Installed opt-in in ~/.nextflow/config:
+   pipelines stay silent by default.
+
+$ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
+    ~~-profile~~ test,docker ~~--outdir~~ results \
+    ==--depictio_enabled true== ~~--depictio_project~~ my_project
+```
+
+::: {.vflow .big .grow}
+::: st
+[[]{.i .i-simple-icons-nextflow}]{.thumb .sm style="--c:var(--nextflow);"}
+
+::: {}
+[The run ends]{.ttl}
+
+[[workflow.onComplete]{.mono} calls the CLI]{.sub}
+:::
+:::
+
+::: st
+[[]{.i .i-mdi-shield-check}]{.thumb .sm style="--c:var(--nextflow);"}
+
+::: {}
+[Failed? Skipped.]{.ttl}
+
+[Exit status never touched]{.sub}
+:::
+:::
+
+::: st
+[[]{.i .i-mdi-layers-triple-outline}]{.thumb .sm style="--c:var(--nextflow);"}
+
+::: {}
+[Template picked]{.ttl}
+
+[From pipeline and version]{.sub}
+:::
+:::
+
+::: st
+[![](assets/brand/logo_icon.png){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
+
+::: {}
+[Dashboard ready]{.ttl}
+
+[In the project you named]{.sub}
+:::
+:::
+:::
+:::
+:::
+
+::: notes
+[1:10] The same thing, except you never open the interface. One setup command, once. It installs silent: nothing changes for any pipeline until you add one flag to one run. When the run ends, the onComplete handler calls the Depictio command line from the machine that runs Nextflow; a failed run is skipped and its exit status is untouched; the template comes from the pipeline name and version; the dashboard lands in the project you named. Available since version 1.10. We don't use the command line today: that is for Day 2.
+:::
+
+<!-- From the Summit 26 deck, slide 10. -->
+
+## Where it stands {.port .acc-next .no-head .no-foot .no-bar canvas="gray bento-canvas"}
+
+::: bento5
+::: {.b style="grid-area:a;justify-content:space-between;"}
+::: num
+![](assets/brand/nf-core_icon.svg)[42]{.big style="color:#24B064;"}
+:::
+
+[nf-core templates]{.cap style="margin-top:0;"}
+:::
+
+::: {.b style="grid-area:b;justify-content:space-between;"}
+::: num
+[]{.i .i-mdi-chart-scatter-plot-hexbin style="color:#D6336C;"}[54]{.big style="color:#D6336C;"}
+:::
+
+[omics viz kinds]{.cap style="margin-top:0;"}
+:::
+
+::: {.b .img .hero style="grid-area:h;"}
+![](assets/video/dashboard.mp4){.bare poster="assets/video/dashboard.png" label="The ampliseq dashboard in Depictio"}
+
+::: logo
+![](assets/brand/logo_hd.svg)
+:::
+:::
+
+::: {.b .img style="grid-area:c;"}
+![](assets/video/multiqc_tile.mp4){.bare poster="assets/video/multiqc_tile.png" label="MultiQC plots inside a Depictio dashboard"}
+
+::: ov
+[![](assets/brand/multiqc_light.svg){style="width:19px;height:19px;"}]{.ct .sm .logo style="width:30px;height:30px;border-radius:9px;margin-bottom:7px;display:flex;align-items:center;justify-content:center;"}MultiQC,\
+inside
+:::
+:::
+
+::: {.b style="grid-area:d;justify-content:space-between;"}
+::: num
+[]{.i .i-mdi-hammer-wrench style="color:var(--dp-blue);"}[136]{.big style="color:var(--dp-blue);"}
+:::
+
+[tools in the catalog]{.cap style="margin-top:0;"}
+:::
+
+::: {.b style="grid-area:e;justify-content:space-between;"}
+::: num
+[]{.i .i-mdi-file-document-outline style="color:var(--dp-teal);"}[471]{.big style="color:var(--dp-teal);"}
+:::
+
+[tool outputs]{.cap style="margin-top:0;"}
+:::
+
+::: {.b style="grid-area:f;justify-content:center;align-items:center;gap:8px;"}
+[Freely accessible on]{.cap style="margin:0;text-align:center;line-height:1.2;"}
+
+![](assets/brand/serve_stacked.png){style="width:92%;height:auto;"}
+:::
+
+::: {.b style="grid-area:g;justify-content:center;align-items:center;gap:12px;"}
+::: flow3
+::: st
+[[]{.i .i-simple-icons-nextflow style="font-size:34px;"}]{.thumb style="--c:var(--nextflow);width:56px;height:56px;"}[Your run]{.lb}
+:::
+
+[]{.i .i-mdi-arrow-right .ar}
+
+::: st
+![](assets/brand/logo_icon.png){style="height:56px;width:auto;"}[Depictio]{.lb}
+:::
+
+[]{.i .i-mdi-arrow-right .ar}
+
+::: st
+[[]{.i .i-mdi-share-variant-outline style="font-size:32px;"}]{.thumb style="--c:var(--dp-violet);width:56px;height:56px;"}[Shared link]{.lb}
+:::
+:::
+:::
+
+::: {.b .dark style="grid-area:i;justify-content:space-between;"}
+[]{.i .i-mdi-scale-balance style="font-size:40px;color:#fff;"}
+
+::: {}
+[MIT]{style="display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;"}[open source, self-hosted]{.cap style="display:block;margin-top:4px;"}
+:::
+:::
+
+::: {.b .site style="grid-area:j;justify-content:space-between;"}
+::: {.row .between style="align-items:flex-start;"}
+::: {.row .g8 style="align-items:baseline;"}
+[4]{.big style="font-size:44px;"}[deployments]{style="font-size:17px;font-weight:800;"}
+:::
+
+::: {.col style="gap:4px;align-items:flex-start;font-size:14px;font-weight:700;color:#ECE8FD;"}
+[[]{.dot .on}production]{style="display:flex;align-items:center;"}[[]{.dot .trial}trial]{style="display:flex;align-items:center;"}
+:::
+:::
+
+::: {style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"}
+[![](assets/brand/embl_mark.png)EMBL[]{.dot .on style="margin:0 0 0 2px;"}]{.sitechip}
+[![](assets/brand/scilifelab_symbol.png)SciLifeLab[]{.dot .on style="margin:0 0 0 2px;"}]{.sitechip}
+[ISCIII[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
+[MGnify[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
+:::
+:::
+
+::: {.b style="grid-area:k;justify-content:space-between;"}
+::: cmp11
+[[]{.i .i-mdi-graph-box}]{.ct .c-figure}
+[[]{.i .i-formkit-number}]{.ct .c-card}
+[[]{.i .i-bx-slider-alt}]{.ct .c-interactive}
+[[]{.i .i-octicon-table-24}]{.ct .c-table}
+[![](assets/brand/multiqc_light.svg)]{.ct .logo .c-multiqc}
+[[]{.i .i-mdi-image-area}]{.ct .c-image}
+[[]{.i .i-mdi-map-marker-multiple}]{.ct .c-map}
+[[]{.i .i-mdi-dna}]{.ct .c-jbrowse}
+[[]{.i .i-mdi-text-box-edit}]{.ct .c-text}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.ct .c-advviz}
+[[]{.i .i-mdi-microscope}]{.ct .soon}
+:::
+
+[10 components, bioimage next]{style="font-size:14.5px;font-weight:800;line-height:1.15;"}
+:::
+:::
+
+[Templates: Depictio docs, Nov 2026. Viz kinds, tools, outputs, components: Depictio code, 12 Nov 2026. Deployments: as of Nextflow Summit, Oct 2026.]{.bsrc}
+
+::: notes
+[1:40] Don't read the grid. Pick three: 42 pipeline templates, 136 tools in the catalog with 471 outputs, and 4 deployments: EMBL and SciLifeLab in production, ISCIII and MGnify on trial. It's MIT, self-hosted, and available on SciLifeLab Serve. Ten component types, bottom right, and a bioimage viewer on its way.
+:::
+
+<!-- From the Summit 26 deck, slide 13, with the template catalogue of November 2026. -->
+
+## [Backup:]{.acc} how it is built, where it deploys {.wide pill="Backup · architecture" pill-icon="mdi-server-network"}
+
+::: {.cols .bigside widths="1.35fr 1fr"}
+![](assets/img/architecture_light.png){.archfig}
+
+::: {.list .side .annside .paper}
+- [Your laptop]{icon=ph-laptop-light} pip install depictio, then depictio local up: no containers; MongoDB, Redis and SeaweedFS from conda-forge (macOS, Linux)
+- [One container]{icon=ph-cube-light} the all-in-one image, Docker or Apptainer; also the container of the Nextflow module
+- [Docker Compose]{icon=ph-stack-light} one container per service; depictio local export turns a laptop server into one
+- [Kubernetes, with Helm]{icon=ph-cloud-light} the Helm chart: today's server, on EMBL's cluster
+- [SciLifeLab Serve]{icon=ph-globe-light} hosted for you
+:::
+:::
+
+::: notes
+[1:30] [BACKUP: if someone asks what is behind it] Six services. The React viewer, in the browser, only ever talks to the FastAPI API. The API keeps projects, dashboards and users in MongoDB, the data as Delta tables in an S3 store, and uses Redis as cache and as the queue of the Celery workers, which ingest data, take the thumbnails and render exports. The same services deploy five ways: on a laptop with depictio local up, no Docker needed, the databases come from conda-forge and run as plain processes; in one all-in-one container, Docker or Apptainer, which is also the container of the Nextflow module; with Docker Compose, one container per service, and depictio local export turns a laptop server into a Compose folder; on Kubernetes with the Helm chart, as today's server; or on SciLifeLab Serve.
+:::
+
+## Who gets in: [three modes, many ways to sign in]{.acc} {.port .acc-why pill="Access" pill-icon="mdi-shield-account"}
+
+::: {.roles4 .authmodes}
+
+::: {.rc4 style="--c:#45B8AC;--t:#ecf8f6;"}
+
+[[[]{.i .i-ph-user-light}]{.av}[Single user]{.nm}]{.top}
+
+[[]{.i .i-ph-door-open-light}[**No sign-in**: you are the admin]{}]{.do}
+
+[[]{.i .i-ph-laptop-light}[One person, **on a laptop**]{}]{.do}
+
+[[]{.i .i-ph-lock-simple-light}[Nothing is shared]{}]{.do}
+
+:::
+
+::: {.rc4 style="--c:#9966CC;--t:#f5effb;"}
+
+[[[]{.i .i-ph-users-three-light}]{.av}[Multi-user]{.nm}]{.top}
+
+[[]{.i .i-ph-sign-in-light}[**Everyone signs in**, with an account]{}]{.do}
+
+[[]{.i .i-ph-buildings-light}[A lab, an institute: **today's server**]{}]{.do}
+
+[[]{.i .i-ph-identification-badge-light}[A role per project: owner, editor, viewer]{}]{.do}
+
+:::
+
+::: {.rc4 style="--c:#6495ED;--t:#eef3fd;"}
+
+[[[]{.i .i-ph-globe-light}]{.av}[Public]{.nm}]{.top}
+
+[[]{.i .i-ph-monitor-light}[**Anyone opens it**, with a temporary account]{}]{.do}
+
+[[]{.i .i-ph-key-light}[Optional: **one shared access code** first]{}]{.do}
+
+[[]{.i .i-ph-lock-key-light}[Only admins sign in]{}]{.do}
+
+:::
+
+:::
+
+::: {.authlists .fragment fragment-index=1}
+::: {.authcol style="--c:#7048e8;"}
+[Sign in with]{.gl}
+
+::: {.dos .two}
+[[]{.i .i-ph-password-light}[**Email and password**, as today]{}]{.do}
+
+[[]{.i .i-ph-identification-badge-light}[**Single sign-on (OIDC)**: Keycloak, Entra ID, your institute's]{}]{.do}
+
+[[]{.i .i-ph-google-logo-light}[**Google**, one OIDC provider among others]{}]{.do}
+
+[[]{.i .i-ph-envelope-simple-open-light}[**Magic link**: single use, from the CLI after a run]{}]{.do}
+
+[[]{.i .i-ph-key-light}[**Shared access code**: public mode, one secret, not an account]{}]{.do}
+:::
+:::
+
+::: {.authcol style="--c:#7048e8;"}
+[Options]{.gl}
+
+::: {.dos}
+[[]{.i .i-ph-user-plus-light}[**Registration off**: invited accounts only]{}]{.do}
+
+[[]{.i .i-ph-lock-key-light}[**Password off**: single sign-on only]{}]{.do}
+:::
+:::
+:::
+
+::: notes
+[CLICKS: 1] [1:15] Who can open a Depictio server is set once, by whoever installs it, in its settings. Three modes. Single user: no sign-in at all, you are the admin; that is Depictio on your own laptop. Multi-user: everyone signs in with an account, and each project gives a role, owner, editor or viewer, to a person or to a group; that is today's server. Public: anyone who has the address opens it, with a temporary account of their own; a shared access code can be asked first, so a link can circulate without the server being open to the world. Only admins sign in there.
+
+[CLICK 1] How you sign in: email and password, as today; single sign-on through any OpenID Connect provider, Keycloak, Microsoft Entra ID, your institute's, one button each; Google is one of them. A magic link is a single-use link, valid fifteen minutes, that the command line hands to an account at the end of a pipeline run: you click it and you are in, no password. The shared access code is the one of public mode: a secret everyone shares, not an account.
+
+Two options on top: registration off, so only accounts created by an admin or by a pipeline get in; password off, so single sign-on is the only door.
+:::
+
+## [Backup:]{.acc} a new season {.port pill="Backup" pill-icon="mdi-database-import-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-database-import-outline}]{.av}
+
+[Creator]{.nm}
+
+[Loads the data, shares the project, adds new runs]{.rl}
+
+[Your field survey adds the 2009 season: new rows for the census and for the measurements.]{.v}
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“What changed since I last looked?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-eye-check-outline}]{.si}[[Open your dashboard]{.a}[from Hands-on 4a, once]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[[]{.i .i-mdi-database-cog-outline}]{.si}[[Append 2009]{.a}[to both tables; the join follows]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-bell-outline}]{.si}[[What's new]{.a}[reload; then Before | Now]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: {.message}
+**First:** open your dashboard from Hands-on 4a once. Depictio notes what you saw.
+:::
+
+::: notes
+[0:45] Backup, the optional episode 5 of the training material. A project you created is not frozen: a field survey adds a season every year. You add the 2009 season to your two tables; the joined table is rebuilt on its own; then you ask Depictio what changed. First, open your dashboard from Hands-on 4a once: Depictio notes what you saw.
+:::
+
+## [Backup:]{.acc} add a season, see what changed {.wide pill="Backup" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}If time allows, then a live demo: Runs and Compare]{.live}
+
+::: {.cols .hands .h3a widths="1fr 1.05fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-database-cog-outline" title="Append 2009"}
+In your project, **Manage data** (database icon) on **physical_features**: drop `physical_features_2009.csv`, **Append folders**. Then on **demographic_data**: `demographic_data_2009.csv`. **Once each.**
+:::
+
+::: {.card .hstep num="2" icon="mdi-bell-outline" title="What's new"}
+Reload your dashboard, open **What's new**: *joined_penguins 223 → 342 rows*.
+:::
+
+::: {.card .hstep num="3" icon="mdi-compare" title="Before | Now"}
+On the Gentoo figure, the blue dot, **Before | Now**: how many new points?
+:::
+:::
+
+![](assets/shots/ep5_whatsnew_join.jpg){.frame height=338}
+:::
+
+[Training material › 5. Follow a new run (optional)]{.t-cap}
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/new-run-and-versions/#append-the-2009-season]
+
+[6:00] [FLAG: What's new needs DEPICTIO_DASHBOARD_VERSIONS_CHANGES_SINCE_ENABLED, on in values-embl-workshop.yaml.] Download the two 2009 files from the chat. In your project, the database icon on the physical_features row is Manage data: drop physical_features_2009.csv and click Append folders, once. Then the same on demographic_data with demographic_data_2009.csv. Measurements first: the join keeps every penguin of the census, so after the measurements nothing changes yet, and after the census the 119 new penguins arrive in joined_penguins with their measurements. You did not touch joined_penguins: Depictio rebuilds it after each append. Split stays greyed: an append adds rows, not a new run, so Before | Now is the view that shows them. Reload your dashboard and open What's new, the clock icon with a number left of the gear: joined_penguins went from 223 to 342 rows. Your dashboard comes back with Gentoo still selected from your last visit: do not click Gentoo again, that clears the filter. On the Gentoo figure, the blue dot, then Before | Now: 80 points before, 123 now, 43 new. Mark as seen only after that: it removes the blue dot. Appended twice by mistake? Unlock the table, Version history, and restore the version from before the second append: the join follows.
+
+[DEMO, 2:00] [SCREEN → app] An append adds rows; it does not make a new run. A project fed by a pipeline gets one run per season: Penguin Field Survey, prepared before the session, shows them in its Runs tab, and Compare shows what a run changed. Back to the slides.
+:::
+
+## [Backup:]{.acc} where data can come from {.wide pill="Backup" pill-icon="mdi-lifebuoy"}
+
+::: {.cols .srcs n=3}
+::: {.card icon="mdi-bucket-outline" title="S3 bucket" num="Today: public"}
+- Public bucket
+- Private bucket, with credentials
+- Other S3-compatible storage
+- Google Cloud Storage [in progress]{.wip}
+
+[[[]{.i .i-mdi-monitor}Browser]{.vc}[[]{.i .i-mdi-console-line}Command line]{.vc}]{.via}
+:::
+
+::: {.card icon="mdi-web" title="A URL" num="Today: one file"}
+- One file, by its `https://` address
+
+[[[]{.i .i-mdi-monitor}Browser]{.vc}[[]{.i .i-mdi-console-line}Command line]{.vc}]{.via}
+:::
+
+::: {.card icon="mdi-laptop" title="Your computer" num="Today"}
+- Upload files
+- Upload whole folders
+
+[[[]{.i .i-mdi-monitor}Browser]{.vc}[[]{.i .i-mdi-console-line}Command line]{.vc}]{.via}
+:::
+:::
+
+[[]{.i .i-mdi-console-line}The same sources from the command line, and at the end of a pipeline run: tomorrow (Day 2).]{.srcnote}
+
+::: {.message icon="mdi-server-outline"}
+A folder on the server's own disk works only when Depictio runs on that machine (local, Docker with mounted disks, the Python bundle), not on today's server.
+:::
+
+::: notes
+[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-nf-core-run/#where-data-can-come-from]
+
+[1:15] Backup, optional in episode 3 of the training material: where data can come from. Three sources. An S3 bucket: a public one, a private one with credentials, another S3-compatible storage; Google Cloud Storage is in progress. Today you read the public bucket of the test run. A URL: one file by its https address, which is the optional exercise at the end of episode 3. Your computer: upload files or whole folders, which is what you did with sampling_sites.tsv. Each source can be reached from the browser, as today, or from the command line; that second interface, and the end of a Nextflow run, are for tomorrow, on Day 2. One limit: a folder on the server's own disk only works when Depictio runs on that machine, so local, Docker with mounted disks, or the Python bundle. It does not work on today's server.
+:::
+
+<!-- From the Summit 26 deck, slide 4. -->
+
+## Sharing a dataset: [what Depictio changes]{.acc} {.port .acc-why pill="A new way to share" pill-icon="mdi-share-variant-outline"}
+
+::: {.cmpgrid}
+[]{.corner}
+
+[[]{.i .i-ph-archive-light}[An archive]{.h}[![](assets/logos/ebi.svg){.lgs .ebi} ENA · ![](assets/logos/zenodo_wide.svg){.lgs .zen}]{.s}]{.colh}
+
+[[]{.i .i-ph-file-text-light}[A report]{.h}[PDF, ![](assets/logos/multiqc.svg){.lgs .wide}]{.s}]{.colh}
+
+[[]{.i .i-ph-code-light}[A custom app]{.h}[![](assets/logos/shiny.png){.lgs}Shiny ![](assets/logos/fw/streamlit.svg){.lgs}Streamlit]{.s}]{.colh}
+
+[![](assets/brand/logo_icon.png){.lg}[Depictio]{.h}[data and a view]{.s}]{.colh .dp}
+
+[[The creator's view]{.rt}[what they found]{.rs}]{.rowh}
+
+[[]{.i .i-ph-x-circle-light}[files only]{}]{.cell .no}
+
+[[]{.i .i-ph-check-circle-light}[figures, fixed]{}]{.cell .yes}
+
+[[]{.i .i-ph-check-circle-light}[their screens]{}]{.cell .yes}
+
+[[]{.i .i-ph-check-circle-light}[their dashboard]{}]{.cell .yes .dp}
+
+[[Your own questions]{.rt}[on the same data]{.rs}]{.rowh}
+
+[[]{.i .i-ph-circle-half-light}[re-analyse it yourself]{}]{.cell .half}
+
+[[]{.i .i-ph-x-circle-light}[only the creator's]{}]{.cell .no}
+
+[[]{.i .i-ph-circle-half-light}[only what was coded]{}]{.cell .half}
+
+[[]{.i .i-ph-check-circle-light}[filter, select samples, compare groups, add figures]{}]{.cell .yes .dp}
+
+[[The next run]{.rt}[of the same pipeline]{.rs}]{.rowh}
+
+[[]{.i .i-ph-minus-light}[upload it again]{}]{.cell .na}
+
+[[]{.i .i-ph-circle-half-light}[a new report, no links]{}]{.cell .half}
+
+[[]{.i .i-ph-x-circle-light}[one app per study]{}]{.cell .no}
+
+[[]{.i .i-ph-check-circle-light}[the same template, new data]{}]{.cell .yes .dp}
+
+[[In five years]{.rt}[still readable?]{.rs}]{.rowh}
+
+[[]{.i .i-ph-check-circle-light}[a DOI]{}]{.cell .yes}
+
+[[]{.i .i-ph-check-circle-light}[a file]{}]{.cell .yes}
+
+[[]{.i .i-ph-x-circle-light}[a server to maintain]{}]{.cell .no}
+
+[[]{.i .i-ph-check-circle-light}[[![](assets/brand/scilifelab_symbol.png){.lgs}[the app on Serve]{}]{.ln}[![](assets/brand/embl_mark.png){.lgs}[EMBL (planned)]{}]{.ln}[[]{.i .i-ph-file-html-light}[frozen, as HTML]{}]{.ln}]{.lns}]{.cell .yes .dp}
+:::
+
+::: {.authlists .fragment fragment-index=1}
+::: {.authcol style="--c:#7048e8;"}
+[One dataset, many questions]{.gl}
+
+::: {.dos}
+[[]{.i .i-ph-users-three-light}[The creator shares **the data and their view**; every reader asks **their own question** of the same data. FAIR, with a way to read it.]{}]{.do}
+:::
+:::
+
+::: {.authcol style="--c:#868e96;"}
+[Integrations]{.gl}
+
+::: {.dos .four}
+[![](assets/logos/nextflow-mark.svg){.lgi}[**Workflows**, today: a run sends its results at the end; Nextflow first]{}]{.do}
+
+[![](assets/logos/ebi.svg){.lgi}[**Raw data archives**, planned: ENA, the BioImage Archive]{}]{.do}
+
+[![](assets/logos/zenodo_wide.svg){.lgi}[**Zenodo**, planned: freeze a dataset and its dashboard; query by UI, API, CLI]{}]{.do}
+
+[![](assets/logos/labid.png){.lgi}[**LabID** (EMBL), planned: the lab's data management]{}]{.do}
+:::
+:::
+:::
+
+::: notes
+[CLICKS: 1] [1:30] Before we start, what Depictio changes in the way a dataset is shared. Today there are three ways. Raw data in an archive, ENA or Zenodo: everything is there and it lasts, with a DOI, but you get files, not what the creator found, and to ask your own question you re-run the analysis yourself. A report, a PDF or a MultiQC HTML file: you see the creator's figures, fixed; your own question is not in it, and the next run gives a new report that links nothing to the last. A custom app, Shiny or Streamlit: interactive, but it answers only what was coded, it is written for one study, and it needs a server someone maintains, so in five years it is often gone.
+
+Depictio, the last column: the creator shares the data and their view of it, a dashboard; every reader filters, selects samples, compares their own groups, labels them and adds their own figures on the same data; the next run of the same pipeline uses the same template, with the new data; and in five years the app is still there, hosted and frozen: hosted on SciLifeLab Serve, and on a dedicated EMBL instance for Depictio, the equivalent of Serve, which is planned; frozen as an HTML copy of the dashboard, which opens offline.
+
+[CLICK 1] One dataset, many questions: a step towards FAIR data, with a way to read it. And the integrations. Workflows, today: one generic way for a pipeline to send its results when the run ends, Nextflow first, with depictio config nextflow. Planned: links from a dataset to the raw data archives, ENA or the BioImage Archive; Zenodo, to freeze a dataset with its dashboard and query it back from the interface, the API or the command line; and LabID, EMBL's lab data management.
+:::

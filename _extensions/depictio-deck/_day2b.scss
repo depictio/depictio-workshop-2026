@@ -1,0 +1,98 @@
+// Day 2, slides of 04-ep3-ep4.qmd, 05-wrap-up.qmd (agent B)
+
+// a flag or a file name never breaks across lines
+.reveal .card code, .reveal .list.side code, .reveal .message code, .reveal .t-cap code, .reveal .pts3 code { white-space: nowrap; }
+
+// annotated code that needs a smaller type to keep its long lines (class .tight on the .cols)
+.cols.annot.tight .code.ann { font-size: 12.5px !important; }
+
+// "The grid": the mini table drawn as the 8-column dashboard grid (.mt.grid8)
+.reveal .mt.grid8 table { table-layout: fixed; font-size: 12.5px; }
+.reveal .mt.grid8 th, .reveal .mt.grid8 td {
+  text-align: center; padding: 0 2px; height: 29px; overflow: hidden; text-overflow: clip;
+  border: 1px solid var(--gray-2); border-top: 0; border-left: 0; }
+.reveal .mt.grid8 th { height: 26px; background: var(--gray-0); color: var(--gray-7); }
+.reveal .mt.grid8 th:first-child, .reveal .mt.grid8 td:first-child {
+  width: 34px; background: var(--gray-0); color: var(--gray-6); font-weight: 700; border-left: 0; }
+.reveal .mt.grid8 th:last-child, .reveal .mt.grid8 td:last-child { border-right: 0; }
+.reveal .mt.grid8 tbody tr:last-child td { border-bottom: 0; }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) { background: var(--gray-1); }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td:not(:first-child) { background: transparent; color: var(--gray-6); }
+.reveal .mt.grid8 tbody tr.hit { background: color-mix(in srgb, var(--dp-violet) 20%, #fff); }
+.reveal .mt.grid8 tbody tr.hit td:not(:first-child) {
+  background: transparent; color: var(--gray-9); font-weight: 700;
+  border-color: color-mix(in srgb, var(--dp-violet) 28%, #fff); }
+.reveal .mt.grid8 tbody tr:last-child td { border-top: 2px dashed var(--gray-4); }
+.reveal .mt.grid8 tbody tr:last-child td:first-child { color: #D9480F; }
+.reveal .mt.grid8 .mt-h span { max-width: none; white-space: nowrap; }
+.reveal .mt.grid8 tbody tr.hit td:not(:first-child), .reveal .mt.grid8 tbody tr:nth-child(-n+2) td, .reveal .mt.grid8 tbody tr:last-child td { overflow: visible; white-space: nowrap; }
+.reveal .mt.grid8 tbody tr.hit td:nth-child(2) { box-shadow: none; }
+
+// Hands-on with five steps: tighter cards
+.cols.hands.five .stack { gap: 8px !important; }
+.cols.hands.five .card { padding: 7px 12px !important; }
+.cols.hands.five .card .t-h3 { font-size: 17px !important; line-height: 1.2; }
+.cols.hands.five .card .cbody, .cols.hands.five .hstep .cbody { font-size: 14px !important; line-height: 1.25 !important; }
+
+// "The CLI recognises the run": five points under a console block
+.pts3.tight5 { gap: 10px !important; margin-top: 10px !important; }
+.pts3.tight5 .pt { padding: 8px 10px !important; }
+.pts3.tight5 .t { font-size: 15px !important; line-height: 1.2; }
+.pts3.tight5 .d { font-size: 12.5px !important; line-height: 1.3; }
+.pts3.tight5 .n { width: 24px !important; height: 24px !important; font-size: 13px !important; }
+
+// "Going further": four compact cards
+.reveal .cols.gf { gap: 12px !important; }
+.reveal .cols.gf .card { padding: 10px 16px !important; gap: 5px !important; }
+.reveal .cols.gf .card .ct.md { width: 34px !important; height: 34px !important; font-size: 20px !important; }
+.reveal .cols.gf .card .t-h3 { font-size: 20px !important; }
+.reveal .cols.gf .card .cbody p { margin: 6px 0 0 !important; }
+
+// ── Round 2 ───────────────────────────────────────────────────────────────────
+.c-nf { --c: #0DC09D; }
+
+// grid: two cards in rows 0-1, labels spill over the neighbours
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) { background: transparent; }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td:nth-child(n+2):nth-child(-n+5) { background: color-mix(in srgb, var(--g1) 24%, #fff); }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td:nth-child(n+6) { background: color-mix(in srgb, var(--g3) 24%, #fff); }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td { border-color: transparent; color: var(--gray-8); font-weight: 700; }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td:nth-child(6) { border-left: 4px solid #fff; }
+.reveal .mt.grid8 tbody tr:nth-child(-n+2) td:first-child { border-color: var(--gray-2); }
+.reveal .mt.grid8 tbody tr:last-child td:nth-child(5) { color: #D9480F; font-weight: 700; }
+.reveal .mt.grid8 tbody tr:last-child { background: #fff; }
+.reveal .mt.grid8 tbody tr.hit td:nth-child(5) { font-size: 13px; }
+
+
+// Hands-on 3: step cards take the colour of their band
+@for $i from 1 through 5 {
+  .cols.hands.five .stack > .card:nth-child(#{$i}) { box-shadow: inset 5px 0 0 var(--g#{$i}), var(--shadow); }
+  .cols.hands.five .stack > .card:nth-child(#{$i}) .cnum { color: var(--g#{$i}) !important; font-weight: 800; }
+}
+.code.console.steps .ln.cmt { color: var(--gray-6); }
+
+// megatest: compact left cards, compact folder list
+.cols.mega { align-items: center; }
+.cols.mega .stack { gap: 8px !important; font-size: 15px; line-height: 1.35; }
+.cols.mega .stack > p { margin: 0 !important; }
+.reveal .cols.mega .card { padding: 8px 14px !important; gap: 2px !important; }
+.reveal .cols.mega .card .ct.md { width: 30px !important; height: 30px !important; font-size: 18px !important; }
+.reveal .cols.mega .card .t-h3 { font-size: 16.5px !important; }
+.reveal .cols.mega .card .cbody { font-size: 14px !important; line-height: 1.3 !important; }
+.cols.mega .list.side { gap: 8px !important; }
+.cols.mega .list.side .ttl, .cols.mega .list.side .ttl code { font-size: 17px !important; }
+.cols.mega .list.side .sub { font-size: 14px !important; line-height: 1.3 !important; }
+
+// Browser or command line: two cards, short icon lines
+.reveal .cols.vs .card { padding: 14px 22px 16px !important; gap: 8px !important; }
+.reveal .cols.vs .card .t-h3 { font-size: 24px !important; }
+.reveal .cols.vs .list.side { gap: 8px !important; flex: none !important; }
+.reveal .cols.vs .list.side .li { padding: 0 !important; }
+.reveal .cols.vs .list.side .thumb { width: 34px !important; height: 34px !important; }
+.reveal .cols.vs .list.side .ttl { font-size: 20px !important; }
+.reveal .cols.vs .list.side .ttl code { font-size: 17px !important; white-space: nowrap; }
+
+// Going further: even cards, one command line each
+.reveal .cols.gf .card { justify-content: flex-start; }
+.reveal .cols.gf .card .cbody > p:first-child { margin: 4px 0 0 !important; }
+.reveal .cols.gf .card .cbody code { font-size: 14.5px; white-space: nowrap; }
+.reveal .cols.gf .card .cbody > p:last-child { margin: 8px 0 0 !important; color: var(--gray-7); }

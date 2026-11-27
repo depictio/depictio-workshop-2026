@@ -1,0 +1,131 @@
+// Day 2, slides of 01-welcome.qmd, 02-cli.qmd, 03-ep1-ep2.qmd (agent A)
+
+// Inline flags and commands never break across lines (slides with the .nw class)
+section.nw code { white-space: nowrap; }
+section .cbody .d, section .txt .d { color: var(--gray-6); font-size: .9em; }
+section .cbody strong { color: var(--gray-9); }
+
+// Hands-on banner (Detailed steps: link in the chat): larger, readable from the back of the room
+section .cols.hands ~ .message { font-size: 21px !important; padding: 12px 30px !important; margin-top: 18px !important; }
+section .cols.hands ~ .message strong { font-weight: 800; }
+
+// ── Yesterday / today: one row per action, the browser on the left, the command on the right ──
+.ymap { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; margin-top: 4px; }
+.ymap > .cols { grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.4fr) !important; gap: 12px !important; }
+.ymap > .maph { grid-template-columns: 1fr 1.4fr !important; column-gap: 58px !important; }
+.ymap > .cols { flex: 1 1 0; min-height: 0; align-items: stretch; }
+.ymap .maph { display: grid; margin-bottom: -2px; }
+.ymap .maph > p { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-6); }
+.ymap .maph > p:first-child { padding-left: 14px; }
+.ymap .maph > p:last-child { padding-left: 14px; color: var(--act); }
+.ymap .card.hstep { padding: 8px 14px 8px 12px; align-content: center; row-gap: 3px; }
+.ymap .card.hstep .t-h3 { font-size: 18px; }
+.ymap .card.hstep .cbody { font-size: 15px; line-height: 1.32; }
+.ymap .card.hstep.cmd { background: color-mix(in srgb, var(--act) 5%, #fff); border-color: color-mix(in srgb, var(--act) 28%, #fff); }
+.ymap .card.hstep.cmd .cbody { font-size: 14.5px; }
+.ymap .card.hstep.cmd code { font-size: 14px; background: #fff; border: 1px solid var(--gray-3); color: #1C7ED6; font-weight: 600; padding: 2px 7px; }
+.ymap > .cols > p { display: flex; align-items: center; justify-content: center; margin: 0; color: var(--gray-5); }
+.ymap .arw .i { font-size: 28px; }
+.ymap .card.hstep.cmd .cbody p { line-height: 1.75; }
+
+// ── One CLI, wherever the results are ──
+.canvas > .hubx.grid { flex: 0 0 auto; height: 278px; align-items: stretch; margin-top: 12px; }
+.hubx > .cols { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+.hubx .card.hstep { padding: 10px 14px 10px 12px; align-content: center; }
+.hubx .card.hstep .t-h3 { font-size: 18px; }
+.hubx .card.hstep .cbody { font-size: 15px; }
+.hubx > p { display: flex; align-items: center; justify-content: center; margin: 0; color: var(--gray-5); }
+.hubx > p .i { font-size: 30px; }
+.hubx > .card { justify-content: center; border: 2px solid color-mix(in srgb, var(--c, var(--act)) 55%, #fff); }
+.hubx > .card .cbody { font-size: 16px; }
+.canvas > .inst.grid { flex: 0 0 auto; align-items: center; margin-top: 18px; padding: 14px 20px; background: var(--gray-0); border: 1px solid var(--gray-2); border-radius: 16px; column-gap: 28px; }
+.inst .row { gap: 12px; }
+.inst .frame, .inst .code { margin: 0; }
+.inst .ex { font-size: 15.5px; line-height: 1.4; color: var(--gray-7); }
+.inst .ex p { margin: 0; }
+.inst .ex p + p { margin-top: 4px; }
+.inst .ex strong { color: var(--gray-9); }
+.inst .ex code { font-size: 14px; background: #fff; border: 1px solid var(--gray-3); }
+
+// ── The commands of today ──
+.cmds { align-items: stretch; flex: 0 0 auto !important; gap: 14px !important; }
+.cc.card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-items: center; align-content: start; padding: 16px 18px 16px; }
+.cc.card > .row { grid-column: 1; grid-row: 1; }
+.cc.card > .t-h3 { grid-column: 2; grid-row: 1; font-size: 21px; }
+.cc.card > .cbody { grid-column: 1 / -1; grid-row: 2; gap: 12px; font-size: 15px; line-height: 1.3; }
+.cc.card .ct.md { width: 40px; height: 40px; }
+.cc.card .ct.md .i { font-size: 23px; }
+.cmds .cbody p { margin: 0; }
+.cmds .cbody code { font-size: 15px; color: var(--gray-9); font-weight: 600; }
+.cmds .card:nth-child(2) .cbody p:not(:first-child) code { color: #1C7ED6; margin-right: 4px; }
+.cmds .cbody .d { font-size: 14.5px; }
+.canvas > p:has(> .after-l) { margin: 22px 0 10px; }
+.after-l { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-6); }
+.after-l code { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.cols.after { gap: 12px !important; flex: 0 0 auto !important; align-items: stretch; }
+.after .card.hstep { padding: 10px 14px 10px 12px; box-shadow: none; background: var(--gray-0); align-content: center; row-gap: 0; }
+.after .card.hstep .ct.md { width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--dp-violet, #7950F2) 14%, #fff); color: var(--dp-violet, #7950F2); }
+.after .card.hstep .ct.md .i { font-size: 21px; }
+.after .card.hstep .cbody { font-size: 14.5px; line-height: 1.3; gap: 2px; }
+.after .card.hstep .cbody p { line-height: 1.55; }
+.after .cbody code { font-size: 14.5px; color: var(--gray-9); font-weight: 600; }
+.after .cbody .d { font-size: 14px; }
+.after > p { margin: 0; display: flex; align-items: center; padding-left: 8px; font-size: 14.5px; color: var(--gray-6); }
+
+// ── Hands-on 2: scenario, four steps in the "You will" column ──
+section.r4 .role3 { grid-template-columns: 1fr .78fr 1.45fr; gap: 24px; min-height: 0; }
+section.r4 .role3 .will { gap: 8px; padding: 14px 16px; }
+section.r4 .role3 .will .s2 { padding: 7px 10px; gap: 10px; }
+section.r4 .role3 .will .s2 .a { font-size: 17px !important; }
+section.r4 .role3 .will .s2 .w { font-size: 14px !important; }
+section.r4 .role3 .will .s2 .si { width: 40px !important; height: 40px !important; }
+section.r4 .role3 .will .s2 .si .i { font-size: 22px !important; }
+section.r4 .role3 .will .s2 .no { width: 24px; height: 24px; font-size: 12.5px; }
+section.r4 .role3 .will .s2 .w code { font-size: .92em; background: #fff; }
+section.r4 .role3 .want .q { font-size: 22px; }
+
+// ── penguins.yaml: the diagram takes the slide ──
+section.pf .frame.shot { border-radius: 14px; }
+section.pf .canvas > p { text-align: center; margin: 0; }
+section.pf .t-cap { text-align: center; font-size: 15.5px; font-style: normal; color: var(--gray-7); margin: 8px 0 0; }
+section.pf .message { margin-top: 8px !important; font-size: 16px; }
+
+// ── Refresh or new run: one command, one flag decides ──
+.dec { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; }
+.dec .frame { margin: 0; }
+.dec > p { margin: 4px 0 0; text-align: center; }
+.dec .lab { font-size: 13.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-6); }
+.dec > .cols { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) !important; gap: 6px !important; flex: 1 1 0; min-height: 0; align-items: stretch; }
+.dec > .cols > p { display: grid; place-items: center; margin: 0; }
+.dec .or { font-size: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-5); }
+.dec .card { gap: 12px; padding: 16px 22px; justify-content: flex-start; }
+.dec .card .t-h3 { font-size: 24px; }
+.dec .card .cbody { font-size: 18px; line-height: 1.4; gap: 12px; }
+.dec .card .cbody p { margin: 0; }
+.dec .card .cbody p:first-child code { font-size: 22px; font-weight: 700; color: #D9480F; background: #fff4e8; padding: 3px 12px; }
+.dec .card .cbody p:nth-child(2) code { font-size: 15px; color: var(--gray-8); }
+
+// ── Runs and Compare: the picture takes the slide, cropped to what matters ──
+.cols.shotside { grid-template-columns: 2.95fr 1fr !important; gap: 16px !important; align-items: center; }
+.frame.crop { position: relative; overflow: hidden; height: auto; align-self: center; }
+.frame.crop img { height: auto !important; max-width: none !important; object-fit: fill; }
+.frame.crop-runs { aspect-ratio: 1345 / 725; }
+.frame.crop-runs img { width: 118.96% !important; margin-left: -17.1%; margin-top: -7.06%; }
+.frame.crop-cmp { aspect-ratio: 1300 / 705; }
+.frame.crop-cmp img { width: 123.08% !important; margin-left: -21.54%; margin-top: -4.23%; }
+.pts3.v { grid-template-columns: 1fr; gap: 10px; margin-top: 0; align-content: center; }
+.pts3.v .pt { padding: 12px 12px; }
+.pts3.v .n { background: #9966CC !important; }
+.pts3.v .t { font-size: 17px; }
+.pts3.v .d { font-size: 14px; }
+.t-cap.after-shot { margin-top: 8px !important; }
+
+// ── Dry run first: spacing and sizes (steps stay) ──
+section.dr .code.console { font-size: 15px !important; line-height: 1.55 !important; }
+section.dr .pts3.ptsg { gap: 14px !important; margin-top: 12px !important; align-items: stretch; }
+section.dr .pts3.ptsg .pt { padding: 14px 14px; gap: 12px; min-height: 96px; }
+section.dr .pts3.ptsg .n { width: 30px; height: 30px; font-size: 15px; }
+section.dr .pts3.ptsg .t { font-size: 18px; margin-bottom: 4px; }
+section.dr .pts3.ptsg .d { font-size: 15px; }
+
+section.cf .message { font-size: 16px !important; }

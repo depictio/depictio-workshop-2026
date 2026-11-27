@@ -1,0 +1,418 @@
+# 3. Create a project from an nf-core run {short="3 · Run" icon="mdi-folder-play-outline"}
+
+::: notes
+[0:15] So far you used and changed a dashboard on a project somebody prepared. Now you create the project yourself, from the results folder of a pipeline run.
+:::
+
+## What a project holds: [data collections, links, dashboards]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
+
+::: dm2
+
+::: prj
+
+[[1]{.no}[]{.i .i-mdi-jira}[Project]{.t}[one study: its runs or uploaded files, its tables, its links and its dashboards]{.s}]{.ph}
+
+::: meta
+
+[[]{.i .i-mdi-table}metadata]{.mh}
+
+[[sample]{}[condition]{}]{.mr .hd}
+
+[[S01]{}[control]{}]{.mr}
+
+[[S02]{}[treated]{}]{.mr}
+
+[[S03]{}[treated]{}]{.mr}
+
+[one row per sample]{.cap}
+
+:::
+
+::: {.lk .fragment fragment-index=2}
+
+[[3]{.no}Links]{.lh}
+
+[[]{.i .i-mdi-link-variant}]{.lki}
+
+[match the sample IDs, whatever the column is called]{.cap}
+
+:::
+
+::: {.dcs .fragment fragment-index=1}
+
+[[2]{.no}Data collections]{.dh}
+
+[[]{.i .i-mdi-table}[counts]{.n}[table]{.ty}]{.dc}
+
+[![](assets/brand/multiqc_light.svg)[multiqc_data]{.n}[MultiQC report]{.ty}]{.dc}
+
+[[]{.i .i-mdi-image-outline}[microscopy]{.n}[images]{.ty}]{.dc}
+
+[[]{.i .i-mdi-file-tree-outline}[tree]{.n}[phylogeny]{.ty}]{.dc}
+
+[[]{.i .i-mdi-dna}[variants]{.n}[genomic tracks]{.ty}]{.dc}
+
+[[]{.i .i-mdi-map-marker-radius-outline}[sites]{.n}[GeoJSON]{.ty}]{.dc}
+
+:::
+
+::: {.ar .fragment fragment-index=3}
+
+[]{.i .i-mdi-arrow-right}
+
+[read by]{.cap}
+
+:::
+
+::: {.dsh .fragment fragment-index=3}
+
+[[4]{.no}[]{.i .i-mdi-view-dashboard}Dashboards]{.ph}
+
+[[Overview]{}[QC]{.on}[…]{}]{.tabs}
+
+::: mini
+
+[[Samples]{.k}[3]{.n}]{.cd}
+
+::: cbars
+
+[]{style="--h:55%"}[]{style="--h:90%"}[]{style="--h:38%"}[]{style="--h:70%"}
+
+:::
+
+:::
+
+[tabs of components, each reading one data collection]{.cap}
+
+:::
+
+:::
+
+:::
+
+::: {.c4legend .fragment fragment-index=3}
+[[1]{.no style="--nc:#12b886;"}[Project]{.k}[one study, all below]{.s}]{.it}
+[[2]{.no style="--nc:#12b886;"}[Data collection]{.k}[one kind of output]{.s}]{.it}
+[[3]{.no style="--nc:#868e96;"}[Link]{.k}[matching sample IDs]{.s}]{.it}
+[[4]{.no style="--nc:#fd7e14;"}[Dashboard]{.k}[tabs of components]{.s}]{.it}
+:::
+
+::: notes
+[2:00] [CLICKS: collections and links, the dashboard, other types] Four words before you build your own project, here on today's run. One, the project: today one ampliseq run; a project can also gather several runs, or files you upload. Two, data collections: one per kind of output, read from one file or several. Most of today's are tables, the metadata sheet, the diversity, the taxonomy; the MultiQC data is its own type. Three, links: the metadata sheet is linked to the other collections. A link says which identifiers match, here the sample IDs, whatever the column is called, and for MultiQC the sample names inside the report. So a filter on the metadata narrows every collection. Four, the dashboard: seven tabs of components, each reading one data collection.
+:::
+
+## [Hands-on 3:]{.acc} as a creator, from a run {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
+
+::: role3
+
+::: {.rcol .you}
+
+[You are]{.k}
+
+[[]{.i .i-mdi-database-import-outline}]{.av}
+
+[Creator]{.nm}
+
+[Loads the data, shares the project, adds new runs]{.rl}
+
+[You have the results folder of an nf-core/ampliseq run.]{.v}
+
+:::
+
+::: {.rcol .want}
+
+[You want to know]{.k}
+
+[“Can it become a dashboard without me building one?”]{.q}
+
+:::
+
+::: {.rcol .will}
+
+[You will]{.k}
+
+::: s2
+
+[1]{.no}[[]{.i .i-mdi-folder-play-outline}]{.si}[[Point at the run folder]{.a}[New project, Add data]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[2]{.no}[[]{.i .i-mdi-clipboard-check-outline}]{.si}[[Read the checks]{.a}[then Create]{.w}]{.tx}
+
+:::
+
+::: s2
+
+[3]{.no}[[]{.i .i-mdi-view-dashboard-outline}]{.si}[[Open the dashboard]{.a}[the template's 7 tabs]{.w}]{.tx}
+
+:::
+
+:::
+
+:::
+
+::: notes
+[0:30] Episode 3, you are the creator: whoever holds the data, here with a pipeline run. You point Depictio at the results folder, read the checks, and the template builds the project: you open the same dashboard you read in episode 1.
+:::
+
+## Templates: [one per pipeline]{.acc} {.port .acc-cat pill="How it works · Templates" pill-icon="mdi-cog-outline" mark="assets/brand/templates_catalog_logo.png" sub="One folder per pipeline: the project, one or more dashboards, and recipes." auto-animate="true" auto-animate-duration="0.8"}
+
+::: {.row .grow .stretch .g12 style="position:relative;z-index:1;margin-top:12px;"}
+::: {.col .g10 style="flex:0 0 244px;justify-content:center;"}
+::: {.row .g10}
+[Example]{.gl}![](assets/brand/nf-core-ampliseq_logo.png){style="height:30px;width:auto;"}
+:::
+
+```{.term .framed box="flex:none;" style="font-size:14px;padding:10px 12px;line-height:1.6;"}
+results/
+├─ multiqc/
+├─ qiime2/
+├─ dada2/
+└─ pipeline_info/
+```
+
+```{.term style="font-size:14px;padding:10px 12px;line-height:1.6;"}
+$ depictio ingest results/ \
+  ~~--template~~ \
+    ==nf-core/ampliseq/2.18.0==
+```
+:::
+
+[]{.i .i-mdi-chevron-right style="font-size:24px;color:var(--gray-4);align-self:center;flex:none;"}
+
+::: {.card .col .g8 style="flex:0 0 292px;padding:10px;border:2px solid var(--act);justify-content:center;"}
+::: {.row .g8 style="align-items:center;"}
+[]{.i .i-mdi-folder-outline style="font-size:24px;color:var(--act);"}[nf-core/ampliseq/]{.mono .strong style="font-size:16px;"}![](assets/brand/templates_catalog_logo.png){style="height:26px;width:auto;margin-left:auto;"}
+:::
+
+::: {.card .row .g10 style="padding:9px 10px;align-items:center;"}
+[[]{.i .i-mdi-database-import-outline}]{.thumb style="--c:var(--act);width:36px;height:36px;flex:none;"}
+
+::: {.col style="gap:2px;min-width:0;"}
+[2.18.0/template.yaml]{.mono .strong style="font-size:14px;"}[Project: what to register]{style="font-size:16px;font-weight:800;color:var(--gray-9);"}[Which files, and how they link]{.t-sm style="font-size:14px;"}
+:::
+:::
+
+::: {.card .row .g10 style="padding:9px 10px;align-items:center;"}
+[[]{.i .i-mdi-view-dashboard-outline}]{.thumb style="--c:var(--act);width:36px;height:36px;flex:none;"}
+
+::: {.col style="gap:2px;min-width:0;"}
+[2.18.0/dashboards/*.yaml]{.mono .strong style="font-size:14px;"}[Dashboards: how to show it]{style="font-size:16px;font-weight:800;color:var(--gray-9);"}[One or more, same results/]{.t-sm style="font-size:14px;"}
+:::
+:::
+
+::: {.card .row .g10 style="padding:9px 10px;align-items:center;"}
+[[]{.i .i-mdi-chef-hat}]{.thumb style="--c:var(--act);width:36px;height:36px;flex:none;"}
+
+::: {.col style="gap:2px;min-width:0;"}
+[recipes/*.py]{.mono .strong style="font-size:14px;"}[Recipes: reshape outputs]{style="font-size:16px;font-weight:800;color:var(--gray-9);"}[Plot-ready tables, every version]{.t-sm style="font-size:14px;"}
+:::
+:::
+:::
+
+[]{.i .i-mdi-chevron-right style="font-size:24px;color:var(--gray-4);align-self:center;flex:none;"}
+
+![](assets/shots/ampliseq_community.png){.frame .grow box="min-width:0;background:#fff;overflow:hidden;" style="display:block;width:190%;max-width:none;height:auto;margin-left:-44%;margin-top:-12%;" label="The ampliseq dashboard the template builds: Community and Diversity tab"}
+:::
+
+::: {.row .g10 style="justify-content:center;align-items:center;margin-top:10px;flex-wrap:nowrap;"}
+[[]{.i .i-mdi-form-select style="font-size:20px;color:var(--act);vertical-align:-3px;margin-right:6px;"}Today, one form does it all:]{style="font-size:16px;font-weight:800;color:var(--gray-9);white-space:nowrap;"}[[]{.i .i-mdi-database-import-outline style="font-size:20px;color:var(--act);"}[Ingest the data]{style="font-size:16px;font-weight:700;color:var(--gray-8);"}]{.row .g6 style="align-items:center;"}[]{.i .i-mdi-chevron-right style="font-size:20px;color:var(--gray-4);"}[[]{.i .i-mdi-chef-hat style="font-size:20px;color:var(--act);"}[Reshape (optional)]{style="font-size:16px;font-weight:700;color:var(--gray-8);"}]{.row .g6 style="align-items:center;"}[]{.i .i-mdi-chevron-right style="font-size:20px;color:var(--gray-4);"}[[]{.i .i-mdi-view-dashboard-outline style="font-size:20px;color:var(--act);"}[Build the dashboard]{style="font-size:16px;font-weight:700;color:var(--gray-8);"}]{.row .g6 style="align-items:center;"}
+:::
+
+::: notes
+[2:00] A template is a folder, one per pipeline. The project file says what to register: which files that version writes, and how they link. The dashboard files say how to show them, and there can be several, all built from the same results folder. Recipes reshape an output into a plot-ready table, shared by every version. On the command line, one command does it all. This morning, you do the same in the web interface: the "From a run folder" form ingests the data, reshapes it where a recipe says so, and builds the dashboard. On today's run, its preview finds 23 data collections.
+:::
+
+## From [a run folder]{.acc} {.wide}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+::: {.r-stack .stk}
+::: {.stk-1}
+![](assets/shots/v124/run_drop.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-2 .fragment fragment-index=2}
+![](assets/shots/v124/checks.jpg){.frame .shot height=340}
+:::
+
+::: {.stk-3 .fragment fragment-index=3}
+![](assets/shots/v124/created_links.jpg){.frame .shot height=340}
+:::
+:::
+
+::: {.list .side .steps .annside}
+- [Read in place]{icon=mdi-folder-outline} The run location: nothing is uploaded
+- [Template, checks]{icon=mdi-clipboard-check-outline} Picked from the run; what Depictio found
+- [Create]{icon=mdi-view-dashboard-outline} What was added; your own table can be linked too (bonus)
+:::
+:::
+
+::: notes
+[2:00] In the web interface: Projects, New project. You name the project, then Add data, and you get this screen, with two halves side by side, "and / or". On the right, Read in place: you give the run location, an s3 address. Nothing is uploaded, Depictio reads it where it is. On the left, Upload, for your own files: a bonus today. Below, it offers three ways to read the folder, from flat tables to a pipeline template, and picks the best fit.
+
+[CLICK 1] So that is the first item: the run location on the right, your own table on the left, one step.
+
+[CLICK 2] The template is picked from the run: nf-core/ampliseq 2.18.0, an exact match. Next shows the checks: the pipeline and its version, the engine, the tasks, 207 completed, 4 after a retry, none failed, and the collections found, with the files each one reads. Twenty-two with the default settings; twenty-three once the Group column is set to habitat, as you do in the exercise.
+
+[CLICK 3] Then Create Project. Ingestion runs in the background and takes 2 to 3 minutes here. The dialog then lists what was added: the run folder.
+:::
+
+## [MultiQC]{.acc}: several reports, one collection {.port pill="In the stable release" pill-icon="mdi-check-circle"}
+
+::: mqx
+::: mqin
+::: {.mqf .fragment fragment-index=0}
+[[]{.i .i-mdi-file-chart-outline}[run_01/multiqc_data/multiqc.parquet]{}]{.fl}
+
+[[]{.i .i-mdi-file-chart-outline}[run_02/multiqc_data/multiqc.parquet]{}]{.fl}
+
+[[]{.i .i-mdi-file-chart-outline}[run_03/multiqc_data/multiqc.parquet]{}]{.fl}
+:::
+
+::: {.mqm .fragment fragment-index=1}
+[]{.i .i-mdi-arrow-down}
+
+[[![](assets/brand/multiqc_light.svg)]{.lg}[[One MultiQC collection]{.nm}[Merged, and checked: same modules, same MultiQC version, or it says which report differs.]{.ds}]{}]{.box}
+:::
+
+::: {.mql .fragment fragment-index=2}
+[[]{.i .i-mdi-link-variant}linked on the sample name]{.lk}
+
+[[]{.i .i-mdi-table}[input/Metadata_full.tsv]{}[habitat, date, site…]{.d}]{.box .meta}
+:::
+:::
+
+::: {.mqout .fragment fragment-index=3}
+![](assets/shots/app_multiqc.jpg){.frame .nobar label="The MultiQC tab: General Statistics, with the Habitat filter of the sample sheet on the left"}
+
+[Filter on **Habitat**: the MultiQC plots keep only those samples.]{.cap2}
+:::
+:::
+
+::: notes
+[1:30] One more thing about MultiQC, because every nf-core pipeline writes it. Recent MultiQC versions also save the data as a parquet file, and that is what Depictio reads, not the HTML report.
+
+[CLICK 1] A MultiQC collection can hold several reports, for example one per sequencing run or batch. Depictio merges them into one collection, and checks that they match: same modules, same MultiQC version. If one report differs, it tells you which one, instead of drawing half-empty plots.
+
+[CLICK 2] Link it to the sample sheet on the sample name, and the metadata reaches the MultiQC data.
+
+[CLICK 3] So on the MultiQC tab, the Habitat filter from the sheet narrows the General Statistics and every MultiQC plot. Your run today has one report; with several runs, the same template builds one collection from all of them.
+:::
+
+## [Hands-on 3:]{.acc} create a project from an nf-core run {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+
+[[]{.i .i-mdi-monitor-share}Live demo: step 1, then your turn]{.live}
+
+::: {.cols .hands .h3a widths="1fr 1.05fr"}
+::: {.stack .steps}
+::: {.card .hstep num="1" icon="mdi-pencil-outline" title="Name"}
+**Projects**, **New project**. Give it **your own name**, then **Add data**.
+:::
+
+::: {.card .hstep num="2" icon="mdi-folder-outline" title="Point at the run"}
+Under **Read in place**, paste the **run location**. **More pipeline settings**: **Group column** `habitat`. **Next**.
+:::
+
+::: {.card .hstep num="3" icon="mdi-clipboard-check-outline" title="Check, create, open"}
+Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs of episode 1, yours.
+:::
+:::
+
+![](assets/shots/v124/checks.jpg){.frame height=338}
+:::
+
+::: {.yourturn}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 10 min]{.yt-h}
+
+[Training material › 3. Create a project from an nf-core run › Hands-on 3]{.yt-where}
+
+[depictio.github.io/depictio-docs/tutorials/workshop/from-nf-core-run]{.yt-url}
+
+[[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
+:::
+
+::: notes
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-nf-core-run/#name-the-project]
+
+[SCREEN → app for step 1 only: New project, a name, Add data, Read in place; then back to this slide.]
+
+[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and set Group column to habitat: this sample sheet lists the sample name first, and without it you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes 2 to 3 minutes, longer when the whole room starts at once. Then open the dashboard: the same seven tabs as the dashboard you explored, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.
+:::
+
+## Hands-on 3: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop/from-nf-core-run/#name-the-project"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 3: the steps on the left, Projects on the right. I click New project, name it, and paste the run location, then you create yours.
+:::
+
+## What was [created]{.acc} {.port}
+
+::: made2
+
+::: {.m2 .run}
+[![](assets/brand/nf-core_icon.svg)[Run folder]{.nm}]{.hd}
+
+::: tree
+[[]{.i .i-mdi-folder-outline}megatest/]{.r}
+[[├─]{.g}[]{.i .i-mdi-folder-outline}input/]{.f}
+[[├─]{.g}[]{.i .i-mdi-folder-outline}multiqc/]{.f}
+[[├─]{.g}[]{.i .i-mdi-folder-outline}pipeline_info/]{.f}
+[[└─]{.g}[]{.i .i-mdi-folder-outline}qiime2/]{.f}
+:::
+
+[[]{.i .i-mdi-folder-play-outline}Read in place: nothing is copied]{.cap}
+:::
+
+[]{.i .i-mdi-chevron-right .ar2 .fragment fragment-index=1}
+
+::: {.m2 .dp .fragment fragment-index=1}
+[![](assets/brand/logo_icon.png)[Depictio]{.nm}]{.hd}
+
+[Recognises]{.k}
+
+[![](assets/brand/nf-core_icon.svg)nf-core/ampliseq 2.18.0]{.v}
+
+[Applies its template]{.k}
+
+[[]{.i .i-mdi-file-code-outline}template.yaml]{.v .mono}
+:::
+
+[]{.i .i-mdi-chevron-right .ar2 .fragment fragment-index=2}
+
+::: {.m2 .out .fragment fragment-index=2}
+[[]{.i .i-mdi-jira}[Your project]{.nm}]{.hd}
+
+[[23]{.n}[[data collections]{.l}[metadata, multiqc_data, alpha_rarefaction…]{.ex}]{}]{.ob style="--c:#12b886;"}
+
+[[19]{.n}[[links]{.l}[metadata → the others, by sample ID]{.ex}]{}]{.ob style="--c:#868e96;"}
+:::
+
+[]{.i .i-mdi-chevron-right .ar2 .fragment fragment-index=3}
+
+::: {.m2 .dash .fragment fragment-index=3}
+[[]{.i .i-mdi-view-dashboard}[Dashboard · 7 tabs]{.nm}]{.hd}
+
+[[]{.i .i-mdi-compass-outline}Overview]{.tb}
+[[]{.i .i-mdi-chart-box-outline}MultiQC]{.tb}
+[[]{.i .i-mdi-chart-line}Alpha Diversity]{.tb}
+[[]{.i .i-mdi-scatter-plot-outline}Ordination & Clustering]{.tb}
+[[]{.i .i-mdi-chart-bar-stacked}Community & Diversity]{.tb}
+[[]{.i .i-mdi-swap-vertical}Differential Abundance]{.tb}
+[[]{.i .i-mdi-graph-outline}Phylogeny]{.tb}
+:::
+
+:::
+
+::: facts
+[[]{.i .i-mdi-account-lock-outline}[Under **your own name**, private until you share it.]{}]{.fact}
+[[]{.i .i-mdi-view-dashboard-outline}[The dashboard you read this morning, now **yours** to edit.]{}]{.fact}
+:::
+
+::: notes
+[1:00] What you have just made, one click at a time. Depictio read the run folder where it is: nothing was copied. It recognised nf-core/ampliseq 2.18.0 and applied its template. Out came twenty-three data collections, one per kind of output, most of them tables and one MultiQC, and nineteen links, written in the template. Last, a dashboard of seven tabs, the one you read this morning, now yours. The project is under your own name, and private until you share it.
+:::
