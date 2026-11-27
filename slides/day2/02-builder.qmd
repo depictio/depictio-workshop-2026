@@ -141,23 +141,20 @@ Project page: **Add join**, **Create join**. **Create a dashboard**: a figure on
 
 ## What you [built]{.acc} {.wide}
 
-::: {.cols .gf n=2}
-::: {.card icon="mdi-table" color="p2" title="Two collections"}
-Each one scan, `season_200*/…csv`: two seasons, one table.
+::: {.cols .bigside widths="1.5fr 1fr"}
+
+![](assets/shots/v124/pb_penguins_6_joined.jpg){.frame .nobar style="width:100%;height:auto;" label="Your project: two collections, the joined table, and the join on individual_id"}
+
+::: {.list .side}
+- [1 · Two collections]{icon=mdi-table} Each one **scan** over the season folders: `season_200*/…csv`.
+- [2 · One join]{icon=mdi-set-center} On **`individual_id`**: one table of **223 rows**, columns from both files.
+- [3 · One figure, two tables]{icon=mdi-chart-scatter-plot} Bill and flipper from one file, sex from the other.
+- [4 · A project definition]{icon=mdi-file-code-outline} The builder shows it as YAML: **Download YAML** to keep it.
 :::
 
-::: {.card icon="mdi-set-center" color="p3" title="One join"}
-On `individual_id`: 223 rows, columns from both tables.
 :::
 
-::: {.card icon="mdi-chart-scatter-plot" color="p5" title="One figure, two tables"}
-Bill and flipper from one file, sex from the other.
-:::
-
-::: {.card icon="mdi-file-code-outline" color="ok" title="A project definition"}
-The builder shows it as YAML: **Download YAML** to keep it.
-:::
-:::
+[Screenshot: the project page after the join. The joined table is a third collection.]{.t-cap}
 
 ::: notes
 [1:30] What you built: two collections, each a scan over both season folders; a join, so the measurements and the demographics sit in one table of 223 rows; and a figure that uses columns from both files. The builder also wrote the project definition as YAML: keep it if you like, Going further shows what to do with it. Next, the terminal: the same idea for an nf-core run, where a template already knows what each file is.
