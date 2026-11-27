@@ -163,14 +163,14 @@ Gear, **Export**, **Dashboard only**.
 
 [[[]{.i .i-mdi-lock-outline}from the project, read-only]{.lgp}[[]{.i .i-mdi-pencil-outline}yours]{.lgy}]{.lgs}
 
-::: {.mt title="metadata" icon="mdi-table-eye" key="sample"}
-| sample | habitat | my_group |
+::: {.mt title="metadata" icon="mdi-table-eye" key="ID"}
+| ID | habitat | my_group |
 |---|---|---|
 | SRR10070130 | Riverwater | water |
 | SRR10070132 | Groundwater | water |
-| SRR10070141 | Groundwater | water |
+| SRR10070141 | Groundwater | |
 | SRR10070149 | Sediment | solid |
-| SRR10070151 | Sediment | solid |
+| SRR10070151 | Sediment | |
 | SRR10102392 | Soil | solid |
 :::
 
@@ -183,15 +183,15 @@ Gear, **Export**, **Dashboard only**.
 :::
 
 ::: stp
-[2]{.no}[[Add a label column]{.nm}[Type one per sample, or paste a column]{.ds}]{}
+[2]{.no}[[Add a label column]{.nm}[`my_group`: water, solid; the chart icon makes groups]{.ds}]{}
 :::
 
 ::: {.stp .ana}
-[3]{.no}[[Compare by it in **Analysis**]{.nm}[Colour figures, split cards: water vs solid]{.ds}]{}
+[3]{.no}[[Colour by it in **Analysis**]{.nm}[Ordination & Clustering: solid, water, Other]{.ds}]{}
 :::
 
 ::: keep
-[]{.i .i-mdi-eye-lock-outline}[**Only you see your labels.** An editor can share a label column with every reader.]{}
+[]{.i .i-mdi-eye-lock-outline}[**The colouring stays in your browser.** Nobody else sees it.]{}
 :::
 
 :::
