@@ -28,7 +28,7 @@
 :::
 
 ::: {.opt style="--c:#18A860;"}
-[C]{.let}[Today]{.today}
+[C]{.let}
 
 [[]{.i .i-mdi-bacteria-outline}Amplicon, metagenomics]{.ttl}
 
@@ -94,93 +94,57 @@
 [0:30] [Results of poll 2, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] [Read the three most common answers aloud; if amplicon is low, say that today's run is one of those.]
 :::
 
-## How do you [explore your results today?]{.acc} {.port .acc-why pill="Poll 3 · Mentimeter" pill-icon="mdi-message-question-outline"}
+## How do you [explore and share your results?]{.acc} {.port .acc-why pill="Poll 3 · Mentimeter" pill-icon="mdi-message-question-outline"}
 
-::: {.poll .qpoll .p2}
-::: {.opt style="--c:var(--dp-orange);"}
-[A]{.let}
+::: whopoll
 
-::: art
-![](assets/brand/multiqc_light.svg){.lg}
+::: wq
+
+[[1]{.n}You explore them with…]{.qh}
+
+::: wopts
+
+[[A]{.let}![](assets/brand/multiqc_light.svg){.wlg}The MultiQC report]{.wo}
+[[B]{.let}[]{.i .i-mdi-table}Spreadsheets]{.wo}
+[[C]{.let}[]{.i .i-ph-code-bold}My own code: R, Python, notebooks]{.wo}
+[[D]{.let}[]{.i .i-ph-browser-bold}An app: Shiny, Streamlit, Dash]{.wo}
+[[E]{.let}[]{.i .i-mdi-timer-outline}No routine yet]{.wo}
+
 :::
 
-[The MultiQC report]{.ttl}
-
-[Only the report]{.sub}
 :::
 
-::: {.opt style="--c:#1D6F42;"}
-[B]{.let}
+::: wq
 
-::: art
-[]{.i .i-mdi-table}
+[[2]{.n}You share them as…]{.qh}
+
+::: wopts
+
+[[A]{.let}[]{.i .i-mdi-email-outline}Files or figures, by e-mail or chat]{.wo}
+[[B]{.let}[]{.i .i-mdi-presentation}Slides or a PDF report]{.wo}
+[[C]{.let}[]{.i .i-mdi-folder-account-outline}A shared folder or drive]{.wo}
+[[D]{.let}[]{.i .i-mdi-web}A web app or a dashboard]{.wo}
+[[E]{.let}[]{.i .i-mdi-close-circle-outline}I don't share them yet]{.wo}
+
 :::
 
-[Spreadsheets]{.ttl}
-
-[Tables and static plots]{.sub}
 :::
 
-::: {.opt style="--c:var(--dp-blue);"}
-[C]{.let}
-
-::: art
-![](assets/logos/fw/rstudio.svg)![](assets/logos/fw/python.svg)![](assets/logos/fw/jupyter.svg)
-:::
-
-[My own code]{.ttl}
-
-[R or Python scripts, notebooks]{.sub}
-:::
-
-::: {.opt style="--c:var(--dp-violet);"}
-[D]{.let}
-
-::: art
-![](assets/logos/fw/shiny_hex.png)![](assets/logos/fw/streamlit.svg)![](assets/logos/fw/plotly.svg)
-:::
-
-[An app]{.ttl}
-
-[Shiny, Streamlit or Dash]{.sub}
-:::
-
-::: {.opt style="--c:#18A860;"}
-[E]{.let}
-
-::: art
-[]{.i .i-mdi-account-group-outline}
-:::
-
-[Someone else]{.ttl}
-
-[A colleague builds it]{.sub}
-:::
-
-::: {.opt style="--c:var(--gray-6);"}
-[F]{.let}
-
-::: art
-[]{.i .i-mdi-timer-outline}
-:::
-
-[No routine yet]{.ttl}
-
-[It changes every time]{.sub}
-:::
 :::
 
 ::: pollbar
+
 []{.i .i-mdi-message-question-outline}[Answer on **menti.com**, same code as before. Several answers are possible.]{.q}
+
 :::
 
 ::: notes
-[0:50] [MENTIMETER: next question.] Next question, same way: how do you explore results today? The results come on the next slide.
+[0:50] [MENTIMETER: next two questions, both multiple choice, several answers allowed: 1 "You explore them with", A to E; 2 "You share them as", A to E.] Two more questions, same way. How do you explore your pipeline results today, and how do you share them with the people who need them? Several answers are fine. The results come on the next slide.
 :::
 
-## Poll 3: [how you explore results]{.acc} {.port .acc-why pill="Poll 3 · live results" pill-icon="mdi-chart-box-outline"}
+## Poll 3: [how you explore and share]{.acc} {.port .acc-why pill="Poll 3 · live results" pill-icon="mdi-chart-box-outline"}
 
-::: {.menti src=""}
+::: {.menti src="" src2=""}
 []{.i .i-mdi-chart-box-outline}
 
 [**Live results of poll 3**]{}
@@ -195,7 +159,7 @@
 <!-- From the Summit 26 deck, slide 2. Click 1: the stamp over the apps and the orange badge.
      Click 2: the apps fold away and Data and Processing open on the left. Click 3: the caption. -->
 
-## Pipeline outputs are standard; [their dashboards are not]{.acc} {.port .acc-why pill="After the pipeline" pill-icon="mdi-chart-box-outline" auto-animate="true" auto-animate-duration="0.8"}
+## Pipeline outputs are standard; [their dashboards are not]{.acc} {.port .acc-why pill="After the pipeline" pill-icon="mdi-chart-box-outline"}
 
 ::: {.life .tall .seq style="margin-top:6px;"}
 ::: {.stage .gal .fragment .custom .out fragment-index=2 style="--w:572px;"}
@@ -327,7 +291,7 @@
 
 <!-- From the Summit 26 deck, slide 3: one column per stage. -->
 
-## Depictio: [a standard dashboard for each pipeline]{.acc} {.port .acc-why pill="The idea" pill-icon="mdi-lightbulb-outline" auto-animate="true" auto-animate-duration="0.8"}
+## Depictio: [a standard dashboard for each pipeline]{.acc} {.port .acc-why pill="The idea" pill-icon="mdi-lightbulb-outline"}
 
 ::: {.row .grow .stretch .g10 style="margin-top:12px;"}
 ::: {.col .g8 style="flex:0 0 86px;"}
@@ -388,7 +352,7 @@ $ nextflow run ==nf-core/ampliseq==
 ::: {.col .g8 style="flex:1;min-width:0;"}
 ::: {.life .mini}
 ::: {.stage .ok style="flex:1;"}
-[Dashboards]{.nm data-id="nm-ana"}[with]{.t-sm style="font-size:16px;white-space:nowrap;"}![](assets/brand/logo_hd.svg){style="height:30px;width:auto;"}[]{.i .i-mdi-check-bold style="color:#2F9E44;margin-left:auto;"}
+[Dashboards]{.nm data-id="nm-ana"}[with]{.t-sm style="font-size:16px;white-space:nowrap;"}![](assets/brand/depictio_wordmark.svg){style="height:30px;width:auto;"}[]{.i .i-mdi-check-bold style="color:#2F9E44;margin-left:auto;"}
 :::
 :::
 
@@ -408,47 +372,47 @@ $ nextflow run ==nf-core/ampliseq==
 
 ::: {.rc4 style="--c:#6495ED;--t:#eef3fd;"}
 
-[[[]{.i .i-ph-eye-light}]{.av}[Reader]{.nm}]{.top}
+[[[]{.i .i-ph-eye-bold}]{.av}[Reader]{.nm}]{.top}
 
-[[]{.i .i-ph-monitor-light}[Opens a **shared** or **public** dashboard]{}]{.do}
+[[]{.i .i-ph-monitor-bold}[Opens a **shared** or **public** dashboard]{}]{.do}
 
-[[]{.i .i-ph-funnel-simple-light}[Filters, groups, labels, comments]{}]{.do}
+[[]{.i .i-ph-funnel-simple-bold}[Filters, groups, labels, comments]{}]{.do}
 
-[[For example]{.wk}[[]{.i .i-ph-handshake-light}[collaborator]{}]{}[[]{.i .i-ph-chalkboard-teacher-light}[PI]{}]{}[[]{.i .i-ph-magnifying-glass-light}[reviewer]{}]{}[[]{.i .i-ph-globe-light}[public visitor]{}]{}]{.who}
+[[For example]{.wk}[[]{.i .i-ph-handshake-bold}[collaborator]{}]{}[[]{.i .i-ph-chalkboard-teacher-bold}[PI]{}]{}[[]{.i .i-ph-magnifying-glass-bold}[reviewer]{}]{}[[]{.i .i-ph-globe-bold}[public visitor]{}]{}]{.who}
 
-[[Changes to the project]{.k}[[]{.i .i-ph-lock-simple-light}Nothing]{.v}]{.chg .zero}
+[[Changes to the project]{.k}[[]{.i .i-ph-lock-simple-bold}Nothing]{.v}]{.chg .zero}
 
 [[1 · Read]{.ep style="--e:#6495ED;"}]{.eps}
 
 :::
 
-::: {.rc4 style="--c:#9966CC;--t:#f5effb;"}
+::: {.rc4 .fragment style="--c:#9966CC;--t:#f5effb;"}
 
-[[[]{.i .i-ph-pencil-simple-light}]{.av}[Designer]{.nm}]{.top}
+[[[]{.i .i-ph-pencil-simple-bold}]{.av}[Designer]{.nm}]{.top}
 
-[[]{.i .i-ph-squares-four-light}[Builds dashboards on a project's data]{}]{.do}
+[[]{.i .i-ph-squares-four-bold}[Builds dashboards on a project's data]{}]{.do}
 
-[[]{.i .i-ph-copy-light}[Edits **its own copy**, never the data]{}]{.do}
+[[]{.i .i-ph-copy-bold}[Edits **its own copy**, never the data]{}]{.do}
 
-[[For example]{.wk}[[]{.i .i-ph-student-light}[PhD student]{}]{}[[]{.i .i-ph-flask-light}[postdoc]{}]{}[[]{.i .i-ph-chart-line-light}[data analyst]{}]{}]{.who}
+[[For example]{.wk}[[]{.i .i-ph-student-bold}[PhD student]{}]{}[[]{.i .i-ph-flask-bold}[postdoc]{}]{}[[]{.i .i-ph-chart-line-bold}[data analyst]{}]{}]{.who}
 
-[[Changes to the project]{.k}[[]{.i .i-ph-squares-four-light}Its own dashboards]{.v}]{.chg}
+[[Changes to the project]{.k}[[]{.i .i-ph-squares-four-bold}Its own dashboards]{.v}]{.chg}
 
 [[2 · Edit]{.ep style="--e:#9966CC;"}]{.eps}
 
 :::
 
-::: {.rc4 style="--c:#45B8AC;--t:#ecf8f6;"}
+::: {.rc4 .fragment style="--c:#45B8AC;--t:#ecf8f6;"}
 
-[[[]{.i .i-ph-database-light}]{.av}[Creator]{.nm}]{.top}
+[[[]{.i .i-ph-database-bold}]{.av}[Creator]{.nm}]{.top}
 
-[[]{.i .i-ph-upload-simple-light}[Creates the project **from files or a run**]{}]{.do}
+[[]{.i .i-ph-upload-simple-bold}[Creates the project **from files or a run**]{}]{.do}
 
-[[]{.i .i-ph-stack-light}[Owns the project and its data]{}]{.do}
+[[]{.i .i-ph-stack-bold}[Owns the project and its data]{}]{.do}
 
-[[For example]{.wk}[[]{.i .i-ph-buildings-light}[core facility]{}]{}[[]{.i .i-ph-terminal-window-light}[bioinformatician]{}]{}[[]{.i .i-ph-git-branch-light}[pipeline developer]{}]{}]{.who .one}
+[[For example]{.wk}[[]{.i .i-ph-buildings-bold}[core facility]{}]{}[[]{.i .i-ph-terminal-window-bold}[bioinformatician]{}]{}[[]{.i .i-ph-git-branch-bold}[pipeline developer]{}]{}]{.who .one}
 
-[[Changes to the project]{.k}[[]{.i .i-ph-database-light}Everything]{.v}]{.chg}
+[[Changes to the project]{.k}[[]{.i .i-ph-database-bold}Everything]{.v}]{.chg}
 
 [[3 · Run]{.ep style="--e:#45B8AC;"}]{.eps}
 
@@ -457,7 +421,7 @@ $ nextflow run ==nf-core/ampliseq==
 :::
 
 ::: notes
-[0:45] Three roles today, and each adds to the one before: a designer also reads, a creator also reads and designs. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters, groups and labels stay with them; only their comments are shared. Episode 1. The designer is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
+[0:45] [CLICKS: designer, creator] Three roles today, and each adds to the one before: a designer also reads, a creator also reads and designs. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters, groups and labels stay with them; only their comments are shared. Episode 1. The designer is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
 :::
 
 ## Today's dataset: [an nf-core test run]{.acc} {mark="assets/brand/nf-core_icon.svg"}

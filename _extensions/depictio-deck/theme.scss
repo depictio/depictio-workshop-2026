@@ -283,7 +283,7 @@ code.inline {
 .funding .fsep { align-self: stretch; width: 1px; background: var(--gray-3); }
 .funding img { height: 57px; width: auto; }
 .funding img.eu { height: 78px; }
-.funding img.scilife { height: 44px; }
+.funding img.scilife { height: 70px; }
 // EMBL Data Science Centre badge: 30% taller than the EMBL logo.
 .funding img.dsc { height: 74px; }
 // Thank-you slide: same Funding / Partner structure as the title, one size down
@@ -291,7 +291,7 @@ code.inline {
 .funding.compact .flogos { height: 44px; }
 .funding.compact img { height: 35px; }
 .funding.compact img.eu { height: 47px; }
-.funding.compact img.scilife { height: 27px; }
+.funding.compact img.scilife { height: 43px; }
 .funding.compact img.dsc { height: 46px; }
 
 // Pipeline wall (slide 8)
@@ -1737,7 +1737,7 @@ section.cover .rose { width: 170px; height: 170px; right: auto; left: 600px; top
 section.cover .cover-title { font-size: 40px; }
 section.cover .funding.cv .flogos { height: 50px; gap: 18px; }
 section.cover .funding.cv img { height: 36px; } section.cover .funding.cv img.eu { height: 50px; }
-section.cover .funding.cv img.dsc { height: 48px; } section.cover .funding.cv img.scilife { height: 28px; }
+section.cover .funding.cv img.dsc { height: 48px; } section.cover .funding.cv img.scilife { height: 45px; }
 section.cover .funding.cv .flbl { font-size: 12px; }
 section.cover .rose { left: auto; right: 70px; top: auto; bottom: 34px; width: 150px; height: 150px; }
 .cover-shot { top: 96px; width: 560px; }
@@ -3416,7 +3416,7 @@ section.cover .funding.cv .flogos { height: 72px; gap: 34px !important; }
 section.cover .funding.cv img { height: 50px; }
 section.cover .funding.cv img.eu { height: 70px; }
 section.cover .funding.cv img.dsc { height: 66px; }
-section.cover .funding.cv img.scilife { height: 38px; }
+section.cover .funding.cv img.scilife { height: 61px; }
 section.cover .funding.cv .flbl { font-size: 13px; }
 section.cover .funding.cv { padding-top: 14px; bottom: 16px; }
 

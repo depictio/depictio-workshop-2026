@@ -12,9 +12,9 @@ execute:
 
 {{< include slides/day2/01-welcome.qmd >}}
 
-{{< include slides/day2/02-builder.qmd >}}
+{{< include slides/day2/02-cli.qmd >}}
 
-{{< include slides/day2/03-cli.qmd >}}
+{{< include slides/day2/03-builder.qmd >}}
 
 {{< include slides/day2/04-nf-core-run.qmd >}}
 

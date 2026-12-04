@@ -1,10 +1,10 @@
-# 2. An nf-core run from the terminal {short="2 · nf-core" icon="mdi-folder-play-outline"}
+# 2. An nf-core run, with its template {short="2 · nf-core" icon="mdi-folder-play-outline"}
 
 ::: notes
-[0:10] Episode 2: an nf-core run, sent from the terminal.
+[0:10] Episode 2: an nf-core run, sent from the terminal with its template. In episode 1 you wrote the project file; here the template does it.
 :::
 
-## [Hands-on 2:]{.acc} as a creator, from a run folder {.port pill="Hands-on · 15 min" pill-icon="mdi-database-import-outline"}
+## [Hands-on 2:]{.acc} as a creator, from a run folder {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
 
 ::: role3
 
@@ -22,7 +22,7 @@
 
 [Your situation]{.sk}
 
-[[]{.i .i-mdi-folder-play-outline}[The results folder of **nf-core/viralrecon 3.0.0**, on your laptop]{}]{.sit}
+[[]{.i .i-mdi-folder-play-outline}[The results folder of **nf-core/viralrecon 3.0.0**, next to your CLI on the hub]{}]{.sit}
 
 [[]{.i .i-mdi-virus-outline}[**3 SARS-CoV-2 samples**: coverage, variants, lineages]{}]{.sit}
 
@@ -34,7 +34,7 @@
 
 [You want to know]{.k}
 
-[“Do I have to write a project file for an nf-core run?”]{.q}
+[“In episode 1 I wrote a project file: do I need one for every run?”]{.q}
 
 :::
 
@@ -65,14 +65,14 @@
 :::
 
 ::: notes
-[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described your tables yourself, in the builder. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboard with it. The run is nf-core/viralrecon 3.0.0: SARS-CoV-2 genomes from amplicon reads, three samples. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.
+[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described a folder yourself, in the builder, and got a project file. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboards with it. The run is nf-core/viralrecon 3.0.0, the same pipeline as episode 1: SARS-CoV-2 genomes from amplicon reads, here a complete run of three samples. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.
 :::
 
 ## Ask the [catalog]{.acc} {.wide}
 
-::: {.cols widths="1.35fr 1fr"}
+::: {.cols .catq widths="1.35fr 1fr"}
 ```{.term .console .framed style="font-size:13.5px;line-height:1.5;padding:12px 18px;"}
-$ depictio catalog info pangolin
+$ depictio catalog info ==pangolin==
 Pangolin  (pangolin)
   Assigns SARS-CoV-2 genomes to global outbreak lineages.
   …
@@ -86,6 +86,7 @@ Pangolin  (pangolin)
 ```
 
 ::: {.list .side}
+- [pangolin]{icon=mdi-pencil-outline} **The part you change**: any tool name, `nextclade`, `mosdepth`.
 - [1 · find]{icon=mdi-file-search-outline} The file Depictio looks for in a run: one **`*.pangolin.csv`** per sample.
 - [2 · recipe]{icon=mdi-script-text-outline} The script that turns those files into **one table**.
 - [3 · render]{icon=mdi-view-dashboard-outline} The components it can draw: **figure, table, card**.
@@ -141,10 +142,10 @@ $ depictio ingest viralrecon/ ~~--project~~ yourname-viralrecon ==--dry-run==
 [Real output, shortened: … marks the lines left out. The lesson page shows it in full.]{.t-cap}
 
 ::: notes
-[2:00] The dry run, read from the top; the output is shortened here, the lesson page shows all of it. [CLICK] Band 1: the CLI read pipeline_info, detected nf-core/viralrecon 3.0.0, and picked the template of that version: that is the project file, written once for every run of the version. [CLICK] Band 2: the template variables, blanks the run fills in. This run has no groups of samples to compare, so GROUP_COL reads no_group, and there is nothing to set. [CLICK] Band 3: one line per table of the template, with the number of files it found. A scan reads a file as it is; a recipe computes a table from files of the run. pangolin_lineages is the Pangolin output you just asked the catalog about: three files, one per sample. [CLICK] Band 4: 15 tables will be written, none empty, none missing. [CLICK] Band 5: nothing was sent. The dry run checks the same eight steps as the ingestion and writes nothing.
+[2:00] The dry run, read from the top; the output is shortened here, the lesson page shows all of it. [CLICK] Band 1: the CLI read pipeline_info, detected nf-core/viralrecon 3.0.0, and picked the template of that version: that is the template: a project file and its dashboards, written once for every run of the version. [CLICK] Band 2: the template variables, blanks the run fills in. This run has no groups of samples to compare, so GROUP_COL reads no_group, and there is nothing to set. [CLICK] Band 3: one line per table of the template, with the number of files it found. A scan reads a file as it is; a recipe computes a table from files of the run. pangolin_lineages is the Pangolin output you just asked the catalog about: three files, one per sample. [CLICK] Band 4: 15 tables will be written, none empty, none missing. [CLICK] Band 5: nothing was sent. The dry run checks the same eight steps as the ingestion and writes nothing.
 :::
 
-## [Hands-on 2:]{.acc} an nf-core run with its template {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
+## [Hands-on 2:]{.acc} an nf-core run with its template {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
 
 ::: {.cols .hands widths="0.9fr 1.4fr"}
 ::: {.stack .steps}
@@ -153,7 +154,7 @@ $ depictio ingest viralrecon/ ~~--project~~ yourname-viralrecon ==--dry-run==
 :::
 
 ::: {.card .hstep num="2" icon="mdi-folder-outline" title="Get the run"}
-**viralrecon.zip** from the lesson page, into `~/depictio-workshop`.
+**viralrecon.zip** onto the VS Code **Explorer**, in `~/depictio-workshop`.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-check-circle" title="Dry run"}
@@ -168,7 +169,6 @@ With `--rich-tables`. Then open the **nf-core/viralrecon** dashboard.
 ```{.term .console .framed style="font-size:13px;line-height:1.4;padding:10px 16px;"}
 $ depictio catalog info pangolin
 
-$ mv ~/Downloads/viralrecon.zip ~/depictio-workshop/
 $ cd ~/depictio-workshop
 $ unzip viralrecon.zip
 
@@ -185,9 +185,9 @@ $ depictio ingest viralrecon/ \
 :::
 
 ::: {.yourturn}
-[[]{.i .i-mdi-hand-pointing-right}Your turn · 15 min]{.yt-h}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 10 min]{.yt-h}
 
-[Training material › Depictio from the command line › 2. An nf-core run from the terminal]{.yt-where}
+[Training material › Depictio: build and share › 2. An nf-core run from the terminal]{.yt-where}
 
 [depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run]{.yt-url}
 
@@ -197,10 +197,19 @@ $ depictio ingest viralrecon/ \
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]
 
-[15:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Fifteen minutes, until about 10:58. First the catalog command. Then download viralrecon.zip from the lesson page, 1.3 megabytes, move it to ~/depictio-workshop and unzip it there. Then the dry run, with a project name of your own: always pass --project, without it the template's default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without --dry-run, with --rich-tables: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.
+[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip from the lesson page, 1.3 megabytes, drag it onto the Explorer of VS Code, into ~/depictio-workshop, and unzip it there. Then the dry run, with a project name of your own: always pass `--project`, without it the template's default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without `--dry-run`, with `--rich-tables`: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.
 :::
 
-## Your project, [from your laptop]{.acc} {.wide}
+## Hands-on 2: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+::: {.workspace doc="tutorials/workshop-cli/nf-core-run/#warm-up" app="projects"}
+:::
+
+::: notes
+[0:45] [LIVE DEMO] Hands-on 2: the steps on the left, Projects on the right. The commands run in your VS Code tab; the project shows up here once the ingest is done.
+:::
+
+## Your project, [from the terminal]{.acc} {.wide}
 
 ::: {.cols .bigside widths="1.5fr 1fr"}
 
@@ -217,7 +226,7 @@ $ depictio ingest viralrecon/ \
 [Screenshot: your project after the ingestion. The files stayed in viralrecon/: the CLI read them there.]{.t-cap}
 
 ::: notes
-[1:30] Your project, built from your laptop. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place, and only the tables reached the server. After the break, you work on this dashboard.
+[1:30] Your project, built from the terminal of the hub. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place, and only the tables reached the server. After the break, you work on this dashboard.
 :::
 
 ## Break {.no-head}

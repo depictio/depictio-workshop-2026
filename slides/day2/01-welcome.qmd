@@ -30,7 +30,7 @@
 
 [[[]{.i .i-formkit-number}]{.ct .sm .c-card}[Card]{.tt}]{.th}
 
-[223]{.num}
+[28]{.num}
 
 :::
 
@@ -52,7 +52,7 @@
 
 ::: pick
 
-[Adelie]{.on}[Gentoo]{}[Chinstrap]{}
+[B.1]{.on}[A.2]{}[B]{}
 
 :::
 
@@ -76,7 +76,7 @@
 
 ::: rows
 
-[[season_2007]{}[109]{}]{}[[season_2008]{}[+114]{}]{}
+[[SAMPLE_01]{}[32.9]{}]{}[[SAMPLE_02]{}[21.2]{}]{}
 
 :::
 
@@ -88,7 +88,7 @@
 
 ::: cli
 
-[[$]{.p} depictio ingest megatest/]{}[✓ nf-core/ampliseq 2.18.0]{.ok}[✓ 25 data collections]{.ok}
+[[$]{.p} depictio ingest viralrecon/]{}[✓ nf-core/viralrecon 3.0.0]{.ok}[✓ 15 data collections]{.ok}
 
 :::
 
@@ -109,14 +109,16 @@
 :::
 
 ::: {.title-col}
-![](assets/brand/logo_hd.svg){.brand}
+```{=html}
+<div class="brandmark"><img class="wm" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><svg class="wm-rose" data-rose="loading" aria-hidden="true"></svg></div>
+```
 
 ::: {.cover-eyebrow}
 Hands-on workshop · Day 2 of 2
 :::
 
 ::: {.cover-title}
-From the command line [to a Depictio project]{.acc}
+Build a project, [then share\ it]{.acc}
 :::
 
 ::: {.cover-meta}
@@ -129,7 +131,7 @@ From the command line [to a Depictio project]{.acc}
 :::
 
 ::: notes
-[0:30] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: your own tables, an nf-core run from the terminal, then working together and exporting. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
+[0:30] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: a project without a template, an nf-core run from the terminal, then working on your dashboard together. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
 :::
 
 # Welcome {short="Welcome" icon="mdi-home-outline"}
@@ -180,11 +182,11 @@ From the command line [to a Depictio project]{.acc}
 :::
 
 ::: {.message icon="mdi-console"}
-Today: **your own tables**, the **terminal**, and **working together**
+Today: **a project without a template**, an **nf-core run with its template**, then **your dashboard, together**
 :::
 
 ::: notes
-[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As a designer, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: your own tables when there is no template, the same thing from the terminal with an nf-core run, and back in the browser to work together on yesterday's dashboard.
+[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As a designer, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: a project without a template, then an nf-core run with its template, and back in the browser to work together on the dashboard of that run.
 :::
 
 ## How [today]{.acc} works
@@ -193,25 +195,13 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 ::: {.pt style="--c:#7A5DC7;"}
 
-[![](assets/brand/logo_icon.png)]{.av .lg}
+[![](assets/brand/rose.svg)]{.av .lg}
 
 [Welcome]{.nm}
 
 [10:00]{.rl}
 
-[Yesterday, today]{.ho}
-
-:::
-
-::: {.pt style="--c:#6495ED;"}
-
-[1]{.av .num}
-
-[Your own tables, no template]{.nm}
-
-[10:05 · Browser]{.rl}
-
-[Hands-on 1 · 10 min]{.ho}
+[5 min]{.ho}
 
 :::
 
@@ -221,9 +211,21 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 [The command line]{.nm}
 
-[10:25 · Setup]{.rl}
+[10:05 · Setup]{.rl}
 
-[Your CLI.yaml]{.ho}
+[10 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#6495ED;"}
+
+[1]{.av .num}
+
+[A project without a template]{.nm}
+
+[10:15 · Hub]{.rl}
+
+[Hands-on 15 min]{.ho}
 
 :::
 
@@ -231,11 +233,11 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 [2]{.av .num}
 
-[An nf-core run from the terminal]{.nm}
+[An nf-core run, with its template]{.nm}
 
-[10:35 · Terminal]{.rl}
+[10:40 · Terminal]{.rl}
 
-[Hands-on 2 · 15 min]{.ho}
+[Hands-on 10 min]{.ho}
 
 :::
 
@@ -243,11 +245,11 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 [3]{.av .num}
 
-[Collaborate and export]{.nm}
+[Work on your dashboard, together]{.nm}
 
 [11:10 · Browser]{.rl}
 
-[Hands-on 3 · 15 min]{.ho}
+[Hands-on 15 min]{.ho}
 
 :::
 
@@ -255,11 +257,12 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 [[]{.i .i-mdi-message-question-outline}]{.av}
 
-[Wrap-up & questions]{.nm}
+[Wrap-up,\
+questions]{.nm}
 
 [11:35]{.rl}
 
-[25 min, until 12:00]{.ho}
+[Until 12:00]{.ho}
 
 :::
 
@@ -267,18 +270,14 @@ Today: **your own tables**, the **terminal**, and **working together**
 
 ::: helpbar
 
-[[]{.i .i-mdi-message-question-outline}[[Questions]{.k}[in the Zoom chat]{.s}]{.tx}]{.hb}
+[![](assets/people/tabaro.jpg)[[Questions]{.k}[Zoom chat · Francesco helps]{.s}]{.tx}]{.hb}
 
-[![](assets/people/tabaro.jpg)[[Francesco]{.k}[helps online]{.s}]{.tx}]{.hb}
+[[]{.i .i-mdi-coffee-outline}[[Break]{.k}[11:00 · 10 min]{.s}]{.tx}]{.hb}
 
-[[]{.i .i-mdi-school-outline}[[Step by step]{.k}[Learn › Hands-on courses]{.s}]{.tx}]{.hb}
-
-[[]{.i .i-mdi-robot-outline}[[Stuck?]{.k}[Ask DocBot in the docs]{.s}]{.tx}]{.hb}
-
-[[]{.i .i-mdi-coffee}[[Break]{.k}[11:00, 10 min]{.s}]{.tx}]{.hb}
+[![](assets/img/docbot_button.png){.dbb}[[DocBot]{.k}[This button, bottom right of every lesson page]{.s}]{.tx}]{.hb}
 
 :::
 
 ::: notes
-[1:00] Two hours, three episodes, and then a wrap-up with fifteen minutes for your questions at the end. One, in the browser: your own tables, when no template exists, with the Project Builder. While you do it, those who still need the command line can finish installing it with Francesco. Then ten minutes on the command line: your CLI.yaml and one command. Two: an nf-core run sent from the terminal, the ampliseq run of yesterday, now as a folder. Break at eleven. Three, back in the browser, on the ampliseq dashboard you made yesterday: label samples, comment, annotate, keep versions, export it to a file that opens without a server. Every step is in the documentation, linked in the chat, and DocBot answers in the docs if you are stuck.
+[1:00] Two hours, with everything running on the EMBL JupyterHub, in VS Code, with the Depictio CLI, and one dataset all morning: SARS-CoV-2 sequencing with nf-core/viralrecon. First, ten minutes on the command line: your CLI.yaml and a check. One: a project without a template, with the Project Builder, on three weekly runs. Two: an nf-core run, from the terminal, with its template: the project file is already written. Break at eleven. Three, back in the browser, on the dashboard of that run: comment, annotate, keep versions, share, export it to a file that opens without a server. Then a wrap-up, and fifteen minutes for your questions. Every step is in the documentation, linked in the chat, and DocBot answers in the docs if you are stuck.
 :::

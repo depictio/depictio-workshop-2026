@@ -23,12 +23,16 @@
 **showcases.depictio.embl.org**: no sign-in, all public.
 :::
 
-::: {.card .hstep num="2" icon="mdi-dna" title="Pick your pipeline"}
-One you run. None of yours? Take one from the poll.
+::: {.card .hstep num="2" icon="mdi-dna" title="Pick a pipeline you know"}
+Search its name. None? Take **viralrecon**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-filter-variant" title="Read it like episode 1"}
-The **Guide**, one **filter**. What would you want to see for **your** data? Tell us in the chat.
+::: {.card .hstep num="3" icon="mdi-compass-outline" title="Explore freely"}
+**Overview** first, then any tab: hover, click, one **filter**.
+:::
+
+::: {.card .hstep num="4" icon="mdi-message-text-outline" title="In the chat"}
+The **pipeline** you opened, and the component you **liked most**.
 :::
 :::
 
@@ -48,7 +52,7 @@ The **Guide**, one **filter**. What would you want to see for **your** data? Tel
 ::: notes
 [PASTE IN CHAT: https://showcases.depictio.embl.org/dashboards]
 
-[5:00] Five minutes. Open the showcases server, pick a pipeline you run, or one from the poll, and read its dashboard the way you read ampliseq this morning: the Guide, then one filter. Then tell us in the chat what you would want to see for your own data: that is how the templates improve.
+[5:00] Five minutes. Open the showcases server and search a pipeline you have already worked with; none, or not there? Take viralrecon. Read its Overview first, then open any tab: hover, click a row, try one filter, as this morning. Then post in the chat the pipeline you opened and the component you liked most. I read a few of them aloud at the end, and we look at one or two together.
 :::
 
 # Wrap-up {short="Wrap-up" icon="mdi-clipboard-check-outline"}
@@ -218,6 +222,66 @@ The **Guide**, one **filter**. What would you want to see for **your** data? Tel
 [1:30] Read the staircase left to right. Forty-two nf-core pipelines have a template. Forty are experimental: run on real data and shared as they are. Two are reviewed, ampliseq and viralrecon. Certified means the lead developer of the pipeline validated it, and that step is empty. Many of you use these pipelines, and some of you develop them. Run a template on your data and tell us what it gets wrong; if you lead a pipeline, certify its template; add your tool with Tool Studio. Everything is open to contributions.
 :::
 
+## Serve, [and what comes next]{.acc} {.wide pill="Roadmap" pill-icon="mdi-calendar-blank-outline"}
+
+::: road
+::: {.lane .now}
+[[]{.i .i-mdi-check-circle}Today]{.lh}
+
+::: it
+![](assets/brand/scilifelab_symbol.png)[**Publish on SciLifeLab Serve**: for EMBL and Swedish researchers]{}
+:::
+
+::: it
+[]{.i .i-mdi-server-network}[**Send a project** to another server (beta)]{}
+:::
+
+::: it
+![](assets/brand/nf-core_icon.svg)[**42** nf-core templates]{}
+:::
+:::
+
+::: {.lane .next}
+[[]{.i .i-mdi-progress-wrench}Next]{.lh}
+
+::: it
+[]{.i .i-mdi-account-group-outline}[**More templates**, with you]{}
+:::
+
+::: it
+[]{.i .i-mdi-microscope}[A **bioimage** viewer]{}
+:::
+:::
+
+::: {.lane .plan}
+[[]{.i .i-mdi-calendar-blank-outline}Planned]{.lh}
+
+::: it
+![](assets/brand/embl_mark.png)[**At EMBL**: publish read-only, with a DOI]{}
+:::
+
+::: it
+![](assets/logos/zenodo_wide.svg){.rlogo}[Freeze a dataset and its dashboard]{}
+:::
+
+::: it
+![](assets/logos/ebi.svg){.rlogo}[Links to **ENA** and the BioImage Archive]{}
+:::
+
+::: it
+![](assets/logos/labid.png){.rlogo}[**LabID**, EMBL data management]{}
+:::
+:::
+:::
+
+::: {.message}
+No dates on the last two columns: tell us which one you need.
+:::
+
+::: notes
+[1:00] Where does this go? Today: a finished dashboard can be published on SciLifeLab Serve, through our partnership, for EMBL and for researchers in Sweden; a project can be sent from one Depictio server to another, in beta; and 42 nf-core pipelines have a template. Next: more templates, and this is where you can help, and a viewer for bioimages. Planned, without a date: the same publication at EMBL, read-only and with a DOI, so a paper can cite it, the EMBL infrastructure is not there yet; freezing a dataset with its dashboard on Zenodo; links to the raw data in ENA and the BioImage Archive; and LabID, EMBL's data management. Tell us which one you need. [Details on Serve and on sending a project: Backup.]
+:::
+
 ## Next [steps]{.acc}
 
 ::: nx
@@ -231,7 +295,7 @@ The **Guide**, one **filter**. What would you want to see for **your** data? Tel
 
 [For EMBL participants]{.rl}
 
-[Your own tables, an nf-core run **from the terminal**, then annotate and export. **Python 3.11 to 3.13**; details by e-mail.]{.ds}
+[Tables without a template, an nf-core run **from the terminal**, then annotate and export. **Python 3.11 to 3.13**; details by e-mail.]{.ds}
 :::
 
 ::: {.nc .star style="--c:#E0A800;"}
@@ -265,7 +329,7 @@ Please fill in the **feedback form**: Zoom opens it when the meeting ends.
 :::
 
 ::: notes
-[2:00] Tomorrow is Day 2, for the EMBL participants who registered: your own tables in the browser, then an nf-core run ingested from the terminal, and last, comments, annotations and exports on your ampliseq copy. Your account and everything you made today stay, so you pick up where you stopped. You will need Python 3.11 to 3.13, and the details come by e-mail. If today was useful, please give Depictio a star on GitHub: it is how we show funders and the community that the tool is used; and the issue tracker is the best place to tell us what is missing for your pipeline. The training material stays online: every hands-on of today, step by step, with its solutions; the QR code opens it. When the meeting ends, Zoom opens a short feedback form: two minutes, and it helps us improve this workshop. If you used the backup environment, it stops on its own, and you can delete it from your GitHub Codespaces page.
+[2:00] Tomorrow is Day 2, for the EMBL participants who registered: tables without a template in the browser, then an nf-core run ingested from the terminal, and last, comments, annotations and exports on your ampliseq copy. Your account and everything you made today stay, so you pick up where you stopped. You will need Python 3.11 to 3.13, and the details come by e-mail. If today was useful, please give Depictio a star on GitHub: it is how we show funders and the community that the tool is used; and the issue tracker is the best place to tell us what is missing for your pipeline. The training material stays online: every hands-on of today, step by step, with its solutions; the QR code opens it. When the meeting ends, Zoom opens a short feedback form: two minutes, and it helps us improve this workshop. If you used the backup environment, it stops on its own, and you can delete it from your GitHub Codespaces page.
 :::
 
 ## Your [questions]{.acc}
@@ -288,7 +352,7 @@ The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
 
 ::: thanks
 ::: l
-![](assets/brand/logo_hd.svg){.mk}
+![](assets/brand/depictio_wordmark.svg){.mk}
 
 [Thank [you!]{.acc}]{.big}
 
@@ -329,7 +393,65 @@ EMBL Data Science Centre · EMBL IT · the ARISE board · SciLifeLab Data Centre
 [0:10] Backup section, for the lesson page or if we have time left: a project you follow gets a new run, and where data can come from.
 :::
 
-## Depictio: [the platform]{.acc} {.port .acc-why pill="The platform" pill-icon="mdi-view-dashboard-outline" mark="assets/brand/logo_icon.png"}
+## [MultiQC]{.acc}: several reports, one collection {.port pill="In the stable release" pill-icon="mdi-check-circle"}
+
+::: mqx
+::: mqin
+::: {.mqf .fragment fragment-index=0}
+[[]{.i .i-mdi-file-chart-outline}[run_01/multiqc_data/multiqc.parquet]{}]{.fl}
+
+[[]{.i .i-mdi-file-chart-outline}[run_02/multiqc_data/multiqc.parquet]{}]{.fl}
+
+[[]{.i .i-mdi-file-chart-outline}[run_03/multiqc_data/multiqc.parquet]{}]{.fl}
+:::
+
+::: {.mqm .fragment fragment-index=1}
+[]{.i .i-mdi-arrow-down}
+
+[[![](assets/brand/multiqc_light.svg)]{.lg}[[One MultiQC collection]{.nm}[Merged, and checked: same modules, same MultiQC version, or it says which report differs.]{.ds}]{}]{.box}
+:::
+
+::: {.mql .fragment fragment-index=2}
+[[]{.i .i-mdi-link-variant}linked on the sample name]{.lk}
+
+[[]{.i .i-mdi-table}[input/Metadata_full.tsv]{}[habitat, date, site…]{.d}]{.box .meta}
+:::
+:::
+
+::: {.mqout .fragment fragment-index=3}
+![](assets/shots/app_multiqc.jpg){.frame .nobar label="The MultiQC tab: General Statistics, with the Habitat filter of the sample sheet on the left"}
+
+[Filter on **Habitat**: the MultiQC plots keep only those samples.]{.cap2}
+:::
+:::
+
+::: notes
+[1:30] One more thing about MultiQC, because every nf-core pipeline writes it. Recent MultiQC versions also save the data as a parquet file, and that is what Depictio reads, not the HTML report.
+
+[CLICK 1] A MultiQC collection can hold several reports, for example one per sequencing run or batch. Depictio merges them into one collection, and checks that they match: same modules, same MultiQC version. If one report differs, it tells you which one, instead of drawing half-empty plots.
+
+[CLICK 2] Link it to the sample sheet on the sample name, and the metadata reaches the MultiQC data.
+
+[CLICK 3] So on the MultiQC tab, the Habitat filter from the sheet narrows the General Statistics and every MultiQC plot. Your run today has one report; with several runs, the same template builds one collection from all of them.
+:::
+
+## What you [should have seen]{.acc} {.wide}
+
+::: {.cols .bigside widths="1.75fr 1fr"}
+![](assets/video/filter.mp4){.frame}
+
+::: {.list .side}
+- [Filter or select]{icon=mdi-filter-variant} One click
+- [Linked views]{icon=mdi-link-variant} **Every linked view** follows
+- [Next tab]{icon=mdi-view-dashboard-outline} The filter stays
+:::
+:::
+
+::: notes
+[0:30] Here's the expected result: Soil is set, the cards change, and the filter is still there on the next tab. The filter and the selection go through the links between data collections, the ones from the overview. That's why several views respond to the same click.
+:::
+
+## Depictio: [the platform]{.acc} {.port .acc-why pill="The platform" pill-icon="mdi-view-dashboard-outline" mark="assets/brand/rose.svg"}
 
 ::: {.pillars .tall .flow}
 ::: {.pillar style="--c:#12b886;"}
@@ -1361,7 +1483,7 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 :::
 
 ::: {.fact style="display:flex;align-items:center;gap:10px;"}
-![](assets/logos/fw/shiny_hex.png){style="height:26px;"}![](assets/logos/fw/streamlit.svg){style="height:16px;"}![](assets/logos/fw/gradio-icon.svg){style="height:24px;"}![](assets/brand/logo_icon.png){style="height:26px;"}[Shiny, Dash, Streamlit, Gradio, FastAPI, and **Depictio**]{.l}
+![](assets/logos/fw/shiny_hex.png){style="height:26px;"}![](assets/logos/fw/streamlit.svg){style="height:16px;"}![](assets/logos/fw/gradio-icon.svg){style="height:24px;"}![](assets/brand/rose.svg){style="height:26px;"}[Shiny, Dash, Streamlit, Gradio, FastAPI, and **Depictio**]{.l}
 :::
 
 ::: who
@@ -1514,7 +1636,7 @@ $ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
 :::
 
 ::: st
-[![](assets/brand/logo_icon.png){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
+[![](assets/brand/rose.svg){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
 
 ::: {}
 [Dashboard ready]{.ttl}
@@ -1555,7 +1677,7 @@ $ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
 ![](assets/video/dashboard.mp4){.bare poster="assets/video/dashboard.png" label="The ampliseq dashboard in Depictio"}
 
 ::: logo
-![](assets/brand/logo_hd.svg)
+![](assets/brand/depictio_wordmark.svg)
 :::
 :::
 
@@ -1599,7 +1721,7 @@ inside
 []{.i .i-mdi-arrow-right .ar}
 
 ::: st
-![](assets/brand/logo_icon.png){style="height:56px;width:auto;"}[Depictio]{.lb}
+![](assets/brand/rose.svg){style="height:56px;width:auto;"}[Depictio]{.lb}
 :::
 
 []{.i .i-mdi-arrow-right .ar}
@@ -1903,7 +2025,7 @@ A folder on the server's own disk works only when Depictio runs on that machine 
 
 [[]{.i .i-ph-code-light}[A custom app]{.h}[![](assets/logos/shiny.png){.lgs}Shiny ![](assets/logos/fw/streamlit.svg){.lgs}Streamlit]{.s}]{.colh}
 
-[![](assets/brand/logo_icon.png){.lg}[Depictio]{.h}[data and a view]{.s}]{.colh .dp}
+[![](assets/brand/rose.svg){.lg}[Depictio]{.h}[data and a view]{.s}]{.colh .dp}
 
 [[The creator's view]{.rt}[what they found]{.rs}]{.rowh}
 

@@ -60,25 +60,27 @@
 
 [[[]{.i .i-mdi-cursor-default-click}UI Mode]{.hd}[everyone, live preview]{.sb}]{.hh}
 
-[[Data]{.k}[ancombc_results]{.v}]{.row}
+[[Data]{.k}[alpha_diversity_multi_canonical]{.v}]{.row}
 [[Type]{.k}[Scatter]{.v}]{.row}
-[[x · y]{.k}[lfc · neg_log10_qval]{.v}]{.row}
-[[Color]{.k}[contrast]{.v}]{.row}
+[[x · y]{.k}[observed_features · shannon]{.v}]{.row}
+[[Color · hover]{.k}[habitat · sample_id]{.v}]{.row}
+[[Marginal X]{.k}[box]{.v}]{.row}
 
-![](assets/charts/fig-scatter.png){.res}
+![](assets/charts/fig-scatter-mx.png){.res}
 
 :::
 
 ::: code2
 
-[[[]{.i .i-mdi-language-python}Code Mode]{.hd}[the dashboard's owner, if the server allows it]{.sb}]{.hh}
+[[[]{.i .i-mdi-language-python}Code Mode]{.hd}[editors of the project, if the server allows it]{.sb}]{.hh}
 
 ::: {.ex .fragment fragment-index=1}
 
-[[Same figure, in one line]{.t}]{.exh}
+[[Same figure, in one call]{.t}]{.exh}
 
 ```python
-fig = px.scatter(df, x="lfc", y="neg_log10_qval", color="contrast")
+fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
+                 hover_name="sample_id", marginal_x="box")
 ```
 
 :::
@@ -117,7 +119,7 @@ fig = px.pie(df_modified, names="Phylum",
 
 :::
 
-[`df` is the data collection, filtered. Plotly Express, graph_objects, pandas, polars, numpy; no imports, no files: a sandbox.]{.t-cap style="margin-top:6px;"}
+[`df` is the data collection, filtered. Plotly Express, graph_objects, pandas, polars, numpy; no imports, no files: a sandbox.]{.t-cap .fm2cap}
 
 ::: notes
 [1:30] A figure can be made two ways. In UI Mode you pick the data collection, the type and the columns, with a live preview: that is what everyone does in the exercise.
@@ -126,7 +128,7 @@ fig = px.pie(df_modified, names="Phylum",
 
 [CLICK 2] And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters.
 
-[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; no imports and no file access, the code runs in a sandbox. Code Mode is for the owner of the dashboard, so it works on your copy, and a server can switch it off.
+[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; no imports and no file access, the code runs in a sandbox. Code Mode runs only for editors of the project, and a server can switch it off: today you are viewers of the project, so you can read the code of your figure but not run it.
 :::
 
 ## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
@@ -189,18 +191,22 @@ fig = px.pie(df_modified, names="Phylum",
 
 [[]{.i .i-mdi-monitor-share}Live demo: step 1, then your turn]{.live}
 
-::: {.cols .hands widths="0.82fr 1.5fr"}
+::: {.cols .hands .ho34 widths="1.1fr 1.2fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-content-copy" title="Make your copy"}
-On **Dashboards**, **Duplicate** nf-core/ampliseq; **rename** it with your name. Open it, then **Edit**.
+**Dashboards** › **⋮** › **Duplicate**, then rename it.
 :::
 
-::: {.card .hstep num="2" icon="mdi-graph-box" color="figure" title="Add a figure"}
-From `ancombc_results`: `lfc`, `neg_log10_qval`, colour by `contrast`. Python? Redo it in **Code** mode.
+::: {.card .hstep num="2" icon="mdi-pencil" title="Edit mode"}
+Open it › **Edit** › tab **Alpha Diversity**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-check-circle" title="Save"}
-**Save**. Time left? A **table** or a **MultiQC** plot: see the bonus in the lesson.
+::: {.card .hstep num="3" icon="mdi-graph-box" color="figure" title="Add a figure"}
+**+** › Component › New component › Figure › `alpha_diversity_multi_canonical`: X observed_features, Y shannon, Color by habitat, Hover title sample_id, Marginal X box.
+:::
+
+::: {.card .hstep num="4" icon="mdi-check-circle" title="Save"}
+**Save**. Time left? The Bonus in the lesson.
 :::
 :::
 
@@ -222,7 +228,7 @@ From `ancombc_results`: `lfc`, `neg_log10_qval`, colour by `contrast`. Python? R
 
 [SCREEN → app for step 1 only: Duplicate, rename, Edit; then back to this slide.]
 
-[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Add one figure: if you have no idea of your own, take the data collection ancombc_results, with lfc on x, neg_log10_qval on y, and colour by contrast; it is the data behind the Differential Abundance tab. If you know Python, redo it in Code mode, as one line of Plotly Express. Then save. If you finish early, the lesson has bonus steps: a table, a MultiQC plot, a card, a filter.
+[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Then save. Sediment is highest on both, Groundwater lowest. Time left: the Bonus adds axis labels, your own colours and dot size. If you finish early, the lesson has bonus steps: a table, a MultiQC plot, a card, a filter.
 :::
 
 ## Hands-on 2: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

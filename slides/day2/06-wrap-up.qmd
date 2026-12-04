@@ -9,25 +9,27 @@
 ::: did
 ::: {.dd .fragment style="--c:#6495ED;"}
 ::: hd
-[[]{.i .i-mdi-table}]{.ct .md}[[Episode 1]{.who style="display:block;"}[No template]{.nm style="display:block;"}]{}
+[[]{.i .i-mdi-folder-multiple-outline}]{.ct .md}[[Episode 1]{.who style="display:block;"}[No template]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/v124/pb_penguins_7_figure.jpg){.frame .nobar label="One figure on the joined table: measurements from one file, sex from the other"}
+::: {.shotph}
+[[]{.i .i-mdi-image-area}]{.ico}[screenshot: your dashboard on viralrecon-runs]{.tx}
+:::
 
 ::: pts
-[Two collections, one scan each]{}[A preview, then create]{}[A join on individual_id]{}[One figure, two tables]{}
+[Three runs, four collections]{}[Three links from the samplesheet]{}[A project file, then ingest]{}[A dashboard, five components]{}
 :::
 :::
 
 ::: {.dd .fragment style="--c:#45B8AC;"}
 ::: hd
-[[]{.i .i-mdi-console}]{.ct .md}[[Episode 2]{.who style="display:block;"}[From the terminal]{.nm style="display:block;"}]{}
+[[]{.i .i-mdi-console}]{.ct .md}[[Episode 2]{.who style="display:block;"}[With its template]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/day2/ep4_project.jpg){.frame .nobar label="The ampliseq project from the terminal: 25 data collections, and the dashboard the template built"}
+![](assets/shots/day2/ep2vr_project.jpg){.frame .nobar label="The viralrecon project from the terminal: 15 data collections, and the dashboard the template built"}
 
 ::: pts
-[megatest/, no project file]{}[Recognised, template picked]{}[`--dry-run`, then ingest]{}[Its dashboard, in the browser]{}
+[viralrecon/, no project file]{}[Recognised, template picked]{}[`--dry-run`, then ingest]{}[Its dashboard, in the browser]{}
 :::
 :::
 
@@ -36,53 +38,49 @@
 [[]{.i .i-mdi-account-group-outline}]{.ct .md}[[Episode 3]{.who style="display:block;"}[Together]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/v124/export_offline.jpg){.frame .nobar label="The exported dashboard, opened from disk without a server"}
+![](assets/shots/day2/ep3vr_2_comment.jpg){.frame .nobar label="A comment and a note on a figure of the viralrecon dashboard"}
 
 ::: pts
-[Samples labelled]{}[A comment, an annotation]{}[A component's history]{}[One HTML file, offline]{}
+[A comment, an annotation]{}[A component's history]{}[Shared with your team]{}[One HTML file, offline]{}
 :::
 :::
 
 :::
 
 ::: notes
-[1:30] [CLICK] Episode 1: your own tables, no template. Two seasons of penguins, two collections, each one scan over both seasons, a preview, then a join, and one figure that uses columns from both tables. [CLICK] Episode 2: the same thing from the terminal, for the nf-core/ampliseq run of yesterday: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. [CLICK] Episode 3: back on yesterday's ampliseq dashboard, together: labels, a comment, an annotation, a component's history, and one HTML file that opens without a server.
+[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of five components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component's history, the project shared with your neighbour, and one HTML file that opens without a server.
 :::
 
 ## Browser or [command line?]{.acc} {.wide}
 
-::: {.cols .bvt widths="1fr 150px 1fr"}
+::: bvr
+::: {.r .web}
+[[]{.i .i-mdi-database-import-outline}]{.ic}[A **one-off** set of files]{.s}[The **Project Builder**: drop them, preview, create]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+:::
 
-::: {.card .bv icon="mdi-web" color="p2" title="In the browser"}
-![](assets/shots/edit_layout.jpg){.frame .shot .nobar label="Edit mode: a figure resized on the grid"}
+::: {.r .web}
+[[]{.i .i-mdi-pencil-outline}]{.ic}[A dashboard to shape **by eye**]{.s}[**Edit**: add, move and resize components]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+:::
 
-::: {.list .side .bvl}
-- [A one-off upload]{icon=mdi-database-import-outline}
-- [Editing by eye]{icon=mdi-pencil-outline}
-- [Sharing with a group]{icon=mdi-share-variant-outline}
+::: {.r .web}
+[[]{.i .i-mdi-account-multiple-outline}]{.ic}[**Colleagues** to bring in]{.s}[Project **Permissions**, then comments on figures]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+:::
+
+::: {.r .cli}
+[[]{.i .i-mdi-folder-outline}]{.ic}[Files that **stay where they are**]{.s}[`depictio ingest viralrecon/ --project …`]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+:::
+
+::: {.r .cli}
+[[]{.i .i-mdi-update}]{.ic}[A **new run** every week]{.s}[`depictio watch`, or from Nextflow]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+:::
+
+::: {.r .cli}
+[[]{.i .i-mdi-source-branch}]{.ic}[A set-up to **keep in git**]{.s}[Project files and templates, reviewed like code]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
 :::
 :::
 
-::: {.hub}
-[[]{.i .i-mdi-server-outline}]{.hic}
-
-[The **same** server and projects]{.ht}
-:::
-
-::: {.card .bv icon="mdi-console" color="ok" title="From the terminal"}
-```{.term .console style="font-size:12.5px;line-height:1.5;padding:8px 12px;"}
-$ depictio ingest megatest/ \
-    ~~--project~~ yourname-ampliseq
-✓ Ingestion completed successfully!
-```
-
-::: {.list .side .bvl}
-- [Files that stay where they are]{icon=mdi-folder-outline}
-- [Every new run: `watch`, Nextflow]{icon=mdi-update}
-- [Templates kept in git]{icon=mdi-source-branch}
-:::
-:::
-
+::: {.message icon="mdi-server-outline"}
+Both reach the **same server and the same projects**. Most of you will use both.
 :::
 
 ::: notes
@@ -99,7 +97,7 @@ $ depictio config nextflow ~~--install~~ ==--default-disabled==
 ✅ Installed opt-in in ~/.nextflow/config:
    pipelines stay silent by default.
 
-$ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
+$ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
     ~~-profile~~ test,docker ~~--outdir~~ results \
     ==--depictio_enabled true== ~~--depictio_project~~ my_project
 ```
@@ -136,7 +134,7 @@ $ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
 :::
 
 ::: st
-[![](assets/brand/logo_icon.png){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
+[![](assets/brand/rose.svg){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
 
 ::: {}
 [Dashboard ready]{.ttl}
@@ -149,45 +147,41 @@ $ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
 :::
 
 ::: notes
-[3:00] [LIVE DEMO, 3 min: depictio config nextflow --install --default-disabled, then a short nextflow run with --depictio_enabled true and --depictio_project; show the project appear. The screen above is the backup.] The same thing, except you never open the interface. One setup command, once. It installs silent: nothing changes for any pipeline until you add one flag to one run. When the run ends, the onComplete handler calls the Depictio command line from the machine that runs Nextflow; a failed run is skipped and its exit status is untouched; the template comes from the pipeline name and version; the dashboard lands in the project you named. Available since version 1.10. What you did by hand in episode 2, Nextflow does for you at the end of every run you opt in.
+[3:00] [LIVE DEMO, 3 min: depictio config nextflow `--install` `--default-disabled`, then a short nextflow run with `--depictio_enabled true` and `--depictio_project`; show the project appear. The screen above is the backup.] The same thing, except you never open the interface. One setup command, once. It installs silent: nothing changes for any pipeline until you add one flag to one run. When the run ends, the onComplete handler calls the Depictio command line from the machine that runs Nextflow; a failed run is skipped and its exit status is untouched; the template comes from the pipeline name and version; the dashboard lands in the project you named. Available since version 1.10. What you did by hand in episode 2, Nextflow does for you at the end of every run you opt in.
 :::
 
 <!-- From the Summit 26 deck, slide 10. -->
 
 ## Going [further]{.acc} {.wide}
 
-::: {.cols .gf n=2}
-::: {.card icon="mdi-share-variant-outline" color="p2" title="Share a template"}
-`depictio template export <ID> -t mylab/penguins/1`
-
-Your project and its dashboards, packed for a colleague.
+::: gfr
+::: {.r .p2}
+[[]{.i .i-mdi-share-variant-outline}]{.ic}[[Share a template]{.t}[Project and dashboards, packed]{.d}]{.s}[[$]{.pr}`depictio template export <ID> -t mylab/viralrecon/1`]{.cmd}
 :::
 
-::: {.card icon="mdi-history" color="p3" title="A folder that changes"}
-`depictio watch`
-
-Runs `ingest` again when new results land.
+::: {.r .p3}
+[[]{.i .i-mdi-history}]{.ic}[[A folder that changes]{.t}[Ingests again when results land]{.d}]{.s}[[$]{.pr}`depictio watch`]{.cmd}
 :::
 
-::: {.card icon="simple-icons-nextflow" color="nf" title="From Nextflow"}
-`-c $(depictio config nextflow)`
-
-Added to `nextflow run`: sends the results at the end.
+::: {.r .nf}
+[[]{.i .i-simple-icons-nextflow}]{.ic}[[From Nextflow]{.t}[Sends the results when the run ends]{.d}]{.s}[[$]{.pr}`nextflow run … -c $(depictio config nextflow)`]{.cmd}
 :::
 
-::: {.card icon="mdi-server-outline" color="p5" title="Your own server"}
-`depictio local up --examples penguins`
+::: {.r .p5}
+[[]{.i .i-mdi-server-outline}]{.ic}[[Your own server]{.t}[On your machine, no Docker]{.d}]{.s}[[$]{.pr}`depictio local up`]{.cmd}
+:::
 
-A complete Depictio on your machine, no Docker.
+::: {.r .p6}
+[[]{.i .i-mdi-puzzle-outline}]{.ic}[[No template yet]{.t}[Built from what the catalog recognises]{.d}]{.s}[[$]{.pr}`depictio ingest viralrecon/ --compose --project … --dry-run`]{.cmd}
 :::
 :::
 
 ::: {.message}
-Each one has a section in the lesson's **Going further**.
+Details and options: the lesson's **Going further**.
 :::
 
 ::: notes
-[1:00] Four directions after the workshop, each with a section in Going further; read the details there, I only name them. Template export packs your project file and its dashboards, so a colleague can run them on their own folder with --template. Watch runs ingest on a loop on a folder where new results land: --once makes one pass, --interval sets the seconds between two checks. The Nextflow trigger: a configuration snippet the CLI prints, given to nextflow run with -c, that ingests the output folder when the pipeline finishes successfully; --depictio_project names the project, and config nextflow --install adds the snippet to every run on the machine. And local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. The lesson page has a fifth one, compose: depictio ingest megatest/multiqc --compose --project yourname-composed --dry-run builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest. One caveat, as the lesson page says: watch and the Nextflow trigger are described from their help; they were not run during the workshop rehearsal.
+[1:00] Five directions after the workshop, all in the lesson's Going further; read the details there, I only name them. Template export packs your project file and its dashboards, so a colleague can run them on their own folder with `--template`. Watch runs ingest on a loop on a folder where new results land: `--once` makes one pass, `--interval` sets the seconds between two checks. The Nextflow trigger: a configuration snippet the CLI prints, given to nextflow run with -c, that ingests the output folder when the pipeline finishes successfully; `--depictio_project` names the project, and config nextflow `--install` adds the snippet to every run on the machine. And local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. And when there is no template, compose: depictio ingest viralrecon/ `--compose` `--project` yourname-composed `--dry-run` builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest. One caveat, as the lesson page says: watch and the Nextflow trigger are described from their help; they were not run during the workshop rehearsal.
 :::
 
 ## Next [steps]{.acc}
@@ -259,7 +253,7 @@ The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
 
 ::: thanks
 ::: l
-![](assets/brand/logo_hd.svg){.mk}
+![](assets/brand/depictio_wordmark.svg){.mk}
 
 [Thank [you!]{.acc}]{.big}
 
@@ -292,706 +286,4 @@ EMBL Data Science Centre · EMBL IT · the ARISE board · SciLifeLab Data Centre
 
 ::: notes
 [0:30] Thank you for your time and your questions, and thanks to Francesco for the help in the chat. Thanks also to the people and funders who make this work possible.
-:::
-
-# Backup {short="Backup" icon="mdi-lifebuoy"}
-
-::: notes
-[0:10] Backup slides: the earlier command-line episodes (a project file by hand, a new season, a dashboard as code, the ampliseq megatest).
-:::
-
-## Yesterday in the browser, [today from the terminal]{.acc} {.wide .nw}
-
-::: {.ymap}
-
-::: {.maph}
-[Yesterday, in the browser]{}
-
-[Today, from the terminal]{}
-:::
-
-::: {.cols .fragment}
-::: {.card .hstep icon="mdi-upload-outline" color="p2" title="A new project"}
-New project, Add data, drop both CSVs.
-:::
-
-[[]{.i .i-mdi-arrow-right}]{.arw}
-
-::: {.card .hstep .cmd icon="mdi-console" color="p2"}
-`depictio ingest --project-config-path`\
-[reads the project file and the folder where they are]{.d}
-:::
-:::
-
-::: {.cols .fragment}
-::: {.card .hstep icon="mdi-update" color="p3" title="A new season"}
-The season's file appended, then Before and Now.
-:::
-
-[[]{.i .i-mdi-arrow-right}]{.arw}
-
-::: {.card .hstep .cmd icon="mdi-console" color="p3"}
-`depictio ingest --attach-run`\
-[then **Runs → Compare**]{.d}
-:::
-:::
-
-::: {.cols .fragment}
-::: {.card .hstep icon="mdi-folder-play-outline" color="p4" title="A project from a run"}
-Read in place, the template picked from the run.
-:::
-
-[[]{.i .i-mdi-arrow-right}]{.arw}
-
-::: {.card .hstep .cmd icon="mdi-console" color="p4"}
-`depictio ingest <folder>`\
-[detects the pipeline and picks the same template]{.d}
-:::
-:::
-
-::: {.cols .fragment}
-::: {.card .hstep icon="mdi-pencil-outline" color="p5" title="A dashboard, edited"}
-The Edit button, in the browser.
-:::
-
-[[]{.i .i-mdi-arrow-right}]{.arw}
-
-::: {.card .hstep .cmd icon="mdi-console" color="p5"}
-`depictio dashboard export`\
-[a file; then `validate` and `import`]{.d}
-:::
-:::
-
-:::
-
-::: notes
-[1:30] Yesterday, in the browser, you did four things, and each one has a command today. [CLICK] You created a project by dropping files: now ingest with a project file reads the file and the folder where they are. [CLICK] You brought a new season into a project and compared before and now: now ingest with attach-run, then Runs and Compare. [CLICK] You created a project by pointing at an nf-core run folder: now ingest with the folder, and the CLI detects the pipeline and picks the same template. [CLICK] You edited a dashboard with the Edit button: now dashboard export turns it into a file, and validate and import bring it back. The objects behind them are the same: projects, runs, data collections, dashboards. Only the way in changes. You type all of these commands yourself in the four hands-ons.
-:::
-
-## What [a command]{.acc} does {.wide .cf}
-
-![](assets/diagrams/day2/cli-flow_light.png){.frame .nobar label="The CLI runs where the files are: on a laptop, a lab server or cluster, at the end of a Nextflow run, or in a scheduled job. It reads the project file and the folder, writes one table per data collection to the server's storage and records the project and the run; the browser shows the dashboard"}
-
-::: {.message}
-The CLI reads the files **where they are**; the **project** and its **dashboard** are on the server, as on Day 1.
-:::
-
-::: notes
-[1:30] One picture for every command of today. The CLI runs where the files are: on a laptop, on a lab server or a cluster, at the end of a Nextflow run, or in a scheduled job. Today it is your laptop, with the penguins folder and its project file, and the small CLI.yaml you downloaded, which holds the server address, your personal token, and the access to the server's storage. When you run depictio ingest, the CLI reads the folder where it is, writes one table per data collection to the server's storage, and records the project and the run: one folder is one run, so season_2007 becomes the run's name. In the browser you then find the project and its dashboard, exactly like yesterday. Nothing is uploaded as it is: the files are read where they are, and only the tables reach the server.
-:::
-
-## Anatomy of [a project file]{.acc} {.wide}
-
-::: {.cols .bigside .annot widths="1.15fr 1fr"}
-```{.term .steps .framed style="font-size:12.5px;line-height:1.45;padding:8px 0;"}
-name: "Penguins field seasons" [[1]]
-workflows: [[2]]
-  - name: "field_survey" [[2]]
-    engine: [[2]]
-      name: "field-survey" [[2]]
-    data_location: [[3]]
-      structure: "flat" [[3]]
-      locations: [[3]]
-        - "seasons/season_2007" [[3]]
-    data_collections: [[4]]
-      - data_collection_tag: "physical_features" [[4]]
-        config: [[4]]
-          type: "Table" [[4]]
-          metatype: "Aggregate" [[4]]
-          scan: [[5]]
-            mode: "recursive" [[5]]
-            scan_parameters: [[5]]
-              regex_config: [[5]]
-                pattern: "physical_features.csv" [[5]]
-          dc_specific_properties: [[6]]
-            format: "CSV" [[6]]
-```
-
-::: {.list .side .annside .steps}
-- [1 · The project]{icon=mdi-tag-outline} Its name. On the server, `--project` sets it.
-- [2 · A workflow]{icon=mdi-source-branch} One source of results; `engine` says what produced them.
-- [3 · Where the files are]{icon=mdi-folder-outline} One folder = one **run**, read from where you run the command.
-- [4 · A data collection]{icon=mdi-table} The table's name in Depictio; `Aggregate`: every run adds its rows.
-- [5 · Which file]{icon=mdi-magnify-scan} Searched in the folder by its name.
-- [6 · How to read it]{icon=mdi-file-delimited-outline} A CSV file.
-:::
-:::
-
-::: notes
-[2:00] The file you open in Hands-on 1, penguins-1.yaml, read line by line. It starts with a name. Then one workflow: one source of results, named field_survey, and the engine says what produced the files. Its data location is one folder, seasons/season_2007: one folder is one run, and the run takes the folder's name. Under data_collections, one table: its tag, physical_features, is the name you see in Depictio, and the pattern says which file in the folder makes it. The metatype, Aggregate, means the rows of every run add up in one table — that is what episode 2 builds on — and the format, CSV, is how the file is read. Twenty-one lines for one table: you dry-run this file in a minute.
-:::
-
-## [Hands-on 1:]{.acc} as a creator, from the terminal {.port .r4 pill="Hands-on" pill-icon="mdi-database-import-outline"}
-
-::: role3
-
-::: {.rcol .you}
-
-[You are]{.k}
-
-[[]{.i .i-mdi-database-import-outline}]{.av}
-
-[Creator]{.nm}
-
-[Builds the project from the terminal]{.rl}
-
-::: sits
-
-[Your situation]{.sk}
-
-[[]{.i .i-mdi-folder-outline}[The **2007 season** of a penguin field study, **in a folder**]{}]{.sit}
-
-[[]{.i .i-mdi-penguin}[One table of measurements, **physical_features.csv** — no pipeline behind it]{}]{.sit}
-
-:::
-
-:::
-
-::: {.rcol .want}
-
-[You want to know]{.k}
-
-[“Can I make a project from a folder, without uploading in the browser?”]{.q}
-
-:::
-
-::: {.rcol .will}
-
-[You will]{.k}
-
-::: s2
-
-[1]{.no}[[]{.i .i-mdi-file-code-outline}]{.si}[[Read the project file]{.a}[penguins-1.yaml: one table, one folder]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[2]{.no}[[]{.i .i-mdi-check-circle}]{.si}[[Dry run]{.a}[what each table finds; nothing sent]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[3]{.no}[[]{.i .i-mdi-database-import-outline}]{.si}[[Ingest]{.a}[starter.yaml as the dashboard]{.w}]{.tx}
-
-:::
-
-:::
-
-:::
-
-::: notes
-[1:00] Episode 1, you are the creator: from the terminal, as the lesson page says. The 2007 season of the penguin field study sits in a folder on your laptop: one spreadsheet of measurements, and no pipeline behind it. Yesterday you uploaded the files in the browser. Today you write a short project file that says which file makes which table, you check it with a dry run, and you ingest it with the starter dashboard.
-:::
-
-## Dry run [first]{.acc} {.wide .dr}
-
-```{.term .console .steps .framed style="font-size:15px;line-height:1.65;padding:16px 22px;"}
-$ depictio ingest \
-    ~~--project-config-path~~ penguins-1.yaml \
-    ~~--project~~ yourname-penguins \
-    ~~--dashboard~~ starter.yaml ==--dry-run==
-✓ Project configuration is valid (checked locally; a dry run does not contact the server) [[1]]
-• Would create project 'yourname-penguins' on the server [[2]]
-│ physical_features │ recursive │ physical_features.csv │ 1     │ [[3]]
-• Would import 1 dashboard(s)
-✓ Dry run complete (8/8 steps): the configuration is valid, and nothing was changed. [[4]]
-```
-
-::: {.pts3 .ptsg style="grid-template-columns:repeat(4,1fr);"}
-
-[[1]{.n}[[Valid file]{.t}[checked on your machine]{.d}]{}]{.pt .fragment fragment-index=1}
-
-[[2]{.n}[[Would create the project]{.t}[not on the server yet]{.d}]{}]{.pt .fragment fragment-index=2}
-
-[[3]{.n}[[1 file found]{.t}[physical_features.csv in season_2007]{.d}]{}]{.pt .fragment fragment-index=3}
-
-[[4]{.n}[[Nothing sent]{.t}[8/8 steps, nothing changed]{.d}]{}]{.pt .fragment fragment-index=4}
-
-:::
-
-::: notes
-[1:30] Read the dry run with them. The command is the ingestion command with --dry-run at the end. Line by line: the file is valid, and that was checked locally, the dry run does not contact the server. It would create the project yourname-penguins, and would import one dashboard; nothing exists yet. The table physical_features, scanned recursively, finds 1 file in the folder. Last line: 8 of 8 steps, and nothing was changed. Two things to know. The dry run still needs your CLI.yaml: without one it refuses to run, although it does not contact the server. And if the pattern in the file has a typo, the dry run warns that a data collection would match no file, and still ends with Dry run complete: read the counts and the warnings, not only the last line.
-:::
-
-## [Hands-on 1:]{.acc} a first project from the command line {.wide pill="Hands-on" pill-icon="mdi-cursor-default-click-outline"}
-
-::: {.cols .hands widths="0.82fr 1.5fr"}
-::: {.stack .steps}
-::: {.card .hstep num="1" icon="mdi-file-code-outline" title="A project file"}
-**penguins-1.yaml**: one table, one season folder.
-:::
-
-::: {.card .hstep num="2" icon="mdi-check-circle" title="Dry run"}
-`--dry-run`: what each table finds. **Nothing sent.**
-:::
-
-::: {.card .hstep num="3" icon="mdi-database-import-outline" title="Ingest"}
-Your own project name, **starter.yaml** as its dashboard.
-:::
-:::
-
-```{.term .framed style="font-size:15px;line-height:1.7;padding:14px 16px;"}
-$ depictio ingest \
-    ~~--project-config-path~~ ==penguins-1.yaml== \
-    ~~--project~~ ==yourname-penguins== \
-    ~~--dashboard~~ starter.yaml ==--dry-run==
-
-$ depictio ingest \
-    ~~--project-config-path~~ penguins-1.yaml \
-    ~~--project~~ yourname-penguins \
-    ~~--dashboard~~ starter.yaml
-```
-:::
-
-::: {.message}
-Detailed steps: **link in the chat**. The penguins of Day 1, from the command line.
-:::
-
-::: notes
-[13:00] [LIVE DEMO: the dry run of episode 1 on the projector, then back to this slide] Thirteen minutes. Download penguins-workshop.zip from the lesson page, unzip it, and work inside the folder: the project files name the seasons relative to it. Open penguins-1.yaml: one workflow, one folder, one table, physical_features. First the dry run: it reads the file and the folder and shows how many files each table finds; it sends nothing. Then the same command without --dry-run, with a project name of your own, since names are unique on the server. Open the project link the CLI printed: one run, season_2007, one data collection, and the starter dashboard. The detailed instructions are in the lesson page linked in the chat.
-:::
-
-## What was [created]{.acc} {.port}
-
-::: co2
-
-![](assets/shots/day2/ep1_project.jpg){.frame .nobar label="Your project: one run, season_2007 (1), one data collection (2), and the dashboard from starter.yaml (3)"}
-
-![](assets/shots/day2/ep1_dashboard.jpg){.frame .nobar label="The dashboard Penguin field survey: Birds measured 109 (4), mean body mass, flipper length against body mass"}
-
-:::
-
-::: pts3
-
-[[1]{.n}[[One run]{.t}[season_2007, named after the folder]{.d}]{}]{.pt}
-
-[[2]{.n}[[One data collection]{.t}[physical_features: the measurements of one season]{.d}]{}]{.pt}
-
-[[3]{.n}[[The starter dashboard]{.t}[109 birds, a mean body mass of 4,125 g]{.d}]{}]{.pt}
-
-:::
-
-[Screenshots: your project after the ingestion. The CSV stayed in the folder: the CLI read it there.]{.t-cap}
-
-::: notes
-[1:00] What the command created. The project holds one run, season_2007, named after the folder; one data collection, physical_features; and the dashboard from starter.yaml, Penguin field survey, with two cards and a scatter. Birds measured reads 109, and the mean body mass 4,125 grams. Same penguins as yesterday; this time the CSV stayed in the folder and the CLI read it there.
-:::
-
-## [Hands-on 2:]{.acc} as a creator, a new season {.port .r4 pill="Hands-on" pill-icon="mdi-database-import-outline"}
-
-::: role3
-
-::: {.rcol .you}
-
-[You are]{.k}
-
-[[]{.i .i-mdi-database-import-outline}]{.av}
-
-[Creator]{.nm}
-
-[Adds tables and new runs to a project]{.rl}
-
-::: sits
-
-[Your situation]{.sk}
-
-[[]{.i .i-mdi-update}[The **2008 season** arrives, in `seasons/season_2008/`]{}]{.sit}
-
-[[]{.i .i-mdi-penguin}[A **second table** too: the census, `demographic_data.csv` — species, island, sex]{}]{.sit}
-
-:::
-
-:::
-
-::: {.rcol .want}
-
-[You want to know]{.k}
-
-[“Can the next batch arrive as a new run, and can I see what it added?”]{.q}
-
-:::
-
-::: {.rcol .will}
-
-[You will]{.k}
-
-::: s2
-
-[1]{.no}[[]{.i .i-mdi-file-code-outline}]{.si}[[Add a table and a link]{.a}[penguins.yaml, on individual_id]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[2]{.no}[[]{.i .i-mdi-sync}]{.si}[[Refresh season_2007]{.a}[with `--update-config`]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[3]{.no}[[]{.i .i-mdi-update}]{.si}[[Attach 2008]{.a}[`--attach-run`: a new run]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[4]{.no}[[]{.i .i-mdi-compare}]{.si}[[Compare]{.a}[Runs → Compare, what it added]{.w}]{.tx}
-
-:::
-
-:::
-
-:::
-
-::: notes
-[1:00] Episode 2, still the creator. Your project has one run, season 2007. The 2008 season arrives in its own folder, and you also want the census, the second CSV, linked to the measurements. You extend the project file, refresh the project, and attach 2008 as a second run. The Runs tab lists it, and Compare shows what it added.
-:::
-
-## penguins.yaml: [three additions]{.acc} {.wide .nw .pf}
-
-::: {.r-stack .pfstack}
-![](assets/diagrams/day2/project-file-step1_light.png){.frame .shot .nobar style="height:366px;width:auto;" label="penguins.yaml: the season folder as {SEASON_DIR}, two data collections and the link on individual_id"}
-
-![](assets/diagrams/day2/project-file-step2_light.png){.frame .shot .nobar .fragment fragment-index=1 style="height:366px;width:auto;" label="season_2007 refreshed with --update-config: one run, two data collections and their link"}
-
-![](assets/diagrams/day2/project-file_light.png){.frame .shot .nobar .fragment fragment-index=2 style="height:366px;width:auto;" label="penguins.yaml names the season folder with {SEASON_DIR}, two data collections and the link on individual_id; season_2007 refreshed with --update-config, then season_2008 attached with --attach-run, gives one project with two runs, and Compare on season_2008"}
-:::
-
-[Three additions: the folder as `{SEASON_DIR}`, the `demographic_data` table, a link on `individual_id`.]{.t-cap}
-
-::: {.message}
-`SEASON_DIR=seasons/season_2008` before `depictio`, on the same line, sets the folder for this one command.
-:::
-
-::: notes
-[2:00] penguins.yaml is penguins-1.yaml with three additions, all in the file on the left. The season folder becomes a variable: the file says locations, SEASON_DIR in braces, and the command sets it. SEASON_DIR goes on the same line, before depictio: it fills the folder for this command only, so one file serves every season. Then a second table, the census: demographic_data, who each bird is: species, island, sex. And a link: the two tables share individual_id, so a filter on a column only the census has, such as sex, narrows the measurements. It is the same kind of link the browser offered you yesterday when you created the project. [CLICK] First command: SEASON_DIR set to season_2007, with --update-config: the project follows the file, it gets the second table and the link, still one run. [CLICK] Second command: SEASON_DIR set to season_2008, with --attach-run: the folder becomes a second run of the same project, with Compare, and 223 rows after both.
-:::
-
-## Refresh [or new run]{.acc} {.wide .nw}
-
-::: {.dec}
-::: {.dec-top}
-```{.term .console .framed style="font-size:15px;line-height:1.6;padding:12px 18px;"}
-$ depictio ingest ~~--project-config-path~~ penguins.yaml ~~--project~~ yourname-penguins
-```
-:::
-
-[The same command, the same file. One more flag decides:]{.lab}
-
-::: {.cols}
-::: {.card icon="mdi-sync" color="p2" title="Refresh the project"}
-`--update-config`
-
-`SEASON_DIR=seasons/season_2007`
-
-The project **follows the file**: a new table, a new link. Still **one run**.
-:::
-
-[or]{.or}
-
-::: {.card icon="mdi-update" color="p4" title="Add a new run"}
-`--attach-run`
-
-`SEASON_DIR=seasons/season_2008`
-
-The folder becomes a **new run**, with a new version of each table. **Runs** and **Compare** show it.
-:::
-:::
-:::
-
-::: notes
-[1:30] One command, one flag. Both ways run ingest again on the same file, penguins.yaml, with the same project name: SEASON_DIR picks the season, and the flag decides what happens. Update-config refreshes a project that exists: its tables and links follow the file, a new table and a new link, and your dashboard stays as it is. Still one run, season_2007. Attach-run adds a folder to the existing project as one more run: the 2008 season becomes a second run, and each table gets a new version. The Runs tab lists it, and Compare shows what the ingestion changed. Compare works from the second run on: the first run created the project, so there was nothing before it to compare with.
-:::
-
-## [Hands-on 2:]{.acc} a second table, then a new season {.wide .nw pill="Hands-on" pill-icon="mdi-cursor-default-click-outline"}
-
-::: {.cols .hands widths="0.82fr 1.5fr"}
-::: {.stack .steps}
-::: {.card .hstep num="1" icon="mdi-file-code-outline" title="Three additions"}
-**penguins.yaml**: `{SEASON_DIR}`, a second table, the link.
-:::
-
-::: {.card .hstep num="2" icon="mdi-sync" title="Refresh"}
-**season_2007** again, with `--update-config`.
-:::
-
-::: {.card .hstep num="3" icon="mdi-update" title="A new run"}
-**season_2008** with `--attach-run`. Then **Runs → Compare**.
-:::
-:::
-
-```{.term .framed style="font-size:15px;line-height:1.7;padding:14px 16px;"}
-$ SEASON_DIR=seasons/season_2007 depictio ingest \
-    ~~--project-config-path~~ ==penguins.yaml== \
-    ~~--project~~ yourname-penguins \
-    ==--update-config==
-
-$ SEASON_DIR=seasons/season_2008 depictio ingest \
-    ~~--project-config-path~~ penguins.yaml \
-    ~~--project~~ yourname-penguins \
-    ==--attach-run==
-```
-:::
-
-::: {.message}
-Detailed steps: **link in the chat**. On Day 1 **Compare** stayed grey: here it works.
-:::
-
-::: notes
-[18:00] Eighteen minutes, until the break. penguins.yaml is in the same folder; a diff against penguins-1.yaml shows the three additions. First refresh season 2007: SEASON_DIR set to seasons/season_2007, and --update-config. In the browser the project now has two data collections, one link, and still one run. Then the 2008 season: SEASON_DIR set to seasons/season_2008, and --attach-run, which adds the folder as a new run. Open the project's Runs tab: two runs, season_2007 and season_2008. Yesterday, on the demo project, Compare stayed greyed out; on yours it works, because the first run created the project and this one is the second. Detailed instructions in the lesson page linked in the chat.
-:::
-
-## [Runs]{.acc} lists both seasons {.wide}
-
-::: {.cols .shotside}
-![](assets/shots/day2/ep2_runs.jpg){.frame .nobar .crop .crop-runs label="The Runs tab (1), season_2008 unfolded (2) with its new files and the rows it added, and Compare (3)"}
-
-::: {.pts3 .v}
-
-[[1]{.n}[[The Runs tab]{.t}[Each run, one per season folder]{.d}]{}]{.pt}
-
-[[2]{.n}[[season_2008]{.t}[Its two new files, and +114 rows in each table]{.d}]{}]{.pt}
-
-[[3]{.n}[[Compare]{.t}[Opens the changes of this run]{.d}]{}]{.pt}
-
-:::
-:::
-
-::: notes
-[0:45] In the browser, in your project: the Runs tab lists two runs, season_2007 and season_2008, one per season folder. Expand season_2008: its two new files, and under Produced what the ingestion wrote to each table, plus 114 rows. The Compare button on the bottom opens the changes of this run. It is greyed out on season_2007, the first run, and works from the second run on.
-:::
-
-## [Compare]{.acc} shows what 2008 added {.wide}
-
-::: {.cols .shotside}
-![](assets/shots/day2/ep2_compare.jpg){.frame .nobar .crop .crop-cmp label="The Changes panel: physical_features 109 → 223 rows (4); Split (5) draws the scatter for All, New: season_2008 and Seen before, and the card reads 223, 114 and 109"}
-
-::: {.pts3 .v}
-
-[[4]{.n}[[109 → 223 rows]{.t}[physical_features, in the Changes panel]{.d}]{}]{.pt}
-
-[[5]{.n}[[Split]{.t}[Each figure drawn for All, New: season_2008 and Seen before]{.d}]{}]{.pt}
-
-:::
-:::
-
-[The card reads 223, 114 and 109: all the birds, the new ones, the ones seen before.]{.t-cap .after-shot}
-
-::: notes
-[0:45] Compare opens the dashboard with the Changes panel: physical_features, from 109 to 223 rows. Show on the dashboard, Split: each figure is drawn three times, All, New: season_2008, and Seen before. The Birds measured card reads 223, 114 and 109, and the mean body mass 4,197, 4,267 and 4,125 grams.
-:::
-
-## [Hands-on 3:]{.acc} as a creator, a dashboard as a file {.port pill="Hands-on" pill-icon="mdi-database-import-outline"}
-
-::: role3
-
-::: {.rcol .you}
-
-[You are]{.k}
-
-[[]{.i .i-mdi-database-import-outline}]{.av}
-
-[Creator]{.nm}
-
-[Edits the dashboard as a file, in git]{.rl}
-
-::: sits
-
-[Your situation]{.sk}
-
-[[]{.i .i-mdi-view-dashboard-outline}[Your **penguins project** of episodes 1 and 2, with its dashboard **Penguin field survey**]{}]{.sit}
-
-[[]{.i .i-mdi-code-braces}[Code you change in an **editor** and keep in **git** — the dashboard should change the same way]{}]{.sit}
-
-:::
-
-:::
-
-::: {.rcol .want}
-
-[You want to know]{.k}
-
-[“Can I keep a dashboard in git and change it in my editor?”]{.q}
-
-:::
-
-::: {.rcol .will}
-
-[You will]{.k}
-
-::: s2
-
-[1]{.no}[[]{.i .i-mdi-export-variant}]{.si}[[Export]{.a}[the dashboard as dashboard.yaml]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[2]{.no}[[]{.i .i-mdi-pencil-outline}]{.si}[[Change it]{.a}[a new title, a new figure]{.w}]{.tx}
-
-:::
-
-::: s2
-
-[3]{.no}[[]{.i .i-mdi-clipboard-check-outline}]{.si}[[Validate and import]{.a}[checked, then back on the server]{.w}]{.tx}
-
-:::
-
-:::
-
-:::
-
-::: notes
-[1:00] Episode 3, still the creator, from the terminal. Your penguins project now has a dashboard, Penguin field survey. A dashboard is also a YAML file: one entry per component. Export it, and it can be reviewed, kept in git, handed to a colleague. You change it in your editor, check it with validate, and import it back.
-:::
-
-## Anatomy of [dashboard.yaml]{.acc} {.wide}
-
-::: {.cols .bigside .annot .tight widths="1.35fr 1fr"}
-```{.term .steps .framed style="font-size:12.5px;line-height:1.5;padding:10px 0;"}
--   component_type: figure [[1]]
-    workflow_tag: field_survey [[1]]
-    data_collection_tag: physical_features [[1]]
-    visu_type: scatter [[2]]
-    figure_params: [[3]]
-        x: flipper_length_mm [[3]]
-        y: body_mass_g [[3]]
-        color: species [[3]]
-    # optional: mode, title_size, …
-    tag: figure-scatter_flipper_length_mm_body_mass_g-2e4cdb [[4]]
-    index: 3acd1b0e-c5e7-4243-b1a8-794c5607ea4c [[4]]
-    layout: [[5]]
-        x: 0 [[5]]
-        y: 2 [[5]]
-        w: 8 [[5]]
-        h: 5 [[5]]
-    title: Flipper length vs body mass
-```
-
-::: {.list .side .annside .steps}
-- [1 · The component and its table]{icon=mdi-table} `component_type`, `workflow_tag`, `data_collection_tag`: the names of your project file.
-- [2 · The kind of figure]{icon=mdi-chart-scatter-plot-hexbin} `visu_type`: scatter, line, bar, box, histogram…
-- [3 · The columns]{icon=mdi-chart-line} `figure_params`: the arguments of the Plotly Express function.
-- [4 · Written on export]{icon=mdi-tag-outline} `tag` and `index`: leave them out of the block you add.
-- [5 · The layout]{icon=mdi-view-dashboard-outline} `x`, `y`, `w`, `h`: where the component sits on the grid (next slide).
-:::
-:::
-
-::: {.message}
-A new figure: copy a block and change the columns. The `title:` at the top of the file names the dashboard.
-:::
-
-::: notes
-[2:00] The exported file, dashboard.yaml, opened in your editor. At the top: the dashboard's title, and the project it belongs to. Then components, one block per component. Read one block, top to bottom. Component type, figure; the workflow and the data collection it reads, field_survey and physical_features, the names from your project file. The kind of figure, visu_type. The columns in figure_params: those are the arguments of the Plotly Express function of the same name. Two keys are written by the server on export, tag and index: leave them out of the block you add. The file also holds optional keys, such as mode and title_size, which I have folded into one comment line. The layout, x, y, w, h, is the next slide. And each component has its title, here Flipper length vs body mass. At the very top of the file sits the dashboard's own title: that is the one you change next.
-:::
-
-## The grid [and the checks]{.acc} {.wide}
-
-::: {.cols .bigside widths="0.95fr 1.05fr"}
-
-::: {.stack}
-
-::: {.mt .grid8 title="The grid: 8 columns" icon="mdi-view-dashboard-outline" hl="2,3,4,5,6"}
-| y | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| 0 | card | | | | card | | | |
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-| 4 | | | | x 0 · y 2 · w 8 · h 5 | | | | |
-| 5 | | | | | | | | |
-| 6 | | | | | | | | |
-| 7 | | | | next free row | | | | |
-:::
-
-[The scatter: full width, rows 2 to 6, under the two cards.]{.t-cap}
-
-:::
-
-```{.term .console .framed style="font-size:15px;line-height:1.55;padding:16px 20px;"}
-$ depictio dashboard validate dashboard.yaml \
-    ~~--server~~ ~/.depictio/CLI.yaml
-✓ Schema + domain OK
-✓ Server schema OK
-✓ Validation passed
-```
-
-:::
-
-::: {.message}
-`validate` does not check the columns inside `figure_params`: a typo there gives an empty figure.
-:::
-
-::: notes
-[0:45] A quick reference, not a hands-on step: two things to know before you edit, and you can come back to this slide. Two things to know before you edit. The grid: 8 columns, rows about 100 pixels high. x is the column of the left edge, y the row of the top edge, w the width in columns, h the height in rows. The scatter of the file, x 0, y 2, w 8, h 5, takes the full width from row 2 to row 6, under the two cards of row 0; the next free row is 7, which is where the new figure goes. The checks: validate reads the file twice, and each tick line is one reading. Schema plus domain, on your laptop: every component has the keys it needs, and each value is one the server accepts. Server schema, against your data: each column of a card or a filter exists in its data collection. --server with your CLI.yaml makes a problem here an error; without it, the same problem is only a warning. What validate does not check: the columns inside figure_params. Those are Plotly Express arguments, and a typo there passes validate and import, and the figure shows up empty. The quickest way to get figure_params right: build the figure in the browser, export, and copy its block.
-:::
-
-## [Hands-on 3:]{.acc} a dashboard as code {.wide pill="Hands-on" pill-icon="mdi-cursor-default-click-outline"}
-
-::: {.cols .hands .five widths="0.9fr 1.4fr"}
-::: {.stack}
-::: {.card .hstep .fragment fragment-index=1 num="1" icon="mdi-file-search-outline" title="Find the ID"}
-The end of the dashboard's address.
-:::
-
-::: {.card .hstep .fragment fragment-index=2 num="2" icon="mdi-export-variant" title="Export"}
-Into `dashboard.yaml`.
-:::
-
-::: {.card .hstep .fragment fragment-index=3 num="3" icon="mdi-pencil-outline" title="Edit"}
-Title, one figure block, a column.
-:::
-
-::: {.card .hstep .fragment fragment-index=4 num="4" icon="mdi-check-circle" title="Validate"}
-Columns checked with `--server`.
-:::
-
-::: {.card .hstep .fragment fragment-index=5 num="5" icon="mdi-database-import-outline" title="Import"}
-New title: a new dashboard. Same title: `--overwrite`.
-:::
-:::
-
-```{.term .console .steps .framed style="font-size:13.5px;line-height:1.45;padding:12px 16px;"}
-# the ID: the end of …/dashboard/<ID> in the browser [[1]]
-$ depictio dashboard export ==<ID>== ~~-o~~ dashboard.yaml [[2]]
-✓ Dashboard exported to: dashboard.yaml [[2]]
-# edit dashboard.yaml: the title, a figure block, a column [[3]]
-$ depictio dashboard validate dashboard.yaml \ [[4]]
-    ~~--server~~ ~/.depictio/CLI.yaml [[4]]
-✓ Server schema OK [[4]]
-✓ Validation passed [[4]]
-$ depictio dashboard import dashboard.yaml [[5]]
-✓ Dashboard imported successfully! [[5]]
-```
-:::
-
-::: {.message}
-Detailed steps: **link in the chat**. The export overwrites its output file without asking.
-:::
-
-::: notes
-[13:00] [LIVE DEMO: export, one edit and validate on the projector, then back to this slide] Thirteen minutes. Work in the penguins-workshop folder: the exported file lands where you run the command. First find the ID: open your penguins dashboard in the browser, the address ends with /dashboard/<ID>, copy that last part. Then export: dashboard export, the ID, -o dashboard.yaml. Name the output dashboard.yaml, not the name of your project file: the export overwrites the output without asking. Open the file: the title at the top, then components, one block per component. Change the title, to Penguins, two seasons, and add a figure by copying a block and changing the columns: bill_length_mm against flipper_length_mm, coloured by species, layout x 0, y 7. Then validate, with --server and your CLI.yaml: schema and domain on your laptop, server schema against your data. Import it: the server matches dashboards by title, so the new title makes a new dashboard; import the same file again and it is refused, challenge 3.1: --overwrite updates it in place. Challenge 3.2, the typo in a card's column, shows the difference --server makes: a warning without it, an error with it. The detailed steps are in the lesson page linked in the chat.
-:::
-
-## What you [imported]{.acc} {.wide}
-
-::: {.cols .bigside widths="1.5fr 1fr"}
-
-![](assets/shots/day2/ep3_imported.jpg){.frame .nobar style="width:100%;height:auto;" label="The imported dashboard Penguins, two seasons: its new title (1) and the new scatter, bill length against flipper length (2)"}
-
-::: {.list .side}
-- [1 · New title]{icon=mdi-tag-outline} **Penguins, two seasons**, at the top of the file you imported.
-- [2 · New figure]{icon=mdi-chart-line} Bill length against flipper length, coloured by species, on row 7.
-- [3 · The original]{icon=mdi-file-code-outline} **Penguin field survey**, unchanged, next to it: the export was a copy.
-- [4 · Matched by title]{icon=mdi-key-outline} Import the same file again: refused; `--overwrite` updates it in place.
-:::
-
-:::
-
-[Screenshots: your project after the import. *Penguin field survey*, the dashboard you exported, has not changed.]{.t-cap}
-
-::: notes
-[1:00] Open the address the CLI printed. The new dashboard, Penguins, two seasons: the new title at the top, and the new scatter under the first two components, bill length against flipper length, coloured by species. Your project now holds two dashboards: Penguins, two seasons, and Penguin field survey, the one you exported, which has not changed. Import again on the same file and the server refuses — the title exists; with --overwrite the same dashboard is updated in place, and it keeps its address.
 :::

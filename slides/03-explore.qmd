@@ -74,7 +74,7 @@
 
 ## How a filter [reaches every component]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
 
-[A made-up study: 4 samples, **control** or **treated**. Two tables share the column `sample`: that is the **link**.]{.fl-lead}
+[A made-up study: 4 samples, **control** or **treated**. A **link** matches the sample IDs of the metadata with those of another data collection: a table, a MultiQC report, images…]{.fl-lead}
 
 ::: fl7
 
@@ -115,7 +115,7 @@
 
 ::: {.c7 .cnt .fragment fragment-index=2}
 
-[[3]{.no}Linked table: their rows]{.cap}
+[[3]{.no}Linked collection: their rows]{.cap}
 
 ::: {.t7 .tc}
 [[]{.i .i-ph-table-light}counts]{.tn}
@@ -150,12 +150,12 @@
 
 ::: {.message .fragment fragment-index=4 icon="mdi-arrow-right"}
 
-[Links go **one way**: from the metadata to the other tables, never back.]{}
+[You filter the **metadata**: every **linked** collection follows.]{}
 
 :::
 
 ::: notes
-[1:00] [CLICKS: metadata, links, components, one way] The principle first, on a made-up study: four samples, two controls and two treated. The metadata sheet says which sample is which, in a column called condition; a second table, counts, holds what was measured, several rows per sample. Both have a column sample, with the same IDs: that shared column is the link. You filter: condition equals treated. [CLICK] The metadata keeps two samples, S02 and S03. [CLICK] The counts table is linked to it on the sample column, the same IDs on both sides: it keeps every row of S02 and S03, and drops the rows of the controls. [CLICK] And every component that reads those collections redraws: cards, figures, tables, MultiQC. [CLICK] The links go one way, from the metadata to the others: a selection on the counts would not narrow the metadata. Next, the same on today's run, with the real numbers.
+[1:00] [CLICKS: metadata, links, components, message] The principle first, on a made-up study: four samples, two controls and two treated. The metadata sheet says which sample is which, in a column called condition; a second data collection, counts, holds what was measured, several rows per sample. A link matches the sample IDs of the metadata with the IDs in counts; the columns could even have different names, and the linked collection could be a MultiQC report or images. Nothing is merged. You filter: condition equals treated. [CLICK] The metadata keeps two samples, S02 and S03. [CLICK] Counts is linked to the metadata: it keeps every row of S02 and S03, and drops the rows of the controls. [CLICK] And every component that reads those collections redraws: cards, figures, tables, MultiQC. [CLICK] In one sentence: you filter the metadata, and every linked collection follows. Next, the same on today's run, with the real numbers.
 :::
 
 ## [Analysis]{.acc} mode: compare your own groups {.wide .m-ana}
@@ -210,7 +210,7 @@
 
 [You want to know]{.k}
 
-[“Did the sequencing go well, and do the habitats differ?”]{.q}
+[“My samples were sequenced: what is in them?”]{.q}
 
 :::
 
@@ -226,7 +226,7 @@
 
 ::: s2
 
-[2]{.no}[![](assets/brand/multiqc.svg)]{.si .lg}[[Check the run]{.a}[MultiQC, General Statistics]{.w}]{.tx}
+[2]{.no}[![](assets/brand/multiqc.svg)]{.si .lg}[[Check the run]{.a}[MultiQC: reads per sample]{.w}]{.tx}
 
 :::
 
@@ -238,7 +238,7 @@
 
 ::: s2
 
-[4]{.no}[[]{.i .i-mdi-tag-multiple}]{.si}[[Compare your own groups]{.a}[Analysis mode]{.w}]{.tx}
+[4]{.no}[[]{.i .i-mdi-tag-multiple}]{.si}[[Optional: your own groups]{.a}[Analysis mode, if time allows]{.w}]{.tx}
 
 :::
 
@@ -247,7 +247,7 @@
 :::
 
 ::: notes
-[0:30] Episode 1, you are the reader: anyone the dashboard is shared with. A facility ran nf-core/ampliseq on twelve samples from four habitats. Quality first: did the sequencing go well? Then downstream: do the habitats differ? We open the Guide together; then on your own, you check the run in MultiQC, filter by habitat, and draw two groups of your own to compare them. Ten minutes.
+[0:30] Episode 1, you are the reader: anyone the dashboard is shared with. A facility ran nf-core/ampliseq on twelve samples from four habitats, and you simply want to know what is in them. We open the Guide together; then on your own, you check the reads per sample in MultiQC and filter by habitat. If you have time left, draw two groups of your own in Analysis mode and compare them. Ten minutes.
 :::
 
 ## [Hands-on 1:]{.acc} check, filter, compare {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -261,14 +261,14 @@ Sidebar › **Guide**, then **Show me**.
 :::
 
 ::: {.card .hstep num="2" logo="assets/brand/multiqc.svg" title="Check quality"}
-**Ctrl+K**, **General Stats**: the most trimmed sample?
+**Ctrl+K**, **General Stats**: fewest reads (**Seqs**)?
 :::
 
 ::: {.card .hstep num="3" icon="mdi-filter-variant" title="Filter"}
 **Habitat** = Soil: **Phyla** 57 → 26.
 :::
 
-::: {.card .hstep num="4" icon="mdi-tag-multiple" title="Compare your groups"}
+::: {.card .hstep num="4" icon="mdi-tag-multiple" title="Optional: your groups"}
 **Analysis**: two groups, then **Compare**.
 :::
 :::
@@ -291,7 +291,7 @@ Sidebar › **Guide**, then **Show me**.
 
 [SCREEN → app for step 1 only, everyone follows: sidebar, Guide, the Filter the data example, Show me the filter, Back to Overview. Then back to this slide while they work.]
 
-[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the cutadapt column, Trimmed bases, one sample stands out, SRR10070132, at 13.9 percent. Then the Community and Diversity tab: set Habitat to Soil and watch the Phyla card go from 57 to 26; move to another tab, the filter comes with you. Clear it. Last, open Analysis in the bottom bar, box-select a few samples on the PCoA, name them and Save group; do it twice. Turn on Compare groups in cards and open Alpha Diversity: do your groups differ? The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
+[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the column Seqs, one sample has half the reads of the others, SRR10070132, at 0.05 million against 0.08 to 0.13; its reads are also the shortest after trimming. Then the Community and Diversity tab: set Habitat to Soil and watch the Phyla card go from 57 to 26; move to another tab, the filter comes with you. Clear it. If you have time left, open Analysis in the bottom bar, box-select a few samples on the PCoA, name them and Save group; do it twice. Turn on Compare groups in cards and open Alpha Diversity: do your groups differ? The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
 :::
 
 ## Hands-on 1: [lesson and dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
@@ -301,20 +301,4 @@ Sidebar › **Guide**, then **Show me**.
 
 ::: notes
 [0:45] [LIVE DEMO] Hands-on 1 as you will have it: the steps on the left, the dashboard on the right, on its MultiQC tab. I do challenge 1.1 once on the right, then you work on your own.
-:::
-
-## What you [should have seen]{.acc} {.wide}
-
-::: {.cols .bigside widths="1.75fr 1fr"}
-![](assets/video/filter.mp4){.frame}
-
-::: {.list .side}
-- [Filter or select]{icon=mdi-filter-variant} One click
-- [Linked views]{icon=mdi-link-variant} **Every linked view** follows
-- [Next tab]{icon=mdi-view-dashboard-outline} The filter stays
-:::
-:::
-
-::: notes
-[0:30] Here's the expected result: Soil is set, the cards change, and the filter is still there on the next tab. The filter and the selection go through the links between data collections, the ones from the overview. That's why several views respond to the same click.
 :::

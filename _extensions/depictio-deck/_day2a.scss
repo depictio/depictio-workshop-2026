@@ -57,7 +57,7 @@ section .cols.hands ~ .message strong { font-weight: 800; }
 .cc.card .ct.md .i { font-size: 23px; }
 .cmds .cbody p { margin: 0; }
 .cmds .cbody code { font-size: 15px; color: var(--gray-9); font-weight: 600; }
-.cmds .card:nth-child(2) .cbody p:not(:first-child) code { color: #1C7ED6; margin-right: 4px; }
+.cmds .card:nth-child(4) .cbody p:not(:first-child) code { color: #1C7ED6; margin-right: 4px; }
 .cmds .cbody .d { font-size: 14.5px; }
 .canvas > p:has(> .after-l) { margin: 22px 0 10px; }
 .after-l { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-6); }

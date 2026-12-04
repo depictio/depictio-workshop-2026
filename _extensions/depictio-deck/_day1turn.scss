@@ -362,3 +362,46 @@ html.wso-full .ws-toggle { display: none; }
 .reveal .anat .shot .mk:nth-of-type(5), .reveal .anat .legend > .it:nth-of-type(5) { --ag: #E6779F; }
 .reveal .anat .shot .mk:nth-of-type(6), .reveal .anat .legend > .it:nth-of-type(6) { --ag: #1098AD; }
 .reveal .cols img.archfig { width: 100%; height: auto; max-height: 560px; object-fit: contain; border: 0; box-shadow: none; }
+
+/* 01/12 review: poll 1 with two questions, larger; agenda names on two lines; DocBot button tile */
+.whopoll .wq { justify-content: flex-start; }
+.whopoll .wo { font-size: 21px; padding: 4px 0; }
+.whopoll .wo .let { width: 28px; height: 28px; }
+.whopoll .wo .i { font-size: 26px; }
+.whopoll .wopts { gap: 10px; }
+.helpbar .hb img.dbb { width: 40px; height: auto; border-radius: 0; object-fit: contain; box-shadow: none; }
+
+/* 01/12 review: roles slide — episode tags centred and prominent, more air before "For example" */
+.roles4.rolechain .rc4 .who { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--gray-2); }
+.roles4.rolechain .rc4 .eps { justify-content: center; margin-top: 2px; }
+.roles4.rolechain .rc4 .ep { font-size: 15px; padding: 5px 16px; background: var(--e); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--e) 35%, transparent); }
+.roles4.rolechain .rc4 .av { width: 52px; height: 52px; }
+.roles4.rolechain .rc4 .av .i { font-size: 32px; }
+.made2 .dash .tb img.tbl { width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; }
+
+/* 01/12 review: cover wordmark, larger, with the live rose over its mark (app geometry:
+   centre .582h/.58h, radius .58h; the rose's viewBox is 640 for r = 300) */
+.brandmark { position: relative; height: 74px; width: calc(74px * 1200 / 269); margin-bottom: 14px; }
+.brandmark .wm { height: 100%; width: auto; display: block; clip-path: inset(0 0 0 25%); }
+.brandmark .wm-rose { position: absolute; width: calc(74px * 1.2373); height: calc(74px * 1.2373); left: calc(74px * -0.0367); top: calc(74px * -0.0387); overflow: visible; }
+.cover-title img.nfc-inline { height: .82em; width: auto; vertical-align: -0.08em; margin-right: .12em; }
+svg.part-rose { overflow: visible; height: 250px; }
+
+.agenda.six .pt .rl { white-space: nowrap; font-size: 11.5px; }
+.roles4.rolechain .rc4 .do { font-size: 14px; }
+.roles4.rolechain .rc4 .chg { margin-top: 4px; }
+.roles4.rolechain .rc4 .chg { margin-top: auto; }
+/* slide "figure component": caption had no room under the two cards (touched the left card) */
+.fm2 { margin-bottom: 4px; }
+.t-cap.fm2cap { display: block; margin-top: 12px; text-align: center; font-size: 14px; }
+.t-cap.fm2cap code { font-size: 13px; }
+/* two Mentimeter questions side by side on a results slide */
+.menti-live.menti-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.menti-live.menti-two iframe + iframe { border-left: 1px solid var(--gray-3, #e5e7eb); }
+.whopoll .wo img.wlg { height: 24px; width: 24px; object-fit: contain; flex: none; }
+.ho34 .hstep p { font-size: 15px; line-height: 1.35; } .ho34 .hstep code { font-size: 13px; }
+.fm2 .ui2 .row { flex-wrap: wrap; } .fm2 .ui2 .row .v { word-break: break-all; font-size: 11.5px; text-align: right; }
+.ho34 .hstep p { font-size: 14px; line-height: 1.32; } .ho34 .hstep code { font-size: 12px; }
+/* Day 2 Project Builder slide: one screenshot at a time, same frame as "What you built" */
+.pbstk { width: 100%; height: 400px; }
+.pbstk img.frame { max-width: 100%; max-height: 400px; width: auto; height: auto; object-fit: contain; }

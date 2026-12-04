@@ -170,7 +170,7 @@ local function funding(el)
     .. '<img src="assets/funding/AriseLogo300dpi.png" alt="ARISE">'
     .. '<img class="eu" src="assets/funding/eu_funded_vertical.png" alt="Funded by the European Union">'
     .. '</div></div><span class="fsep"></span><div class="fgrp"><span class="flbl">Partner</span><div class="flogos">'
-    .. '<img class="scilife" src="assets/funding/scilifelab_logo.png" alt="SciLifeLab Data Centre">'
+    .. '<img class="scilife" src="assets/funding/scilifelab_datacentre.svg" alt="SciLifeLab Data Centre">'
     .. "</div></div>" .. grant) })
 end
 
@@ -180,8 +180,14 @@ local function rose(_) return raw('<svg class="rose" id="rose-title" aria-hidden
 -- loaded when the slide opens. Without src, the div's own content is shown (a placeholder).
 local function menti(el)
   local src = take(el, "src")
+  local src2 = take(el, "src2")
   if not src or src == "" then el.classes:insert("menti-empty"); return el end
-  return raw(string.format('<div class="menti-live"><iframe data-src="%s" title="Live poll results" allowfullscreen loading="lazy"></iframe></div>', lib.esc(src)))
+  local function frame(u) return string.format('<iframe data-src="%s" title="Live poll results" allowfullscreen loading="lazy"></iframe>', lib.esc(u)) end
+  -- src2: a second question of the same poll (Mentimeter embeds one question per iframe)
+  if src2 and src2 ~= "" then
+    return raw('<div class="menti-live menti-two">' .. frame(src) .. frame(src2) .. '</div>')
+  end
+  return raw('<div class="menti-live">' .. frame(src) .. '</div>')
 end
 
 -- ::: {.docpage src="tutorials/workshop/view/#guide" title="..." part=true}
@@ -462,7 +468,7 @@ local function parts(doc)
     out:extend(cur.body)
     if cur.foot then
       out:insert(raw(string.format(
-        '<div class="dp-foot"><img class="dp" src="assets/brand/logo_hd.svg" alt="Depictio"><span class="lbl">%s</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">%d</span></span></div>',
+        '<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">%s</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">%d</span></span></div>',
         current > 0 and (list_[current].name:match("^%d") and lib.esc(list_[current].name) or (current .. " · " .. lib.esc(list_[current].name))) or "", n)))
     end
     out:insert(raw("</div>"))
@@ -486,7 +492,7 @@ local function parts(doc)
           items[#items + 1] = string.format('<span class="%s">%s%s</span>', i == current and "now" or "", lib.icon(part.icon), lib.esc(part.name))
         end
         cur = { header = block, foot = false, body = pandoc.Blocks({}), notes = pandoc.Blocks({}),
-          open = string.format('<div class="part-main"><span class="pill">%s</span><div class="t-display">%s</div><div class="ptime">%s</div><div class="roadmap">%s</div></div><img class="part-logo" src="assets/brand/logo_icon.png" alt="">',
+          open = string.format('<div class="part-main"><span class="pill">%s</span><div class="t-display">%s</div><div class="ptime">%s</div><div class="roadmap">%s</div></div><svg class="part-logo part-rose" data-rose="loading" aria-hidden="true"></svg>',
             -- "# 3. Title" is an episode of the training material: its pill says so
             (pandoc.utils.stringify(block.content):match("^(%d+)%.%s") and ("Episode " .. pandoc.utils.stringify(block.content):match("^(%d+)%.%s") .. " of the training material") or string.format("Part %d of %d", current, #list_)),
             html(block.content), lib.esc(time or ""), table.concat(items)) }

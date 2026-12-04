@@ -243,62 +243,20 @@ $ depictio ingest results/ \
 :::
 
 ::: {.list .side .steps .annside}
-- [Read in place]{icon=mdi-folder-outline} The run location: nothing is uploaded
+- [Read in place]{icon=mdi-folder-outline} The run's `s3://` folder: nothing to upload
 - [Template, checks]{icon=mdi-clipboard-check-outline} Picked from the run; what Depictio found
 - [Create]{icon=mdi-view-dashboard-outline} What was added; your own table can be linked too (bonus)
 :::
 :::
 
 ::: notes
-[2:00] In the web interface: Projects, New project. You name the project, then Add data, and you get this screen, with two halves side by side, "and / or". On the right, Read in place: you give the run location, an s3 address. Nothing is uploaded, Depictio reads it where it is. On the left, Upload, for your own files: a bonus today. Below, it offers three ways to read the folder, from flat tables to a pipeline template, and picks the best fit.
+[2:00] In the web interface: Projects, New project. You name the project, then Add data, and you get this screen, with two halves side by side, "and / or". On the right, Read in place: you give the run location, an s3 address. Nothing is uploaded from your computer: Depictio fetches the run itself and keeps its own copy of the tables it builds. On the left, Upload, for your own files: a bonus today. Below, it offers three ways to read the folder, from flat tables to a pipeline template, and picks the best fit.
 
 [CLICK 1] So that is the first item: the run location on the right, your own table on the left, one step.
 
 [CLICK 2] The template is picked from the run: nf-core/ampliseq 2.18.0, an exact match. Next shows the checks: the pipeline and its version, the engine, the tasks, 207 completed, 4 after a retry, none failed, and the collections found, with the files each one reads. Twenty-two with the default settings; twenty-three once the Group column is set to habitat, as you do in the exercise.
 
 [CLICK 3] Then Create Project. Ingestion runs in the background and takes 2 to 3 minutes here. The dialog then lists what was added: the run folder.
-:::
-
-## [MultiQC]{.acc}: several reports, one collection {.port pill="In the stable release" pill-icon="mdi-check-circle"}
-
-::: mqx
-::: mqin
-::: {.mqf .fragment fragment-index=0}
-[[]{.i .i-mdi-file-chart-outline}[run_01/multiqc_data/multiqc.parquet]{}]{.fl}
-
-[[]{.i .i-mdi-file-chart-outline}[run_02/multiqc_data/multiqc.parquet]{}]{.fl}
-
-[[]{.i .i-mdi-file-chart-outline}[run_03/multiqc_data/multiqc.parquet]{}]{.fl}
-:::
-
-::: {.mqm .fragment fragment-index=1}
-[]{.i .i-mdi-arrow-down}
-
-[[![](assets/brand/multiqc_light.svg)]{.lg}[[One MultiQC collection]{.nm}[Merged, and checked: same modules, same MultiQC version, or it says which report differs.]{.ds}]{}]{.box}
-:::
-
-::: {.mql .fragment fragment-index=2}
-[[]{.i .i-mdi-link-variant}linked on the sample name]{.lk}
-
-[[]{.i .i-mdi-table}[input/Metadata_full.tsv]{}[habitat, date, site…]{.d}]{.box .meta}
-:::
-:::
-
-::: {.mqout .fragment fragment-index=3}
-![](assets/shots/app_multiqc.jpg){.frame .nobar label="The MultiQC tab: General Statistics, with the Habitat filter of the sample sheet on the left"}
-
-[Filter on **Habitat**: the MultiQC plots keep only those samples.]{.cap2}
-:::
-:::
-
-::: notes
-[1:30] One more thing about MultiQC, because every nf-core pipeline writes it. Recent MultiQC versions also save the data as a parquet file, and that is what Depictio reads, not the HTML report.
-
-[CLICK 1] A MultiQC collection can hold several reports, for example one per sequencing run or batch. Depictio merges them into one collection, and checks that they match: same modules, same MultiQC version. If one report differs, it tells you which one, instead of drawing half-empty plots.
-
-[CLICK 2] Link it to the sample sheet on the sample name, and the metadata reaches the MultiQC data.
-
-[CLICK 3] So on the MultiQC tab, the Habitat filter from the sheet narrows the General Statistics and every MultiQC plot. Your run today has one report; with several runs, the same template builds one collection from all of them.
 :::
 
 ## [Hands-on 3:]{.acc} create a project from an nf-core run {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -312,7 +270,7 @@ $ depictio ingest results/ \
 :::
 
 ::: {.card .hstep num="2" icon="mdi-folder-outline" title="Point at the run"}
-Under **Read in place**, paste the **run location**. **More pipeline settings**: **Group column** `habitat`. **Next**.
+Under **Read in place**, paste the run's **`s3://` address** (in the lesson). **More pipeline settings**: **Group column** `habitat`. **Next**.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-clipboard-check-outline" title="Check, create, open"}
@@ -365,13 +323,13 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 [[└─]{.g}[]{.i .i-mdi-folder-outline}qiime2/]{.f}
 :::
 
-[[]{.i .i-mdi-folder-play-outline}Read in place: nothing is copied]{.cap}
+[[]{.i .i-mdi-folder-play-outline}Read in place: the run stays in its bucket]{.cap}
 :::
 
 []{.i .i-mdi-chevron-right .ar2 .fragment fragment-index=1}
 
 ::: {.m2 .dp .fragment fragment-index=1}
-[![](assets/brand/logo_icon.png)[Depictio]{.nm}]{.hd}
+[![](assets/brand/rose.svg)[Depictio]{.nm}]{.hd}
 
 [Recognises]{.k}
 
@@ -380,6 +338,10 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 [Applies its template]{.k}
 
 [[]{.i .i-mdi-file-code-outline}template.yaml]{.v .mono}
+
+[Stores what it reads]{.k}
+
+[[]{.i .i-mdi-database-arrow-down-outline}tables and MultiQC data, in its S3]{.v}
 :::
 
 []{.i .i-mdi-chevron-right .ar2 .fragment fragment-index=2}
@@ -397,13 +359,13 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 ::: {.m2 .dash .fragment fragment-index=3}
 [[]{.i .i-mdi-view-dashboard}[Dashboard · 7 tabs]{.nm}]{.hd}
 
-[[]{.i .i-mdi-compass-outline}Overview]{.tb}
-[[]{.i .i-mdi-chart-box-outline}MultiQC]{.tb}
-[[]{.i .i-mdi-chart-line}Alpha Diversity]{.tb}
-[[]{.i .i-mdi-scatter-plot-outline}Ordination & Clustering]{.tb}
-[[]{.i .i-mdi-chart-bar-stacked}Community & Diversity]{.tb}
-[[]{.i .i-mdi-swap-vertical}Differential Abundance]{.tb}
-[[]{.i .i-mdi-graph-outline}Phylogeny]{.tb}
+[[]{.i .i-mdi-compass-outline style="color:var(--dp-violet);"}Overview]{.tb}
+[![](assets/brand/multiqc.svg){.tbl}MultiQC]{.tb}
+[[]{.i .i-mdi-chart-bell-curve style="color:#ae3ec9;"}Alpha Diversity]{.tb}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin style="color:#d6336c;"}Ordination & Clustering]{.tb}
+[[]{.i .i-mdi-bacteria-outline style="color:#0ca678;"}Community & Diversity]{.tb}
+[[]{.i .i-mdi-chart-scatter-plot style="color:#e03131;"}Differential Abundance]{.tb}
+[[]{.i .i-mdi-family-tree style="color:#74b816;"}Phylogeny]{.tb}
 :::
 
 :::
@@ -414,5 +376,5 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 :::
 
 ::: notes
-[1:00] What you have just made, one click at a time. Depictio read the run folder where it is: nothing was copied. It recognised nf-core/ampliseq 2.18.0 and applied its template. Out came twenty-three data collections, one per kind of output, most of them tables and one MultiQC, and nineteen links, written in the template. Last, a dashboard of seven tabs, the one you read this morning, now yours. The project is under your own name, and private until you share it.
+[1:00] What you have just made, one click at a time. Depictio read the run folder where it is: the run stays in its bucket, but what Depictio reads from it, the tables and the MultiQC data, it stores in its own S3, as Delta tables and Parquet. It recognised nf-core/ampliseq 2.18.0 and applied its template. Out came twenty-three data collections, one per kind of output, most of them tables and one MultiQC, and nineteen links, written in the template. Last, a dashboard of seven tabs, the one you read this morning, now yours. The project is under your own name, and private until you share it.
 :::

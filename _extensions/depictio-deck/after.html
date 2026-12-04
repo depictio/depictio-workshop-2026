@@ -144,7 +144,7 @@
 (function () {
   const svg = document.getElementById('rose-title');
   if (!svg || !window.DepictioRose) return;
-  const cfg = { variant: 'fan', speed: 1.2, hold: 1.2, zeta: .35, disc: .7 };
+  const cfg = { variant: 'loading', speed: .8, hold: 1.6, zeta: .45, disc: .7 };
   const wedges = DepictioRose.build(svg, 'rt');
   const go = () => DepictioRose.play(wedges, cfg.variant, cfg);
   (function wait() {
@@ -383,5 +383,25 @@
     window.addEventListener('resize', function () { requestAnimationFrame(place); });
     place();
   })();
+})();
+</script>
+<script>
+/* Current Depictio rose, animated: part slides and the cover wordmark (svg[data-rose]).
+   Played when their slide comes in; geometry and colours from assets/js/rose.js. */
+(function () {
+  function init() {
+    if (!(window.Reveal && Reveal.on && window.DepictioRose)) return setTimeout(init, 120);
+    var all = Array.prototype.slice.call(document.querySelectorAll('svg[data-rose]'));
+    all.forEach(function (svg, k) { svg._w = DepictioRose.build(svg, 'dr' + k); });
+    function playIn(slide) {
+      if (!slide) return;
+      slide.querySelectorAll('svg[data-rose]').forEach(function (svg) {
+        DepictioRose.play(svg._w, svg.getAttribute('data-rose') || 'loading', { speed: .8, hold: 1.6, zeta: .45, disc: .7 });
+      });
+    }
+    Reveal.on('slidechanged', function (e) { playIn(e.currentSlide); });
+    playIn(Reveal.getCurrentSlide());
+  }
+  init();
 })();
 </script>

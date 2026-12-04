@@ -109,14 +109,16 @@
 :::
 
 ::: {.title-col}
-![](assets/brand/logo_hd.svg){.brand}
+```{=html}
+<div class="brandmark"><img class="wm" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><svg class="wm-rose" data-rose="loading" aria-hidden="true"></svg></div>
+```
 
 ::: {.cover-eyebrow}
 Hands-on workshop · Day 1 of 2
 :::
 
 ::: {.cover-title}
-From an nf-core results folder to [your own dashboard]{.acc}
+From an ![](assets/brand/nf-core_icon.svg){.nfc-inline} nf-core results folder to [your own dashboard]{.acc}
 :::
 
 ::: {.cover-meta}
@@ -171,20 +173,18 @@ From an nf-core results folder to [your own dashboard]{.acc}
 ::: whopoll
 
 ::: wq
-[[1]{.n}Your position]{.qh}
+[[1]{.n}Your role]{.qh}
 
 ::: wopts
-[[A]{.let}[]{.i .i-ph-student-light}PhD student]{.wo}
+[[A]{.let}[]{.i .i-ph-student-bold}PhD student or postdoc]{.wo}
 
-[[B]{.let}[]{.i .i-ph-flask-light}Postdoc]{.wo}
+[[B]{.let}[]{.i .i-ph-terminal-window-bold}Bioinformatician, staff scientist]{.wo}
 
-[[C]{.let}[]{.i .i-ph-terminal-window-light}Staff scientist, bioinformatician]{.wo}
+[[C]{.let}[]{.i .i-ph-buildings-bold}Core facility, platform]{.wo}
 
-[[D]{.let}[]{.i .i-ph-buildings-light}Core facility, platform]{.wo}
+[[D]{.let}[]{.i .i-ph-chalkboard-teacher-bold}Group leader, PI]{.wo}
 
-[[E]{.let}[]{.i .i-ph-chalkboard-teacher-light}Group leader, PI]{.wo}
-
-[[F]{.let}[]{.i .i-mdi-account-question-outline}Other: tell us in the chat]{.wo}
+[[E]{.let}[]{.i .i-mdi-account-question-outline}Other]{.wo}
 :::
 :::
 
@@ -194,16 +194,10 @@ From an nf-core results folder to [your own dashboard]{.acc}
 ::: wopts
 [[A]{.let}[]{.i .i-mdi-map-marker-outline}EMBL Heidelberg]{.wo}
 
-[[B]{.let}[]{.i .i-mdi-map-marker-outline}EMBL Barcelona, Grenoble, Hamburg or Rome]{.wo}
+[[B]{.let}[]{.i .i-mdi-map-marker-outline}Another EMBL site]{.wo}
 
-[[C]{.let}[]{.i .i-mdi-map-marker-outline}EMBL-EBI, Hinxton]{.wo}
-
-[[D]{.let}[]{.i .i-ph-globe-light}Outside EMBL]{.wo}
+[[C]{.let}[]{.i .i-ph-globe-bold}Outside EMBL]{.wo}
 :::
-
-[[3]{.n}Your lab or team]{.qh}
-
-[[]{.i .i-ph-chat-circle-text-light}Type your lab, team or facility: the answers make a word cloud]{.wfree}
 :::
 
 :::
@@ -213,12 +207,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 :::
 
 ::: notes
-[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 3 questions: 1 Position, multiple choice A to F; 2 Where you work, multiple choice A to D; 3 Your lab or team, word cloud.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Your position, where you work, your lab in a few words. Thirty seconds. The results come on the next slide.
+[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 2 questions, both multiple choice, one answer: 1 Your role, A to E; 2 Where you work, A to C. In Mentimeter, Settings: Audience pace, so people answer both without waiting for you.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Two questions: your role, and where you work. Thirty seconds. The results come on the next slide.
 :::
 
 ## Poll 1: [who is in the room]{.acc} {.port .acc-why pill="Poll 1 · live results" pill-icon="mdi-chart-box-outline"}
 
-::: {.menti src=""}
+::: {.menti src="" src2=""}
 []{.i .i-mdi-chart-box-outline}
 
 [**Live results of poll 1**]{}
@@ -227,7 +221,7 @@ From an nf-core results folder to [your own dashboard]{.acc}
 :::
 
 ::: notes
-[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common positions and sites, and a few labs from the word cloud]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
+[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common roles and sites]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
 :::
 
 # Welcome {short="Welcome" icon="mdi-home-outline"}
@@ -242,13 +236,13 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 ::: {.pt style="--c:#7A5DC7;"}
 
-[![](assets/brand/logo_icon.png)]{.av .lg}
+[![](assets/brand/rose.svg)]{.av .lg}
 
 [Welcome, the idea]{.nm}
 
 [10:00]{.rl}
 
-[Sign in, intro · 20 min]{.ho}
+[20 min]{.ho}
 
 :::
 
@@ -256,11 +250,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 [1]{.av .num}
 
-[Read a shared dashboard]{.nm}
+[Read a shared\
+dashboard]{.nm}
 
 [10:20 · Reader]{.rl}
 
-[Hands-on 1 · 10 min]{.ho}
+[Hands-on 10 min]{.ho}
 
 :::
 
@@ -268,11 +263,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 [2]{.av .num}
 
-[Copy and edit a dashboard]{.nm}
+[Copy and edit\
+a dashboard]{.nm}
 
 [10:40 · Designer]{.rl}
 
-[Hands-on 2 · 10 min]{.ho}
+[Hands-on 10 min]{.ho}
 
 :::
 
@@ -280,11 +276,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 [3]{.av .num}
 
-[A project from an nf‑core run]{.nm}
+[Create from\
+a pipeline run]{.nm}
 
 [11:10 · Creator]{.rl}
 
-[Hands-on 3 · 10 min]{.ho}
+[Hands-on 10 min]{.ho}
 
 :::
 
@@ -292,11 +289,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 [[]{.i .i-mdi-monitor-dashboard}]{.av}
 
-[Showcases: your pipeline]{.nm}
+[Showcases:\
+your pipeline]{.nm}
 
 [11:30]{.rl}
 
-[Hands-on · 5 min]{.ho}
+[Hands-on 5 min]{.ho}
 
 :::
 
@@ -304,11 +302,12 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 [[]{.i .i-mdi-message-question-outline}]{.av}
 
-[Wrap-up, questions]{.nm}
+[Wrap-up,\
+questions]{.nm}
 
 [11:40]{.rl}
 
-[5 + 15 min, until 12:00]{.ho}
+[Until 12:00]{.ho}
 
 :::
 
@@ -316,15 +315,11 @@ From an nf-core results folder to [your own dashboard]{.acc}
 
 ::: helpbar
 
-[[]{.i .i-mdi-message-question-outline}[[Questions]{.k}[in the Zoom chat]{.s}]{.tx}]{.hb}
-
-[![](assets/people/tabaro.jpg)[[Francesco]{.k}[helps online]{.s}]{.tx}]{.hb}
+[![](assets/people/tabaro.jpg)[[Questions]{.k}[Zoom chat · Francesco helps]{.s}]{.tx}]{.hb}
 
 [[]{.i .i-mdi-coffee-outline}[[Break]{.k}[11:00 · 10 min]{.s}]{.tx}]{.hb}
 
-[[]{.i .i-mdi-school-outline}[[Step by step]{.k}[Learn › Hands-on courses]{.s}]{.tx}]{.hb}
-
-[[]{.i .i-mdi-robot-outline}[[DocBot, the docs assistant]{.k}[Button on every lesson page]{.s}]{.tx}]{.hb}
+[![](assets/img/docbot_button.png){.dbb}[[DocBot]{.k}[This button, bottom right of every lesson page]{.s}]{.tx}]{.hb}
 
 :::
 
@@ -358,12 +353,12 @@ Your **personal account**, then **choose your own password**.
 :::
 
 ::: {.card .big num="3" icon="mdi-message-question-outline" color="p4" title="Stuck?"}
-Write in the **chat**: Francesco helps, or sends the **backup** link.
+Write in the **chat**: Francesco helps.
 
 ::: mock
 [[]{.i .i-mdi-message-question-outline}I get an error]{.bub .me}
 
-[[]{.i .i-mdi-web}[Backup: GitHub Codespace](){.lnk}]{.bub}
+[Francesco: let's look, which page?]{.bub}
 :::
 :::
 :::
@@ -373,7 +368,7 @@ Everything runs **in your browser**. There is nothing to install.
 :::
 
 ::: notes
-[1:00] First, open your Depictio session. The link to the workshop server is in the Zoom chat. Sign in with the personal account we e-mailed you about a week ago: it can create projects, and you will need that after the break. The first sign-in asks you to choose your own password. Leave the tab open while I introduce Depictio. If you cannot get in, write in the chat: Francesco will help you, or give you the link to the backup environment, which runs in GitHub Codespaces and needs a GitHub account.
+[1:00] First, open your Depictio session. The link to the workshop server is in the Zoom chat. Sign in with the personal account we e-mailed you about a week ago: it can create projects, and you will need that after the break. The first sign-in asks you to choose your own password. Leave the tab open while I introduce Depictio. If you cannot get in, write in the chat: Francesco will help you.
 :::
 
 ## Is your environment [ready?]{.acc}
@@ -398,14 +393,16 @@ Keep the tab open.]{.ds}
 [Not yet]{.nm}
 
 [Still loading, or an error:\
-write in the **chat**.]{.ds}
+write in the **chat**.\
+Server down? Francesco sends\
+the **backup**: a GitHub Codespace.]{.ds}
 
 :::
 
 :::
 
 ::: notes
-[0:30] If your tab shows the Depictio dashboards page, you're ready. If it's still loading, or you got an error, tell us in the chat now. We have a fifteen-minute introduction ahead, so there is time to sort this out in the background.
+[0:30] If your tab shows the Depictio dashboards page, you're ready. If it's still loading, or you got an error, tell us in the chat now. If the server itself is down, Francesco sends the backup: the same Depictio in a GitHub Codespace, which needs a GitHub account. We have a fifteen-minute introduction ahead, so there is time to sort this out in the background.
 :::
 
 ## Stuck? [Ask DocBot]{.acc} {.wide pill="Help" pill-icon="mdi-robot-outline"}
@@ -414,7 +411,7 @@ write in the **chat**.]{.ds}
 ![](assets/shots/v124/docbot.jpg){.frame height=360}
 
 ::: {.list .side}
-- [On every lesson page]{icon=mdi-school-outline} The round button, bottom right
+- [On every lesson page]{icon=mdi-school-outline} The round button with the rose, bottom right
 - [Ask in your words]{icon=mdi-message-text-outline} "Where is General Stats in the MultiQC tab?"
 - [It reads the docs]{icon=mdi-book-open-variant} Answers from the Depictio documentation
 - [Still stuck?]{icon=mdi-message-question-outline} The Zoom chat: Francesco helps
