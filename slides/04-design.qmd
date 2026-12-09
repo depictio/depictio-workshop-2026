@@ -119,7 +119,7 @@ fig = px.pie(df_modified, names="Phylum",
 
 :::
 
-[`df` is the data collection, filtered. Plotly Express, graph_objects, pandas, polars, numpy; no imports, no files: a sandbox.]{.t-cap .fm2cap}
+[`df` is the data collection, filtered. Plotly, pandas, polars, numpy; the code runs restricted, on the server.]{.t-cap .fm2cap}
 
 ::: notes
 [1:30] A figure can be made two ways. In UI Mode you pick the data collection, the type and the columns, with a live preview: that is what everyone does in the exercise.
@@ -128,7 +128,7 @@ fig = px.pie(df_modified, names="Phylum",
 
 [CLICK 2] And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters.
 
-[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; no imports and no file access, the code runs in a sandbox. Code Mode runs only for editors of the project, and a server can switch it off: today you are viewers of the project, so you can read the code of your figure but not run it.
+[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; the code is restricted and runs on the server. Code Mode runs only for editors of the project, and a server can switch it off: today you are viewers of the project, so you can read the code of your figure but not run it.
 :::
 
 ## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}

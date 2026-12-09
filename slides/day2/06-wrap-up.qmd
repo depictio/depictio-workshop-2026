@@ -12,12 +12,10 @@
 [[]{.i .i-mdi-folder-multiple-outline}]{.ct .md}[[Episode 1]{.who style="display:block;"}[No template]{.nm style="display:block;"}]{}
 :::
 
-::: {.shotph}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: your dashboard on viralrecon-runs]{.tx}
-:::
+![](assets/shots/day2/pb4_7_dashboard_main.jpg){.frame .nobar label="The dashboard on viralrecon-runs, filtered on one site"}
 
 ::: pts
-[Three runs, four collections]{}[Three links from the samplesheet]{}[A project file, then ingest]{}[A dashboard, five components]{}
+[Three runs, four collections]{}[Three links from the samplesheet]{}[A project file, then ingest]{}[A dashboard, seven components]{}
 :::
 :::
 
@@ -48,7 +46,7 @@
 :::
 
 ::: notes
-[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of five components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component's history, the project shared with your neighbour, and one HTML file that opens without a server.
+[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of seven components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component's history, the project shared with your neighbour, and one HTML file that opens without a server.
 :::
 
 ## Browser or [command line?]{.acc} {.wide}
@@ -71,7 +69,7 @@
 :::
 
 ::: {.r .cli}
-[[]{.i .i-mdi-update}]{.ic}[A **new run** every week]{.s}[`depictio watch`, or from Nextflow]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+[[]{.i .i-mdi-update}]{.ic}[A **new run** every week]{.s}[From **Nextflow**, when a run ends]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
 :::
 
 ::: {.r .cli}
@@ -155,14 +153,6 @@ $ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
 ## Going [further]{.acc} {.wide}
 
 ::: gfr
-::: {.r .p2}
-[[]{.i .i-mdi-share-variant-outline}]{.ic}[[Share a template]{.t}[Project and dashboards, packed]{.d}]{.s}[[$]{.pr}`depictio template export <ID> -t mylab/viralrecon/1`]{.cmd}
-:::
-
-::: {.r .p3}
-[[]{.i .i-mdi-history}]{.ic}[[A folder that changes]{.t}[Ingests again when results land]{.d}]{.s}[[$]{.pr}`depictio watch`]{.cmd}
-:::
-
 ::: {.r .nf}
 [[]{.i .i-simple-icons-nextflow}]{.ic}[[From Nextflow]{.t}[Sends the results when the run ends]{.d}]{.s}[[$]{.pr}`nextflow run … -c $(depictio config nextflow)`]{.cmd}
 :::
@@ -181,7 +171,7 @@ Details and options: the lesson's **Going further**.
 :::
 
 ::: notes
-[1:00] Five directions after the workshop, all in the lesson's Going further; read the details there, I only name them. Template export packs your project file and its dashboards, so a colleague can run them on their own folder with `--template`. Watch runs ingest on a loop on a folder where new results land: `--once` makes one pass, `--interval` sets the seconds between two checks. The Nextflow trigger: a configuration snippet the CLI prints, given to nextflow run with -c, that ingests the output folder when the pipeline finishes successfully; `--depictio_project` names the project, and config nextflow `--install` adds the snippet to every run on the machine. And local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. And when there is no template, compose: depictio ingest viralrecon/ `--compose` `--project` yourname-composed `--dry-run` builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest. One caveat, as the lesson page says: watch and the Nextflow trigger are described from their help; they were not run during the workshop rehearsal.
+[1:00] Three directions after the workshop, all in the lesson's Going further; read the details there, I only name them. The Nextflow trigger: a command you add to a run so that the output folder is ingested when the pipeline finishes. Local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. And when there is no template, compose: depictio ingest viralrecon/ `--compose` `--project` yourname-composed `--dry-run` builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest.
 :::
 
 ## Next [steps]{.acc}

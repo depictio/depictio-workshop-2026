@@ -405,3 +405,9 @@ svg.part-rose { overflow: visible; height: 250px; }
 /* Day 2 Project Builder slide: one screenshot at a time, same frame as "What you built" */
 .pbstk { width: 100%; height: 400px; }
 .pbstk img.frame { max-width: 100%; max-height: 400px; width: auto; height: auto; object-fit: contain; }
+
+/* Figure component slide (08 Dec): readable UI preview, space before the caption */
+.fm2 { grid-template-columns: 318px 1fr; height: 366px; margin-bottom: 0; }
+.fm2 div.sourceCode pre code { font-size: 11px !important; }
+.fm2 .ui2 img.res { flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: contain; margin-top: 6px; background: #fff; }
+.t-cap.fm2cap { margin-top: 30px; font-size: 13.5px; }

@@ -56,7 +56,7 @@
 
 ::: s2
 
-[3]{.no}[[]{.i .i-mdi-view-dashboard-outline}]{.si}[[Ingest, then a dashboard]{.a}[five components]{.w}]{.tx}
+[3]{.no}[[]{.i .i-mdi-view-dashboard-outline}]{.si}[[Ingest, then a dashboard]{.a}[seven components]{.w}]{.tx}
 
 :::
 
@@ -74,37 +74,29 @@
 
 ::: {.r-stack .pbstk}
 
-::: {.fragment .fade-out fragment-index=2}
-::: {.shotph}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: the Project Builder, three runs and the workflow (viralrecon, Nextflow, its repository)]{.tx}
+::: {.fragment .fade-out fragment-index=1}
+![](assets/shots/day2/pb4_1_workflow.jpg){.frame .nobar label="Project Builder, step Workflow: viralrecon, Nextflow, Sequencing runs, 3 runs taken in, the repository"}
 :::
+
+::: {.fragment .fade-in-then-out fragment-index=1}
+![](assets/shots/day2/pb4_2_collections.jpg){.frame .nobar label="Step Data collections: multiqc, nextclade, variants and samplesheet"}
 :::
 
 ::: {.fragment .fade-in-then-out fragment-index=2}
-::: {.shotph}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: Add all as collections: multiqc, variants, nextclade, samplesheet]{.tx}
-:::
+![](assets/shots/day2/pb4_3_links.jpg){.frame .nobar label="Step Review and create: three links from samplesheet.sample"}
 :::
 
-::: {.fragment .fade-in-then-out fragment-index=3}
-::: {.shotph}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: three links from samplesheet.sample]{.tx}
-:::
-:::
-
-::: {.fragment fragment-index=4}
-::: {.shotph}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: Write project file, viralrecon-runs/project.yaml]{.tx}
-:::
+::: {.fragment fragment-index=3}
+![](assets/shots/day2/pb4_4_written.jpg){.frame .nobar label="4 of 4 collections ready, project file written, the ingest command"}
 :::
 
 :::
 
 ::: {.list .side}
-- [1 · Runs, workflow]{icon=mdi-folder-multiple-outline} The three folders are **Sequencing runs**; you name the workflow: **viralrecon**, **Nextflow**, its repository.
-- [2 · Collections]{icon=mdi-table} **Add all as collections**: **multiqc**, **variants**, **nextclade** (`{sample}` from the file name), and the samplesheet as one file (**Metadata**).
-- [3 · Links]{icon=mdi-link-variant} Three links, from **`samplesheet.sample`** to the other three.
-- [4 · Project file]{icon=mdi-file-code-outline} **Write project file**: `viralrecon-runs/project.yaml`.
+- [1 · Workflow]{icon=mdi-folder-multiple-outline} **Sequencing runs**: 3 runs taken in. Name **viralrecon**, **Nextflow**, its repository.
+- [2 · Collections]{icon=mdi-table} **Add all as collections**, rename `variants_long_table` **variants**; add **samplesheet.csv**.
+- [3 · Links]{icon=mdi-link-variant} Click the **three suggested links**, all from **`samplesheet.sample`**.
+- [4 · Project file]{icon=mdi-file-code-outline} **Preview the ingestion**, then **Write project file**.
 :::
 
 :::
@@ -112,17 +104,17 @@
 [The builder opens in a browser tab of the hub. The screen changes with each click.]{.t-cap}
 
 ::: notes
-[5:00] [LIVE DEMO: in the VS Code terminal of the hub, depictio project-builder viralrecon-runs; the builder opens in a browser tab. The four screens here are placeholders until the screenshots exist.]
+[5:00] [LIVE DEMO: in the VS Code terminal of the hub, depictio project-builder viralrecon-runs; the builder opens in a browser tab. The four screens here are the backup.]
 
-The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet.
+The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet. First, a project name of your own.
 
-[CLICK 1] The builder reads the folders. Structure: Sequencing runs: run_2026-11-03, -10 and -17 are three runs, one per week. Then you describe the workflow: viralrecon, run with Nextflow, and its repository address, so that the project says where the results come from. The 44 nextclade files, 16, 13 and 15 per run, are the samples that did not fail.
+Step Workflow: the structure is Sequencing runs: run_2026-11-03, -10 and -17 are three runs, one per week. Then you describe the workflow: viralrecon, run with Nextflow (the builder proposes main and Python), and its repository address, so that the project says where the results come from. Fetch fills in the description and the logo, but also takes the repository's name and latest version: set the name back to viralrecon and empty the version.
 
-[CLICK 2] Add all as collections: the builder proposes one collection per kind of file, multiqc, variants and nextclade. For nextclade, the sample name comes from the file name: the pattern ends with {sample}.csv, so each file brings its own sample. The samplesheet is one file at the root, and it is the Metadata: one row per sample, the site, the date, the Ct value. A data collection is not necessarily a table: the MultiQC one holds the three reports. The Nextclade collection reads 44 files, one per sample: four samples failed in the test and have none.
+[CLICK 1] Step Data collections. Add all as collections: the builder proposes one collection per kind of file: multiqc, nextclade and variants_long_table, which I rename variants with the pencil. For nextclade the sample name comes from the file name, so each file brings its own sample. Then the samplesheet, one file at the root: the builder types it as Metadata, one row per sample, with the site, the collection date and the Ct value. A data collection is not necessarily a table: the MultiQC one holds the three reports. Nextclade reads 44 files: four samples failed in the test and have none.
 
-[CLICK 3] Links: Depictio must know that SAMPLE_01 in the samplesheet is the same sample as in the MultiQC report, in the variants and in the nextclade results. Three links, all from samplesheet.sample. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections.
+[CLICK 2] Step Review and create. The builder suggests three links from samplesheet.sample: click each. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections. The counts under a link are a first check: nextclade shows 20 of 48 here because the builder reads only a sample of its 44 files; after the ingestion all 44 match.
 
-[CLICK 4] Write project file: viralrecon-runs/project.yaml, in the folder. That file is the result of episode 1.
+[CLICK 3] Preview the ingestion: 4 of 4 collections ready. Write project file: viralrecon-runs/project.yaml, in the folder. That file is the result of episode 1.
 :::
 
 ## [Hands-on 1:]{.acc} viralrecon-runs in the Project Builder {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -132,19 +124,19 @@ The command is depictio project-builder, then the folder. It opens the Project B
 ::: {.cols .hands widths="1fr 1.05fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-folder-outline" title="The data"}
-**viralrecon-runs.zip** from the lesson page: drag it onto the VS Code **Explorer**, then `unzip` it.
+**viralrecon-runs.zip**: the `curl` line of the lesson page, then `unzip`.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-folder-search-outline" title="Open the builder"}
-The command on the right. Runs, workflow, **Add all as collections**, three links.
+A **project name of your own**, the workflow, **Add all as collections**, the sample sheet, three links.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-file-code-outline" title="Project file"}
-**Write project file**, with a **project name of your own**. Then **ingest**.
+**Preview the ingestion**, **Write project file**. Then **ingest**.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-view-dashboard-outline" title="A dashboard"}
-A **filter on site**, a **card**, the **nextclade** table, the **variants** figure, **MultiQC**.
+Two **filters** (site, Ct), two **cards**, the full-width **nextclade** table, the **variants** figure, **MultiQC**.
 :::
 :::
 
@@ -171,7 +163,7 @@ $ depictio ingest \
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]
 
-[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip from the lesson page, 6 megabytes, drag it onto the Explorer of VS Code and unzip it in your workshop folder. Then depictio project-builder viralrecon-runs: the builder opens in a browser tab of the hub. Runs first, then the workflow, Add all as collections, the three links from the samplesheet; check the preview; Write project file, with a project name of your own: names are unique on the server, and Depictio refuses one that exists. Back in the terminal, depictio ingest with `--project-config-path` and the path of the project file. Then open the project in the browser and create a dashboard: a filter on the site, a card, the nextclade table, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.
+[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the builder opens in a browser tab of the hub. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with `--project-config-path` and the path of the project file. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.
 :::
 
 ## Hands-on 1: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
@@ -187,20 +179,18 @@ $ depictio ingest \
 
 ::: {.cols .bigside widths="1.5fr 1fr"}
 
-::: {.shotph .tall}
-[[]{.i .i-mdi-image-area}]{.ico}[screenshot: your dashboard: a filter on site, a card, the nextclade table, the variants figure, MultiQC]{.tx}
-:::
+![](assets/shots/day2/pb4_6_dashboard.jpg){.frame .nobar style="width:100%;height:auto;" label="The dashboard Viralrecon runs, filtered on the site Grenoble: the card reads 18, the table 17 samples, the variants figure and the MultiQC plot follow"}
 
 ::: {.list .side}
 - [1 · A project file]{icon=mdi-file-code-outline} Written by the builder: three runs, four collections, three links. In **`viralrecon-runs/project.yaml`**.
 - [2 · One command]{icon=mdi-console} **`depictio ingest`** reads that file: the project is on the server, the files stayed in the folder.
-- [3 · A dashboard]{icon=mdi-view-dashboard-outline} **Five components**: pick a site in the filter, and the others follow the links.
+- [3 · A dashboard]{icon=mdi-view-dashboard-outline} **Seven components**: pick a site in the filter, and the others follow the links.
 :::
 
 :::
 
 ::: notes
-[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard of five components: a filter on the site, a card, the nextclade table, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. [Screenshot to come.]
+[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard of seven components: two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.
 :::
 
 ## A project file [or a template?]{.acc} {.wide}

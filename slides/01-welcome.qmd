@@ -168,62 +168,6 @@ From an ![](assets/brand/nf-core_icon.svg){.nfc-inline} nf-core results folder t
 [0:20] I'm Thomas, from the EMBL Data Science Centre in Heidelberg. I develop Depictio, and I run the demos. Francesco, from the same team at EMBL Rome, helps me and answers your questions in the chat while I talk.
 :::
 
-## And [who are you?]{.acc} {.port .acc-why pill="Poll 1 · Mentimeter" pill-icon="mdi-message-question-outline"}
-
-::: whopoll
-
-::: wq
-[[1]{.n}Your role]{.qh}
-
-::: wopts
-[[A]{.let}[]{.i .i-ph-student-bold}PhD student or postdoc]{.wo}
-
-[[B]{.let}[]{.i .i-ph-terminal-window-bold}Bioinformatician, staff scientist]{.wo}
-
-[[C]{.let}[]{.i .i-ph-buildings-bold}Core facility, platform]{.wo}
-
-[[D]{.let}[]{.i .i-ph-chalkboard-teacher-bold}Group leader, PI]{.wo}
-
-[[E]{.let}[]{.i .i-mdi-account-question-outline}Other]{.wo}
-:::
-:::
-
-::: wq
-[[2]{.n}Where you work]{.qh}
-
-::: wopts
-[[A]{.let}[]{.i .i-mdi-map-marker-outline}EMBL Heidelberg]{.wo}
-
-[[B]{.let}[]{.i .i-mdi-map-marker-outline}Another EMBL site]{.wo}
-
-[[C]{.let}[]{.i .i-ph-globe-bold}Outside EMBL]{.wo}
-:::
-:::
-
-:::
-
-::: pollbar
-[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**: the code is in the Zoom chat.]{.q}
-:::
-
-::: notes
-[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 2 questions, both multiple choice, one answer: 1 Your role, A to E; 2 Where you work, A to C. In Mentimeter, Settings: Audience pace, so people answer both without waiting for you.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Two questions: your role, and where you work. Thirty seconds. The results come on the next slide.
-:::
-
-## Poll 1: [who is in the room]{.acc} {.port .acc-why pill="Poll 1 · live results" pill-icon="mdi-chart-box-outline"}
-
-::: {.menti src="" src2=""}
-[]{.i .i-mdi-chart-box-outline}
-
-[**Live results of poll 1**]{}
-
-[Paste the Mentimeter embed address in `src=""` of this slide]{}
-:::
-
-::: notes
-[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common roles and sites]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
-:::
-
 # Welcome {short="Welcome" icon="mdi-home-outline"}
 
 ::: notes
@@ -368,41 +312,7 @@ Everything runs **in your browser**. There is nothing to install.
 :::
 
 ::: notes
-[1:00] First, open your Depictio session. The link to the workshop server is in the Zoom chat. Sign in with the personal account we e-mailed you about a week ago: it can create projects, and you will need that after the break. The first sign-in asks you to choose your own password. Leave the tab open while I introduce Depictio. If you cannot get in, write in the chat: Francesco will help you.
-:::
-
-## Is your environment [ready?]{.acc}
-
-::: ready2
-
-::: {.rd .ok}
-
-[[]{.i .i-mdi-check-circle}]{.big}
-
-[Ready]{.nm}
-
-[You see the **Dashboards** page.\
-Keep the tab open.]{.ds}
-
-:::
-
-::: {.rd .no}
-
-[[]{.i .i-mdi-alert-circle-outline}]{.big}
-
-[Not yet]{.nm}
-
-[Still loading, or an error:\
-write in the **chat**.\
-Server down? Francesco sends\
-the **backup**: a GitHub Codespace.]{.ds}
-
-:::
-
-:::
-
-::: notes
-[0:30] If your tab shows the Depictio dashboards page, you're ready. If it's still loading, or you got an error, tell us in the chat now. If the server itself is down, Francesco sends the backup: the same Depictio in a GitHub Codespace, which needs a GitHub account. We have a fifteen-minute introduction ahead, so there is time to sort this out in the background.
+[1:00] First, open your Depictio session. The link to the workshop server is in the Zoom chat. Sign in with the personal account we e-mailed you about a week ago: it can create projects, and you will need that after the break. The first sign-in asks you to choose your own password. Leave the tab open while we do the polls and I introduce Depictio. If you cannot get in, write in the chat: Francesco will help you. If the server itself is down, Francesco sends the backup: the same Depictio in a GitHub Codespace, which needs a GitHub account.
 :::
 
 ## Stuck? [Ask DocBot]{.acc} {.wide pill="Help" pill-icon="mdi-robot-outline"}
@@ -420,4 +330,248 @@ the **backup**: a GitHub Codespace.]{.ds}
 
 ::: notes
 [0:30] If you get stuck during a hands-on, try DocBot first: the round button at the bottom right of every lesson page. Ask in your own words; it answers from the Depictio documentation. If it does not help, the Zoom chat: Francesco is there.
+:::
+
+## And [who are you?]{.acc} {.port .acc-why pill="Poll 1 · Mentimeter" pill-icon="mdi-message-question-outline"}
+
+::: whopoll
+
+::: wq
+[[1]{.n}Your role]{.qh}
+
+::: wopts
+[[A]{.let}[]{.i .i-ph-student-bold}PhD student or postdoc]{.wo}
+
+[[B]{.let}[]{.i .i-ph-terminal-window-bold}Bioinformatician, staff scientist]{.wo}
+
+[[C]{.let}[]{.i .i-ph-buildings-bold}Core facility, platform]{.wo}
+
+[[D]{.let}[]{.i .i-ph-chalkboard-teacher-bold}Group leader, PI]{.wo}
+
+[[E]{.let}[]{.i .i-mdi-account-question-outline}Other]{.wo}
+:::
+:::
+
+::: wq
+[[2]{.n}Where you work]{.qh}
+
+::: wopts
+[[A]{.let}[]{.i .i-mdi-map-marker-outline}EMBL Heidelberg]{.wo}
+
+[[B]{.let}[]{.i .i-mdi-map-marker-outline}Another EMBL site]{.wo}
+
+[[C]{.let}[]{.i .i-ph-globe-bold}Outside EMBL]{.wo}
+:::
+:::
+
+:::
+
+::: pollbar
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**: the code is in the Zoom chat.]{.q}
+:::
+
+::: notes
+[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 2 questions, both multiple choice, one answer: 1 Your role, A to E; 2 Where you work, A to C. In Mentimeter, Settings: Audience pace, so people answer both without waiting for you.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Two questions: your role, and where you work. Thirty seconds. The results come on the next slide.
+:::
+
+## Poll 1: [who is in the room]{.acc} {.port .acc-why pill="Poll 1 · live results" pill-icon="mdi-chart-box-outline"}
+
+::: {.menti src="https://www.mentimeter.com/app/presentation/ald6dg8j3j3mereq87mj3bxfqw3rqtfv/embed?question=i9r2owu7sbva" src2="https://www.mentimeter.com/app/presentation/ald6dg8j3j3mereq87mj3bxfqw3rqtfv/embed?question=euxx43kz6e4y"}
+[]{.i .i-mdi-chart-box-outline}
+
+[**Live results of poll 1**]{}
+
+[Paste the Mentimeter embed address in `src=""` of this slide]{}
+:::
+
+::: notes
+[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common roles and sites]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
+:::
+
+## Which nf-core pipelines have you [run at least once?]{.acc} {.port .acc-why pill="Poll 2 · Mentimeter" pill-icon="mdi-message-question-outline"}
+
+::: {.poll .qpoll}
+::: {.opt style="--c:var(--dp-blue);"}
+[A]{.let}
+
+[[]{.i .i-mdi-dna}RNA-seq]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-rnaseq_logo.png)![](assets/logos/nfcore/nf-core-scrnaseq_logo.png)![](assets/logos/nfcore/nf-core-rnafusion_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#E03131;"}
+[B]{.let}
+
+[[]{.i .i-mdi-magnify-scan}Variant calling]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-sarek_logo.png)![](assets/logos/nfcore/nf-core-raredisease_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#18A860;"}
+[C]{.let}
+
+[[]{.i .i-mdi-bacteria-outline}Amplicon, metagenomics]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-ampliseq_logo.png)![](assets/logos/nfcore/nf-core-mag_logo.png)![](assets/logos/nfcore/nf-core-taxprofiler_logo.png)
+:::
+:::
+
+::: {.opt style="--c:var(--dp-violet);"}
+[D]{.let}
+
+[[]{.i .i-mdi-molecule}Epigenomics]{.ttl}
+
+::: nfl
+![](assets/logos/nfcore/nf-core-chipseq_logo.png)![](assets/logos/nfcore/nf-core-atacseq_logo.png)![](assets/logos/nfcore/nf-core-methylseq_logo.png)
+:::
+:::
+
+::: {.opt style="--c:#24B064;"}
+[E]{.let}
+
+[Another nf-core pipeline]{.ttl}
+
+::: nfl
+![](assets/brand/nf-core_icon.svg){style="height:40px;"}
+:::
+
+[Tell us which one in the chat]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-orange);"}
+[F]{.let}
+
+[None yet, or my own]{.ttl}
+
+::: nfl
+[]{.i .i-mdi-hammer-wrench style="font-size:38px;color:var(--dp-orange);"}
+:::
+
+[No nf-core pipeline run so far]{.sub}
+:::
+:::
+
+::: pollbar
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**, same code: tick every pipeline you have run.]{.q}
+:::
+
+::: notes
+[1:00] [MENTIMETER: next question, share the Mentimeter tab.] Back to Mentimeter, same code: which nf-core pipelines have you run at least once? You can tick several; the letters match the slide. It takes thirty seconds. This tells me which examples to stress, and it tells all of you who else is in the room. The results come on the next slide.
+:::
+
+## Poll 2: [the pipelines you run]{.acc} {.port .acc-why pill="Poll 2 · live results" pill-icon="mdi-chart-box-outline"}
+
+::: {.menti src="https://www.mentimeter.com/app/presentation/ald6dg8j3j3mereq87mj3bxfqw3rqtfv/embed?question=49yk1im3uuw4"}
+[]{.i .i-mdi-chart-box-outline}
+
+[**Live results of poll 2**]{}
+
+[Paste the Mentimeter embed address in `src=""` of this slide]{}
+:::
+
+::: notes
+[0:30] [Results of poll 2, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] [Read the three most common answers aloud; if amplicon is low, say that today's run is one of those.]
+:::
+
+## How do you [explore the results of your pipelines?]{.acc} {.port .acc-why pill="Poll 3 · Mentimeter" pill-icon="mdi-message-question-outline"}
+
+::: {.poll .qpoll .p2}
+::: {.opt style="--c:var(--dp-orange);"}
+[A]{.let}
+
+::: art
+![](assets/brand/multiqc_light.svg){.lg}
+:::
+
+[The MultiQC report]{.ttl}
+
+[Only the report]{.sub}
+:::
+
+::: {.opt style="--c:#1D6F42;"}
+[B]{.let}
+
+::: art
+[]{.i .i-mdi-table}
+:::
+
+[Spreadsheets]{.ttl}
+
+[Tables and static plots]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-blue);"}
+[C]{.let}
+
+::: art
+![](assets/logos/fw/rstudio.svg)![](assets/logos/fw/python.svg)![](assets/logos/fw/jupyter.svg)
+:::
+
+[My own code]{.ttl}
+
+[R or Python scripts, notebooks]{.sub}
+:::
+
+::: {.opt style="--c:var(--dp-violet);"}
+[D]{.let}
+
+::: art
+![](assets/logos/fw/shiny_hex.png)![](assets/logos/fw/streamlit.svg)![](assets/logos/fw/plotly.svg)
+:::
+
+[An app]{.ttl}
+
+[Shiny, Streamlit or Dash]{.sub}
+:::
+
+::: {.opt style="--c:#18A860;"}
+[E]{.let}
+
+::: art
+[]{.i .i-mdi-account-group-outline}
+:::
+
+[Someone else]{.ttl}
+
+[A colleague builds it]{.sub}
+:::
+
+::: {.opt style="--c:var(--gray-6);"}
+[F]{.let}
+
+::: art
+[]{.i .i-mdi-timer-outline}
+:::
+
+[No routine yet]{.ttl}
+
+[It changes every time]{.sub}
+:::
+:::
+
+::: pollbar
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**, same code as before. Several answers are possible.]{.q}
+:::
+
+::: notes
+[0:50] [MENTIMETER: next question.] Next question, same way: how do you explore results today? The results come on the next slide.
+:::
+
+## Poll 3: [how you explore results]{.acc} {.port .acc-why pill="Poll 3 · live results" pill-icon="mdi-chart-box-outline"}
+
+::: {.menti src="https://www.mentimeter.com/app/presentation/ald6dg8j3j3mereq87mj3bxfqw3rqtfv/embed?question=byodxkho1uaj"}
+[]{.i .i-mdi-chart-box-outline}
+
+[**Live results of poll 3**]{}
+
+[Paste the Mentimeter embed address in `src=""` of this slide]{}
+:::
+
+::: notes
+[0:30] [Results of poll 3, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] [Read the answers aloud.] Whatever your answer, you share a problem with most people in the room: it takes time, and the result is hard to pass on.
 :::

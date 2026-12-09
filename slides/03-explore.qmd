@@ -35,7 +35,7 @@
 :::
 
 ::: notes
-[CLICKS: 1 to 6] [1:45] Here is what you will see. On the left, tabs group the views by topic: for ampliseq there are seven: Overview, MultiQC, Alpha Diversity, Ordination and Clustering, Community and Diversity, Differential Abundance, and Phylogeny. Next to them is the filter panel: sample filters apply to every tab, and each tab adds its own. In the middle are the components: figures, tables and summary cards. The toolbar at the bottom holds the Analysis button, which we'll use in a moment, and the Edit button, which we'll use in the next part. For now you are a reader, as anyone you share a dashboard with: you cannot break anything.
+[CLICKS: 1 to 6] [1:45] Here is what you will see. On the left, tabs group the views by topic: for ampliseq there are nine: Overview, MultiQC, Alpha Diversity, Ordination and Clustering, Community and Diversity, Differential Abundance, Phylogeny, SIDLE, and two for the sampling campaign: Sampling Campaign and Environment. Next to them is the filter panel: sample filters apply to every tab, and each tab adds its own. In the middle are the components: figures, tables and summary cards. The toolbar at the bottom holds the Analysis button, which we'll use in a moment, and the Edit button, which we'll use in the next part. For now you are a reader, as anyone you share a dashboard with: you cannot break anything.
 :::
 
 ## The Guide: [how this dashboard works]{.acc} {.wide pill="Episode 1" pill-icon="mdi-eye-outline"}
@@ -232,7 +232,7 @@
 
 ::: s2
 
-[3]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter by habitat]{.a}[the Filters panel]{.w}]{.tx}
+[3]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter the samples]{.a}[habitat, then temperature]{.w}]{.tx}
 
 :::
 
@@ -261,15 +261,15 @@ Sidebar › **Guide**, then **Show me**.
 :::
 
 ::: {.card .hstep num="2" logo="assets/brand/multiqc.svg" title="Check quality"}
-**Ctrl+K**, **General Stats**: fewest reads (**Seqs**)?
+**Ctrl+K**, **Filtered Reads**: which sample loses the most pairs?
 :::
 
 ::: {.card .hstep num="3" icon="mdi-filter-variant" title="Filter"}
-**Habitat** = Soil: **Phyla** 57 → 26.
+**Habitat** = Soil: **Samples** 12 → 3, **Phyla** 57 → 26. Then **Temperature** ≤ 6 °C.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-tag-multiple" title="Optional: your groups"}
-**Analysis**: two groups, then **Compare**.
+**Analysis**: **Water** and **Solid**, then **Compare**.
 :::
 :::
 
@@ -291,7 +291,7 @@ Sidebar › **Guide**, then **Show me**.
 
 [SCREEN → app for step 1 only, everyone follows: sidebar, Guide, the Filter the data example, Show me the filter, Back to Overview. Then back to this slide while they work.]
 
-[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the column Seqs, one sample has half the reads of the others, SRR10070132, at 0.05 million against 0.08 to 0.13; its reads are also the shortest after trimming. Then the Community and Diversity tab: set Habitat to Soil and watch the Phyla card go from 57 to 26; move to another tab, the filter comes with you. Clear it. If you have time left, open Analysis in the bottom bar, box-select a few samples on the PCoA, name them and Save group; do it twice. Turn on Compare groups in cards and open Alpha Diversity: do your groups differ? The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
+[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the column Seqs, one sample has half the reads of the others, SRR10070132, at 0.05 million against 0.08 to 0.13; its reads are also the shortest after trimming. Then, on the Overview tab, set Habitat to Soil: the Samples card goes from 12 to 3 and the Phyla card from 57 to 26; move to another tab, the filter comes with you. Clear it, then drag the Temperature in the Environment section to 6 degrees at most: five samples are left, two river and three soil. If you have time left, open Analysis in the bottom bar, box-select the six water samples on the PCoA, name the group Water and Save group; then the six others, named Solid. Turn on Compare groups in cards and open Alpha Diversity: which group is more diverse, and by how much? Solid, about nine against six for the Shannon median. The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
 :::
 
 ## Hands-on 1: [lesson and dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

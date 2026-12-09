@@ -1,4 +1,4 @@
-# 3. Create a project from an nf-core run {short="3 · Run" icon="mdi-folder-play-outline"}
+# 3. Create a project from an nf-core run {short="3 · Create" icon="mdi-folder-play-outline"}
 
 ::: notes
 [0:15] So far you used and changed a dashboard on a project somebody prepared. Now you create the project yourself, from the results folder of a pipeline run.
@@ -101,7 +101,7 @@
 [2:00] [CLICKS: collections and links, the dashboard, other types] Four words before you build your own project, here on today's run. One, the project: today one ampliseq run; a project can also gather several runs, or files you upload. Two, data collections: one per kind of output, read from one file or several. Most of today's are tables, the metadata sheet, the diversity, the taxonomy; the MultiQC data is its own type. Three, links: the metadata sheet is linked to the other collections. A link says which identifiers match, here the sample IDs, whatever the column is called, and for MultiQC the sample names inside the report. So a filter on the metadata narrows every collection. Four, the dashboard: seven tabs of components, each reading one data collection.
 :::
 
-## [Hands-on 3:]{.acc} as a creator, from a run {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
+## [Hands-on 3:]{.acc} as a creator {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
 
 ::: role3
 
@@ -270,7 +270,7 @@ $ depictio ingest results/ \
 :::
 
 ::: {.card .hstep num="2" icon="mdi-folder-outline" title="Point at the run"}
-Under **Read in place**, paste the run's **`s3://` address** (in the lesson). **More pipeline settings**: **Group column** `habitat`. **Next**.
+Under **Read in place**, paste the run's **`s3://` address** (in the lesson). **More pipeline settings**: **Metadata file**, the `https://` address of the lesson. **Next**.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-clipboard-check-outline" title="Check, create, open"}
@@ -296,7 +296,7 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 
 [SCREEN → app for step 1 only: New project, a name, Add data, Read in place; then back to this slide.]
 
-[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and set Group column to habitat: this sample sheet lists the sample name first, and without it you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes 2 to 3 minutes, longer when the whole room starts at once. Then open the dashboard: the same seven tabs as the dashboard you explored, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.
+[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and paste the address of the richer sample table in Metadata file: habitat, sampling date and place, CTD measurements. Without it, the Group column must be set to habitat, or you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes 2 to 3 minutes, longer when the whole room starts at once. Then open the dashboard: the same seven tabs as the dashboard you explored, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.
 :::
 
 ## Hands-on 3: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

@@ -34,7 +34,9 @@
 
 [You want to know]{.k}
 
-[“In episode 1 I wrote a project file: do I need one for every run?”]{.q}
+[“Episode 1: I wrote a project file. Must I write one again for this nf-core run?”]{.q}
+
+[**No.** nf-core/viralrecon has a **template**: the project file is **already written**.]{.ans .fragment}
 
 :::
 
@@ -65,42 +67,28 @@
 :::
 
 ::: notes
-[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described a folder yourself, in the builder, and got a project file. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboards with it. The run is nf-core/viralrecon 3.0.0, the same pipeline as episode 1: SARS-CoV-2 genomes from amplicon reads, here a complete run of three samples. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.
+[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described a folder yourself, in the builder, and got a project file. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboards with it. The run is nf-core/viralrecon 3.0.0, the same pipeline as episode 1: SARS-CoV-2 genomes from amplicon reads, here a complete run of three samples. The question: must you write a project file again? [CLICK] No: for this pipeline the template is the project file, already written; a project file of your own is for folders no template fits. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.
 :::
 
 ## Ask the [catalog]{.acc} {.wide}
 
-::: {.cols .catq widths="1.35fr 1fr"}
-```{.term .console .framed style="font-size:13.5px;line-height:1.5;padding:12px 18px;"}
-$ depictio catalog info ==pangolin==
-Pangolin  (pangolin)
-  Assigns SARS-CoV-2 genomes to global outbreak lineages.
-  …
-  ── pangolin_report
-     Per-sample PANGO lineage report.
-     find:    {'filename': '*.pangolin.csv', …} [[1]]
-     recipe:  pangolin/pangolin_lineages.py [[2]]
-     render:  figure [[3]]
-     render:  table [[3]]
-     render:  card [[3]]
+```{=html}
+<div class="frame bar term catterm"><div class="code console ann" data-id="term"><div><span class="ln cmd"><span class="p">$</span> depictio catalog info <span class="hi">pangolin</span></span><span class="ln out"><span class="a-b a-mag">Pangolin</span> <span class="a-b">(</span><span class="a-cyan">pangolin</span><span class="a-b">)</span>  <span class="a-dim">v1.</span><span class="a-b a-dim a-cyan">1.1</span></span><span class="ln out">Assigns SARS-CoV-<span class="a-b a-cyan">2</span> genomes to global outbreak lineages.</span><span class="ln out">homepage · bio.tools · nf-core module</span><span class="ln out"><span class="a-dim">catalog:</span> <span class="a-u a-url">https://depictio.github.io/depictio-catalog/v1.24.7/#</span><span class="a-u a-url">tool</span><span class="a-u a-url">=</span><span class="a-u a-url">pangolin</span></span><span class="ln out"> </span><span class="ln out"><span class="a-b">pangolin_report</span> — Per-sample PANGO lineage report.</span><span class="ln g1 out gh"><span class="gn">1</span><span class="a-dim">Files      </span><span class="a-dim">  </span>files named *.pangolin.csv                                                             </span><span class="ln g2 out gh"><span class="gn">2</span><span class="a-dim">Built by   </span><span class="a-dim">  </span>recipe <span class="a-cyan">pangolin/pangolin_lineages.py</span>                                                   </span><span class="ln g2 out"><span class="a-dim">Columns (8)</span><span class="a-dim">  </span>sample<span class="a-dim">:String</span>  lineage<span class="a-dim">:String</span>  conflict<span class="a-dim">:Float64</span>  ambiguity_score<span class="a-dim">:Float64</span>               </span><span class="ln g2 out"><span class="a-dim">             </span>scorpio_call<span class="a-dim">:String</span>  scorpio_support<span class="a-dim">:Float64</span>  pangolin_version<span class="a-dim">:String</span>  qc_status<span class="a-dim">:String</span></span><span class="ln g2 out"><span class="a-dim">             </span><span class="a-dim">from the recipe</span>                                                                        </span><span class="ln g3 out gh"><span class="gn">3</span><span class="a-dim">Renders </span><span class="a-b a-dim">(</span><span class="a-b a-dim a-cyan">4</span><span class="a-b a-dim">)</span></span><span class="ln g3 out">  <span class="a-cyan">figure</span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">bar (count)</span><span class="a-green"> </span> "Lineage calls by QC status" <span class="a-dim"> </span><span class="a-dim">count by lineage, color=qc_status             </span> </span><span class="ln g3 out">  <span class="a-cyan">table </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Lineage report"             <span class="a-dim"> </span><span class="a-dim">all columns                                   </span> </span><span class="ln g3 out">  <span class="a-cyan">card  </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Lineages found"             <span class="a-dim"> </span><span class="a-dim">nunique(lineage) +count · top_n by lineage    </span> </span><span class="ln g3 out">  <span class="a-cyan">card  </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Sequences by QC status"     <span class="a-dim"> </span><span class="a-dim">count(qc_status) +nunique · donut by qc_status</span> </span><span class="ln out"><span class="a-dim">Source</span>   <span class="a-u a-url">https://github.com/depictio/depictio/blob/v1.24.7/depictio/catalog/pangolin/pangolin_lineages.py</span></span><span class="ln g4 out gh"><span class="gn">4</span><span class="a-dim">Preview</span>  depictio catalog preview pangolin_report</span><span class="ln g4 out">         <span class="a-u a-url">https://depictio.github.io/depictio-catalog/v1.24.7/#</span><span class="a-u a-url">output</span><span class="a-u a-url">=</span><span class="a-u a-url">pangolin_report</span></span></div></div></div>
 ```
 
-::: {.list .side}
-- [pangolin]{icon=mdi-pencil-outline} **The part you change**: any tool name, `nextclade`, `mosdepth`.
-- [1 · find]{icon=mdi-file-search-outline} The file Depictio looks for in a run: one **`*.pangolin.csv`** per sample.
-- [2 · recipe]{icon=mdi-script-text-outline} The script that turns those files into **one table**.
-- [3 · render]{icon=mdi-view-dashboard-outline} The components it can draw: **figure, table, card**.
-:::
-:::
-
-::: {.message icon="mdi-puzzle-outline"}
-A **template** is a set of such outputs, one per tool of the pipeline.
+::: {.list .side .annside .catleg}
+- [1 · Files]{icon=mdi-file-search-outline} What Depictio looks for in a run
+- [2 · Built by]{icon=mdi-script-text-outline} The recipe, and the **columns** of its table
+- [3 · Renders]{icon=mdi-view-dashboard-outline} A **figure**, a **table**, two **cards**
+- [4 · Preview]{icon=mdi-eye-outline} The same, **in the browser**
 :::
 
-[Real output, shortened: … marks the lines left out. The connection was checked with `depictio config check`.]{.t-cap}
+::: {.message .catmsg icon="mdi-puzzle-outline"}
+Change [pangolin]{.chg} for any tool. A **template** is a set of such outputs, one per tool of the pipeline.
+:::
 
 ::: notes
-[1:30] Before the run, one small command. You checked the connection with config check a moment ago. Now ask the CLI what it knows about one tool of viralrecon, Pangolin, which names the lineage of each genome. [CLICK] find: the file Depictio looks for in a run, one pangolin.csv per sample. recipe: the script that turns those files into one table. render: the components it can draw from that table, a figure, a table, cards. A template is a set of such outputs, one per tool of the pipeline: viralrecon has 22 tools. Try nextclade or mosdepth the same way.
+[1:30] Before the run, one small command. You checked the connection with config check a moment ago. Now ask the CLI what it knows about one tool of viralrecon, Pangolin, which names the lineage of each genome. Files: what Depictio looks for in a run, the files named pangolin.csv, one per sample. Built by: the recipe that turns those files into one table, and the table's eight columns with their types. Renders: what it draws from that table, a figure, a table and two cards, each with its settings. Preview: the same components in your browser, with the command or the link under it. A template is a set of such outputs, one per tool of the pipeline: viralrecon has 22 tools. Try nextclade or mosdepth the same way.
 :::
 
 ## The CLI [recognises the run]{.acc} {.wide}

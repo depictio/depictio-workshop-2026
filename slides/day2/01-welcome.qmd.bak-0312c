@@ -1,0 +1,283 @@
+## {.cover .no-foot}
+
+::: {.cover-mosaic}
+
+::: {.tl .t-fig style="--d:0;"}
+
+[[[]{.i .i-mdi-graph-box}]{.ct .sm .c-figure}[Figure]{.tt}]{.th}
+
+::: cbars
+
+[]{style="--h:46%;--i:1"}[]{style="--h:78%;--i:2"}[]{style="--h:34%;--i:3"}[]{style="--h:62%;--i:4"}[]{style="--h:90%;--i:5"}[]{style="--h:52%;--i:6"}
+
+:::
+
+:::
+
+::: {.tl .t-mqc style="--d:1;"}
+
+[[![](assets/brand/multiqc_light.svg)]{.ct .sm .logo .c-multiqc}[MultiQC]{.tt}]{.th}
+
+::: gs2
+
+[[S1]{.sn}[]{style="--w:94%;--a:72%"}]{}[[S2]{.sn}[]{style="--w:81%;--a:66%"}]{}[[S3]{.sn}[]{style="--w:98%;--a:77%"}]{}
+
+:::
+
+:::
+
+::: {.tl .t-card style="--d:2;"}
+
+[[[]{.i .i-formkit-number}]{.ct .sm .c-card}[Card]{.tt}]{.th}
+
+[28]{.num}
+
+:::
+
+::: {.tl .t-map style="--d:3;"}
+
+[[[]{.i .i-mdi-map-marker-multiple}]{.ct .sm .c-map}[Map]{.tt}]{.th}
+
+::: pins
+
+[]{.i .i-mdi-map-marker style="left:18%;top:14%"}[]{.i .i-mdi-map-marker style="left:56%;top:36%"}[]{.i .i-mdi-map-marker style="left:24%;top:60%"}[]{.i .i-mdi-map-marker style="left:62%;top:76%"}
+
+:::
+
+:::
+
+::: {.tl .t-int style="--d:4;"}
+
+[[[]{.i .i-bx-slider-alt}]{.ct .sm .c-interactive}[Interactive]{.tt}]{.th}
+
+::: pick
+
+[B.1]{.on}[A.2]{}[B]{}
+
+:::
+
+:::
+
+::: {.tl .t-img style="--d:5;"}
+
+[[[]{.i .i-mdi-image-area}]{.ct .sm .c-image}[Image]{.tt}]{.th}
+
+::: thumbs
+
+![](assets/img/cover_img1.jpg)![](assets/img/cover_img2.jpg)![](assets/img/cover_img3.jpg)![](assets/img/cover_img4.jpg)
+
+:::
+
+:::
+
+::: {.tl .t-tab style="--d:6;"}
+
+[[[]{.i .i-octicon-table-24}]{.ct .sm .c-table}[Table]{.tt}]{.th}
+
+::: rows
+
+[[SAMPLE1_PE]{}[18.4]{}]{}[[SAMPLE2_PE]{}[24.9]{}]{}
+
+:::
+
+:::
+
+::: {.tl .t-sc .t-cli style="--d:7;"}
+
+[[[]{.i .i-mdi-console}]{.ct .sm .c-advviz}[Terminal]{.tt}[the Depictio CLI]{.sb2}]{.th}
+
+::: cli
+
+[[$]{.p} depictio ingest viralrecon/]{}[✓ nf-core/viralrecon 3.0.0]{.ok}[✓ 15 data collections]{.ok}
+
+:::
+
+:::
+
+::: {.tl .t-dna style="--d:8;"}
+
+[[[]{.i .i-mdi-dna}]{.ct .sm .c-jbrowse}[Genome browser]{.tt}]{.th}
+
+::: gb
+
+[]{.axis}[[]{.ex style="left:6%;width:12%"}[]{.ex style="left:30%;width:18%"}[]{.ex style="left:60%;width:9%"}[]{.ex style="left:80%;width:14%"}]{.gene}[[]{style="--h:20%"}[]{style="--h:35%"}[]{style="--h:70%"}[]{style="--h:90%"}[]{style="--h:60%"}[]{style="--h:30%"}[]{style="--h:45%"}[]{style="--h:85%"}[]{style="--h:100%"}[]{style="--h:75%"}[]{style="--h:40%"}[]{style="--h:25%"}[]{style="--h:50%"}[]{style="--h:80%"}[]{style="--h:65%"}[]{style="--h:35%"}[]{style="--h:20%"}[]{style="--h:55%"}[]{style="--h:88%"}[]{style="--h:60%"}]{.cov}
+
+:::
+
+:::
+
+:::
+
+::: {.title-col}
+```{=html}
+<div class="brandmark"><img class="wm" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><svg class="wm-rose" data-rose="loading" aria-hidden="true"></svg></div>
+```
+
+::: {.cover-eyebrow}
+Hands-on workshop · Day 2 of 2
+:::
+
+::: {.cover-title}
+Build a project, [then share\ it]{.acc}
+:::
+
+::: {.cover-meta}
+[[]{.i .i-mdi-calendar-blank-outline}16 December 2026]{} [[]{.i .i-mdi-web}Online, on Zoom]{}
+:::
+
+
+::: {.funding .cv}
+:::
+:::
+
+::: notes
+[0:30] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: a project without a template, an nf-core run from the terminal, then working on your dashboard together. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
+:::
+
+# Welcome {short="Welcome" icon="mdi-home-outline"}
+
+::: notes
+[0:10] Where we left off, and how today works.
+:::
+
+## Yesterday, [in the browser]{.acc} {.port}
+
+::: did
+::: {.dd style="--c:#6495ED;"}
+::: hd
+[[]{.i .i-mdi-eye-outline}]{.ct .md}[[As a reader]{.who style="display:block;"}[Explored]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_groups.jpg){.frame .nobar label="Explored"}
+
+::: pts
+[Read a shared dashboard]{}[Filtered by habitat]{}[Compared your own groups]{}
+:::
+:::
+
+::: {.dd style="--c:#9966CC;"}
+::: hd
+[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_figure.jpg){.frame .nobar label="Designed"}
+
+::: pts
+[Made your own copy]{}[Added a figure]{}[Saved it]{}
+:::
+:::
+
+::: {.dd style="--c:#45B8AC;"}
+::: hd
+[[]{.i .i-mdi-database-import-outline}]{.ct .md}[[As a creator]{.who style="display:block;"}[Created]{.nm style="display:block;"}]{}
+:::
+
+![](assets/shots/hands_checks.jpg){.frame .nobar label="Created"}
+
+::: pts
+[A project from an nf-core run]{}[Its template, its dashboard]{}[42 pipeline templates]{}
+:::
+:::
+
+:::
+
+::: {.message icon="mdi-console"}
+Today: **a project without a template**, an **nf-core run with its template**, then **your dashboard, together**
+:::
+
+::: notes
+[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As a designer, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: a project without a template, then an nf-core run with its template, and back in the browser to work together on the dashboard of that run.
+:::
+
+## How [today]{.acc} works
+
+::: {.agenda .six}
+
+::: {.pt style="--c:#7A5DC7;"}
+
+[![](assets/brand/rose.svg)]{.av .lg}
+
+[Welcome]{.nm}
+
+[10:00]{.rl}
+
+[5 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#9966CC;"}
+
+[[]{.i .i-mdi-console}]{.av}
+
+[The command line]{.nm}
+
+[10:05 · Setup]{.rl}
+
+[10 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#6495ED;"}
+
+[1]{.av .num}
+
+[A project without a template]{.nm}
+
+[10:15 · Hub]{.rl}
+
+[Hands-on 15 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#45B8AC;"}
+
+[2]{.av .num}
+
+[An nf-core run, with its template]{.nm}
+
+[10:40 · Terminal]{.rl}
+
+[Hands-on 10 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#F68B33;"}
+
+[3]{.av .num}
+
+[Work on your dashboard, together]{.nm}
+
+[11:10 · Browser]{.rl}
+
+[Hands-on 15 min]{.ho}
+
+:::
+
+::: {.pt style="--c:#E6779F;"}
+
+[[]{.i .i-mdi-message-question-outline}]{.av}
+
+[Wrap-up,\
+questions]{.nm}
+
+[11:35]{.rl}
+
+[Until 12:00]{.ho}
+
+:::
+
+:::
+
+::: helpbar
+
+[![](assets/people/tabaro.jpg)[[Questions]{.k}[Zoom chat · Francesco helps]{.s}]{.tx}]{.hb}
+
+[[]{.i .i-mdi-coffee-outline}[[Break]{.k}[11:00 · 10 min]{.s}]{.tx}]{.hb}
+
+[![](assets/img/docbot_button.png){.dbb}[[DocBot]{.k}[This button, bottom right of every lesson page]{.s}]{.tx}]{.hb}
+
+:::
+
+::: notes
+[1:00] Two hours, with everything running on the EMBL JupyterHub, in VS Code, with the Depictio CLI, and one dataset all morning: SARS-CoV-2 sequencing with nf-core/viralrecon. First, ten minutes on the command line: your CLI.yaml and a check. One: a project without a template, with the Project Builder, on three weekly runs. Two: an nf-core run, from the terminal, with its template: the project file is already written. Break at eleven. Three, back in the browser, on the dashboard of that run: comment, annotate, keep versions, share, export it to a file that opens without a server. Then a wrap-up, and fifteen minutes for your questions. Every step is in the documentation, linked in the chat, and DocBot answers in the docs if you are stuck.
+:::
