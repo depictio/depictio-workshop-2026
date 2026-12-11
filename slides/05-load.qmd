@@ -28,6 +28,8 @@
 
 [“Can it become a dashboard without me building one?”]{.q}
 
+[Yes, if there is a template. For nf-core pipelines, templates are available.]{.ans .fragment}
+
 :::
 
 ::: {.rcol .will}
@@ -57,7 +59,7 @@
 :::
 
 ::: notes
-[0:30] Episode 3, you are the creator: whoever holds the data, here with a pipeline run. You point Depictio at the results folder, read the checks, and the template builds the project: you open the same dashboard you read in episode 1.
+[0:30] [CLICK: the answer] Episode 3, you are the creator: whoever holds the data, here with a pipeline run. The question: can it become a dashboard without me building one? Yes, if there is a template, and for nf-core pipelines templates are available. You point Depictio at the results folder, read the checks, and the template builds the project: you open the same dashboard you read in episode 1.
 :::
 
 ## A project file, [or a template]{.acc} {.port .acc-cat pill="How it works · Templates" pill-icon="mdi-file-cog-outline"}

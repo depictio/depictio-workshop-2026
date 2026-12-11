@@ -532,15 +532,32 @@ local function parts(doc)
   return doc
 end
 
--- [the code is in the Zoom chat]{.mcode}: the public deck keeps that text; a local render with
--- `menti-code` set (local/workshop.yml, gitignored) shows the Mentimeter code instead.
+-- [the code is in the Zoom chat]{.mcode} inside a .pollbar: the public deck keeps that text. A local
+-- render with `menti-code` set (local/workshop.yml, gitignored) replaces the bar by a large block
+-- with the code and, if local/menti-qr.svg exists, its QR code (make_qr.py of menti.com/<code>).
 local function menti_code(doc)
   local code = doc.meta["menti-code"] and pandoc.utils.stringify(doc.meta["menti-code"]) or ""
   return doc:walk({
     Span = function(sp)
-      if not sp.classes:includes("mcode") then return nil end
-      if code == "" then return sp.content end
-      return pandoc.Strong({ pandoc.Str("code " .. code) })
+      if code == "" and sp.classes:includes("mcode") then return sp.content end
+      return nil
+    end,
+    Div = function(d)
+      if code == "" or not d.classes:includes("pollbar") then return nil end
+      local has = false
+      d:walk({ Span = function(sp) if sp.classes:includes("mcode") then has = true end end })
+      if not has then return nil end
+      local qr = ""
+      local f = io.open("local/menti-qr.svg", "r")
+      if f then
+        qr = '<div style="width:124px;height:124px;flex:none;background:#fff;border-radius:12px;padding:6px;">' .. f:read("*a"):gsub("^<%?xml.-%?>", "") .. '</div>'
+        f:close()
+      end
+      return pandoc.RawBlock("html",
+        '<div class="mcbox" style="position:absolute;left:104px;top:366px;width:460px;display:flex;align-items:center;gap:24px;">'
+        .. qr ..
+        '<div><div style="font-size:22px;font-weight:600;color:#5b5b7a;line-height:1.2;">Answer on <b>menti.com</b>, code</div>'
+        .. '<div style="font-size:48px;font-weight:800;letter-spacing:.03em;color:#0B0B2B;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;">' .. code .. '</div></div></div>')
     end,
   })
 end

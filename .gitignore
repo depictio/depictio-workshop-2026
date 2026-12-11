@@ -2,6 +2,8 @@
 .quarto/
 /index_files/
 /index.html
+/day1_files/
+/day1.html
 
 /.quarto/
 **/*.quarto_ipynb

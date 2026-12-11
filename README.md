@@ -3,7 +3,7 @@
 Slides for the online workshop of 15 December 2026, 10:00 to 12:00 CET. Quarto revealjs, built with the local `depictio-deck` extension: its stylesheet and icon set are those of the Depictio nf-core Summit 2026 deck, and its Lua filters turn the Markdown in `slides/` into that layout.
 
 ```bash
-make render    # writes docs/index.html
+make render    # writes docs/day1.html (and the docs/index.html landing page)
 make preview   # live preview
 ```
 

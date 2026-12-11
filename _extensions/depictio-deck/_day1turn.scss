@@ -1010,3 +1010,8 @@ svg.part-rose { overflow: visible; height: 250px; }
 
 .pvt.rcp3 .tag { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--gray-7); margin: -2px 0 3px; }
 .pvt.rcp3 .tag .i { font-size: 16px; color: var(--gray-6); } .pvt.rcp3 .tag b { color: var(--gray-9); font-weight: 800; }
+
+/* Component grid used as a focus slide: every tile dimmed, the ones named by the fragments lit one click at a time */
+.reveal .slides section .blocks.focus .bk { opacity: .28; transition: opacity .3s, transform .3s, box-shadow .3s; }
+.reveal .slides section .blocks.focus .bk.fragment.fx { opacity: .28 !important; visibility: visible !important; }
+.reveal .slides section .blocks.focus .bk.fragment.fx.visible { opacity: 1 !important; transform: scale(1.04); box-shadow: 0 0 0 3px var(--c), 0 8px 22px rgba(0,0,0,.14); }

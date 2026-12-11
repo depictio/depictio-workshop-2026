@@ -24,6 +24,224 @@
 [2:15] The Edit button in the bottom toolbar switches the dashboard to editing. The plus button then offers a component or a section, and a component opens a chooser: you can start a new component, or pick a ready-made one from the catalogue of what Depictio recognised in your data. A new component takes three steps: the type, the data collection, and the design, with a live preview. In this clip I add a scatter plot from the differential abundance table: log fold change against significance, coloured by contrast. It appears in the tab, and you can drag it where you want it and resize it.
 :::
 
+## Components: [Figure and Advanced viz]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+::: {.blocks .app .focus}
+::: {.bk .c-figure .fragment .fx fragment-index="1"}
+[[]{.i .i-mdi-graph-box}]{.tile}
+
+[Figure]{.nm}
+
+[Interactive data visualizations]{.ds}
+
+:::
+
+::: {.bk .c-card}
+[[]{.i .i-formkit-number}]{.tile}
+
+[Card]{.nm}
+
+[KPI cards: a summary value, such as a count or a median]{.ds}
+
+:::
+
+::: {.bk .c-interactive}
+[[]{.i .i-bx-slider-alt}]{.tile}
+
+[Interactive]{.nm}
+
+[Interactive data controls]{.ds}
+
+:::
+
+::: {.bk .c-table}
+[[]{.i .i-octicon-table-24}]{.tile}
+
+[Table]{.nm}
+
+[Data tables and grids]{.ds}
+
+:::
+
+::: {.bk .c-multiqc}
+[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
+
+[MultiQC]{.nm}
+
+[MultiQC quality control reports and visualizations]{.ds}
+
+:::
+
+::: {.bk .c-image}
+[[]{.i .i-mdi-image-area}]{.tile}
+
+[Image]{.nm}
+
+[Interactive image grid with modal viewer]{.ds}
+:::
+
+::: {.bk .c-map}
+[[]{.i .i-mdi-map-marker-multiple}]{.tile}
+
+[Map]{.nm}
+
+[Geospatial map visualization with markers]{.ds}
+
+:::
+
+::: {.bk .c-jbrowse}
+[[]{.i .i-mdi-dna}]{.tile}
+
+[Genome browser]{.nm}
+
+[Genome browser over a collection of genomic tracks]{.ds}
+:::
+
+::: {.bk .c-text}
+[[]{.i .i-mdi-text-box-edit}]{.tile}
+
+[Text]{.nm}
+
+[Section headings and notes to document the dashboard]{.ds}
+
+:::
+
+::: {.bk .c-advviz .fragment .fx fragment-index="2"}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
+
+[Advanced viz]{.nm}
+
+[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+
+:::
+
+::: {.bk .c-soon}
+[[]{.i .i-mdi-microscope}]{.tile .soon}
+
+[Bioimage]{.nm}
+
+[OME-Zarr images, in a viewer]{.ds}
+
+[Next]{.tg .soon}
+:::
+
+:::
+
+[**Figure**: you pick the type and the columns. **Advanced viz**: a ready-made analysis plot, such as a volcano.]{.t-cap}
+
+::: notes
+[0:30] [CLICKS: figure, advanced viz] Clicking plus opens this chooser: ten types of component, and each reads one data collection. First the Figure: the type is yours, scatter, bar, box, and so are the columns. [CLICK] Then the Advanced viz: a ready-made analysis plot for a type of result, such as a volcano plot. You will build one of each in the exercise.
+:::
+
+## Components: [KPI and filters]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+::: {.blocks .app .focus}
+::: {.bk .c-figure}
+[[]{.i .i-mdi-graph-box}]{.tile}
+
+[Figure]{.nm}
+
+[Interactive data visualizations]{.ds}
+
+:::
+
+::: {.bk .c-card .fragment .fx fragment-index="1"}
+[[]{.i .i-formkit-number}]{.tile}
+
+[Card]{.nm}
+
+[KPI cards: a summary value, such as a count or a median]{.ds}
+
+:::
+
+::: {.bk .c-interactive .fragment .fx fragment-index="2"}
+[[]{.i .i-bx-slider-alt}]{.tile}
+
+[Interactive]{.nm}
+
+[Interactive data controls]{.ds}
+
+:::
+
+::: {.bk .c-table}
+[[]{.i .i-octicon-table-24}]{.tile}
+
+[Table]{.nm}
+
+[Data tables and grids]{.ds}
+
+:::
+
+::: {.bk .c-multiqc}
+[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
+
+[MultiQC]{.nm}
+
+[MultiQC quality control reports and visualizations]{.ds}
+
+:::
+
+::: {.bk .c-image}
+[[]{.i .i-mdi-image-area}]{.tile}
+
+[Image]{.nm}
+
+[Interactive image grid with modal viewer]{.ds}
+:::
+
+::: {.bk .c-map}
+[[]{.i .i-mdi-map-marker-multiple}]{.tile}
+
+[Map]{.nm}
+
+[Geospatial map visualization with markers]{.ds}
+
+:::
+
+::: {.bk .c-jbrowse}
+[[]{.i .i-mdi-dna}]{.tile}
+
+[Genome browser]{.nm}
+
+[Genome browser over a collection of genomic tracks]{.ds}
+:::
+
+::: {.bk .c-text}
+[[]{.i .i-mdi-text-box-edit}]{.tile}
+
+[Text]{.nm}
+
+[Section headings and notes to document the dashboard]{.ds}
+
+:::
+
+::: {.bk .c-advviz}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
+
+[Advanced viz]{.nm}
+
+[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+
+:::
+
+::: {.bk .c-soon}
+[[]{.i .i-mdi-microscope}]{.tile .soon}
+
+[Bioimage]{.nm}
+
+[OME-Zarr images, in a viewer]{.ds}
+
+[Next]{.tg .soon}
+:::
+
+:::
+
+[**Card**: one KPI, such as a count or a median. **Interactive**: the filters that narrow every component that reads the same data.]{.t-cap}
+
+::: notes
+[0:20] [CLICKS: card, interactive] Two more types you have already used as a reader. [CLICK 1] The Card shows one KPI: a count, a median, a range. It can carry a breakdown, and the bonus of the exercise builds one. [CLICK 2] Interactive components are the filters: a pick in one of them narrows every component that reads the same data, linked collections included.
+:::
+
 ## Every component [in three steps]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
 
 ::: {.anim}
@@ -138,7 +356,67 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 [0:30] Before how Depictio picks one, here is what exists. Advanced visualisations are ready-made analysis plots, and there are 49 kinds in the builder today: the volcano, the Manhattan plot, clustered heatmaps, embeddings, oncoplots, sunburst and Sankey for taxonomy and flows, UpSet, rarefaction curves, coverage tracks and a genome view, phylogenetic trees, and even protein structure and sequence alignments. You do not need to know them all: the builder shows the ones that fit your table first. This is the same gallery as in the documentation and on the catalog site, where you can browse them at your own pace.
 :::
 
-## Advanced viz: [a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+## Advanced viz: [which kind fits your table?]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+
+```{=html}
+<style>
+.avk { position: relative; width: 948px; height: 322px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; --dc: #12b886; --act: #228be6; }
+.avk * { box-sizing: border-box; }
+.avk .kcd { position: absolute; top: 6px; height: 300px; background: #fff; border: 2px solid var(--bc); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.avk .kn { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.avk .khd { height: 40px; padding: 0 14px 0 20px; display: flex; align-items: center; font-weight: 700; font-size: 17px; background: color-mix(in srgb, var(--bc) 12%, #fff); border-radius: 10px 10px 0 0; border-bottom: 1px solid color-mix(in srgb, var(--bc) 35%, #fff); }
+.avk .kmono { font-family: "JetBrains Mono", Menlo, monospace; }
+.avk .ktn { position: absolute; left: 18px; top: 52px; font-size: 15px; font-weight: 600; color: #0b8a66; }
+.avk .kcol { position: absolute; left: 12px; width: 190px; height: 30px; border: 1.5px solid #96e0c8; background: #e6faf3; border-radius: 6px; padding: 0 8px; font-size: 15px; color: #0b8a66; display: flex; align-items: center; justify-content: space-between; }
+.avk .kcol.off { border-color: #dee2e6; background: #f8f9fa; color: #868e96; }
+.avk .kty { font-family: Inter, sans-serif; font-style: normal; font-weight: 600; font-size: 12.5px; border-radius: 5px; padding: 0 6px; line-height: 19px; }
+.avk .kty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
+.avk .kty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
+.avk .krow { position: absolute; left: 12px; right: 12px; height: 42px; border: 2px solid transparent; border-radius: 8px; }
+.avk .krow b { position: absolute; left: 8px; top: 10px; font-size: 16px; line-height: 20px; white-space: nowrap; }
+.avk .kbar { position: absolute; left: 244px; top: 11px; height: 20px; border-radius: 0 5px 5px 0; background: #adb5bd; }
+.avk .kbar.on { background: var(--adv); }
+.avk .kval { position: absolute; top: 9px; font-size: 16px; font-weight: 700; }
+.avk .kval.g { color: #868e96; }
+.avk .krow.hl { border-color: var(--adv); background: rgba(214,51,108,.06); }
+.avk .kdl { position: absolute; left: 504px; top: 48px; height: 240px; border-left: 2px dashed var(--adv); }
+.avk .krec { z-index: 2; position: absolute; left: 412px; top: 46px; width: 180px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); background: #fff; }
+.avk svg.kar { position: absolute; top: 0; left: 0; width: 948px; height: 322px; pointer-events: none; }
+.avk .kar path { fill: none; stroke: #adb5bd; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<div class="avk">
+<div class="kcd" style="left:0;width:236px;--bc:var(--dc);"><span class="kn">1</span>
+<div class="khd">Your table</div>
+<div class="ktn kmono">ancombc_results</div>
+<div class="kcol kmono" style="top:88px;">id<i class="kty s">String</i></div>
+<div class="kcol kmono" style="top:124px;">contrast<i class="kty s">String</i></div>
+<div class="kcol kmono" style="top:160px;">lfc<i class="kty f">Float64</i></div>
+<div class="kcol kmono" style="top:196px;">q_val<i class="kty f">Float64</i></div>
+<div class="kcol kmono off" style="top:232px;">&hellip;</div>
+</div>
+<svg class="kar" viewBox="0 0 948 322"><path d="M242 156 H260 M252 147 L261 156 L252 165"/></svg>
+<div class="kcd" style="left:266px;width:682px;--bc:#868e96;"><span class="kn">2</span>
+<div class="khd">Score of each kind, 0 to 1</div>
+<div class="fragment" data-fragment-index="1">
+<div class="krec" style="left:412px;">Recommended &ge; 0.8</div><div class="kdl"></div>
+<div class="krow" style="top:66px;"><b>Volcano plot</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
+<div class="krow" style="top:110px;"><b>Differential-abundance bars</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
+<div class="krow" style="top:154px;"><b>Scatter (X/Y)</b><span class="kbar on" style="width:211px"></span><span class="kval" style="left:467px;">0.80</span></div>
+<div class="krow" style="top:198px;"><b>MA plot</b><span class="kbar" style="width:198px"></span><span class="kval g" style="left:454px;">0.75</span></div>
+<div class="krow" style="top:246px;height:34px;"><b style="font-weight:400;color:#868e96;top:6px;">&hellip; 45 more kinds, lower</b></div>
+</div>
+<div class="fragment" data-fragment-index="2"><div class="krow" style="top:66px;border-color:var(--adv);background:rgba(214,51,108,.06);"></div></div>
+</div>
+</div>
+```
+
+[Score: how well the columns of your table, their names and types, fit each kind. A kind scoring 0.8 or more is recommended; the others stay pickable.]{.t-cap style="margin-top:2px;"}
+
+::: notes
+[0:30] [CLICKS: scores, the volcano] You pick a data collection, and Depictio compares its columns, their names and their types, with every kind of advanced viz. Each kind gets a score from 0 to 1. [CLICK] Here the volcano plot and the differential-abundance bars score 1, the scatter 0.8. The MA plot only 0.75: it needs an average-intensity column this table does not have. From 0.8 a kind is recommended, the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
+:::
+
+## Advanced viz: [why the volcano fits: a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
 
 ```{=html}
 <style>
@@ -204,24 +482,25 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 </div>
 ```
 
-[A kind declares the types and names it needs for each role. Fit score = how well your table covers them, the best column per role, averaged: 1 if type and name fit, 0.5 if only the type fits, 0 if the type is wrong.]{.t-cap style="margin-top:2px;"}
+```{=html}
+<style>
+.avl { width: 948px; margin: 14px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 17px; line-height: 1.4; }
+.avl .t { font-weight: 600; color: #1c1c2e; }
+.avl .r { display: flex; align-items: center; gap: 26px; margin-top: 8px; }
+.avl .r > span { display: flex; align-items: center; gap: 9px; }
+.avl .v { display: inline-block; min-width: 40px; text-align: center; font-weight: 800; border-radius: 8px; padding: 1px 8px; border: 1.5px solid; }
+.avl .v1 { color: #fff; background: #D6336C; border-color: #D6336C; }
+.avl .v5 { color: #a61e4d; background: #fdf0f5; border-color: #f3b6cc; }
+.avl .v0 { color: #868e96; background: #f1f3f5; border-color: #dee2e6; }
+</style>
+<div class="avl">
+<div><span class="t">A kind declares the types and names it needs for each role.</span> Fit score: the best column per role, averaged.</div>
+<div class="r"><span><i class="v v1">1</i>type and name fit</span><span><i class="v v5">0.5</i>only the type fits</span><span><i class="v v0">0</i>wrong type</span></div>
+</div>
+```
 
 ::: notes
 [0:45] Think of an advanced viz as a function: a schema in, a plot out. Each kind declares the columns it needs, with a type and the names it knows. The volcano plot needs three roles: a feature, text, with names such as id or gene; an effect size, a number named lfc, log2fc or fc; and a significance, a number named q_val, padj or fdr. Depictio compares the schema of your table with these roles: the type of each column, and its name. Here id, lfc and q_val each fit a role, so the volcano plot scores 1. A column with the right type but an unknown name gives 0.5, a wrong type gives 0, and the score is the average over the roles. From 0.8 a kind is recommended; the others stay pickable. The columns found are filled in for you, and the output is the plot, with its own controls.
-:::
-
-## Beyond the figure: [advanced viz]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
-
-::: {.cols widths="1fr 1fr"}
-![](assets/shots/advviz_kinds.webp){.frame}
-
-![](assets/shots/advviz_volcano.webp){.frame}
-:::
-
-[Left: Depictio ranks the kinds by how well they fit the data collection. Right: columns bound to roles, and the Controls on the dashboard.]{.t-cap}
-
-::: notes
-[1:00] A figure is yours to draw: type, columns, colour. An advanced visualisation is a ready-made analysis plot for a type of result: a volcano, a clustering heatmap, a Manhattan plot, a taxonomy bar. The builder is the same three steps, but the design step is different. On the left, you pick the data collection, here the differential abundance table, and Depictio ranks the kinds by how well they fit it: the volcano plot is one of the named matches, with the differential abundance bars. Then, instead of choosing x and y, you bind columns to roles: the feature, the effect size and the significance, already filled here from the column names. On the right, the result on the dashboard: the taxa that go up, down or do not change, and a Controls panel with the thresholds, which you move and the counts follow. You have already read some of these yesterday's way, in the Ordination and Differential Abundance tabs. In a moment you build one yourself.
 :::
 
 ## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
