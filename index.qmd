@@ -28,7 +28,7 @@ h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #
 <a class="card" href="day1.html"><b>Day 1 &middot; in the browser</b><small>Explore, edit and create dashboards. Nothing to install.</small></a>
 <a class="card" href="day2.html"><b>Day 2 &middot; command line</b><small>Build and share: the CLI, the Project Builder, collaborate and export.</small></a>
 <h2>Training material</h2>
-<a class="card" href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop/"><b>Day 1 lessons</b><small>depictio-docs, tutorials/workshop</small></a>
-<a class="card" href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/"><b>Day 2 lessons</b><small>depictio-docs, tutorials/workshop-cli</small></a>
+<a class="card" href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/"><b>Day 1 lessons</b><small>depictio-docs, tutorials/workshop-2026-12/day1</small></a>
+<a class="card" href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/"><b>Day 2 lessons</b><small>depictio-docs, tutorials/workshop-2026-12/day2</small></a>
 </main>
 ```

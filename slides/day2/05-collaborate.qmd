@@ -118,7 +118,7 @@ The HTML files are **self-contained**: the data is inside. Anyone you send them 
 ::: notes
 [BEFORE DAY 2: on 03/12 workshop.depictio.embl.de answers static_export false and notebook_export false: there is no Export section until the Helm release switches both on.]
 
-[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]
+[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/#export]
 
 [2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The screens here are the backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report's source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in. Why 70 MB for yours and about 18 MB for the ready dashboard? Both are interactive: the filters, tabs, cards, tables and most figures work offline in both, with no Python. What the extra 50 megabytes of Python buys is only three kinds of component: a code figure that the export cannot translate into table operations, a comparison of groups, and the PCA, PCoA or t-SNE embeddings. Without Python, those are frozen: a picture of the default view. If your dashboard has none of them, the runtime adds nothing. The other difference is not about size: the ready-made files show the default view, and your own file starts on the filters you had when you exported. The export dialog lists each component as live or frozen: that list is the exact answer for this dashboard.
 :::
@@ -173,20 +173,20 @@ Gear, **Export**, **Dashboard only**.
 
 [Training material › Depictio: build and share › 3. Collaborate and export]{.yt-where}
 
-[depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/]
 
 [15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, and change that chart in a way you can see: a new title and a caption, the style of the card, and in the figure's code the bar colours and the threshold line; Save; then History and Compare. Three: Permissions, check it is Private (your own run's project is Private by default; if it says Public, switch it), add your group, tea or coffee, as editor, then open a teammate's project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.
 :::
 
 ## Hands-on 3: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
 
-::: {.workspace doc="tutorials/workshop-cli/collaborate-and-export/#comment-and-annotate" app="dashboards"}
+::: {.workspace doc="tutorials/workshop-2026-12/day2/collaborate-and-export/#comment-and-annotate" app="dashboards"}
 :::
 
 ::: notes

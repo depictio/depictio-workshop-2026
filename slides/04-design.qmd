@@ -590,13 +590,13 @@ Tab **Differential Abundance** › **+** › **Advanced viz** › `ancombc_resul
 
 [Training material › 2. Make your own copy and edit it › Hands-on 2]{.yt-where}
 
-[depictio.github.io/depictio-docs/tutorials/workshop/edit-your-copy]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/edit-your-copy]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/edit-your-copy/#make-your-copy]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/edit-your-copy/#make-your-copy]
 
 [NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
 
@@ -609,7 +609,7 @@ Tab **Differential Abundance** › **+** › **Advanced viz** › `ancombc_resul
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/edit-your-copy/#make-your-copy"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/edit-your-copy/#make-your-copy"}
 :::
 
 ::: notes

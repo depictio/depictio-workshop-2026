@@ -372,13 +372,13 @@ How many **Samples**, **Phyla**? **Ctrl+K**, **Filtered Reads**: which sample lo
 
 [Training material › 1. Read a shared dashboard › Hands-on 1]{.yt-where}
 
-[depictio.github.io/depictio-docs/tutorials/workshop/view]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/view]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/view/#guide]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/view/#guide]
 
 [NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
 
@@ -391,7 +391,7 @@ How many **Samples**, **Phyla**? **Ctrl+K**, **Filtered Reads**: which sample lo
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/view/#guide"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/view/#guide"}
 :::
 
 ::: notes

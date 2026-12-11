@@ -361,13 +361,13 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the templa
 
 [Training material › 3. Create a project from an nf-core run › Hands-on 3]{.yt-where}
 
-[depictio.github.io/depictio-docs/tutorials/workshop/from-nf-core-run]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-nf-core-run]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-nf-core-run/#name-the-project]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-nf-core-run/#name-the-project]
 
 [NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
 
@@ -380,7 +380,7 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the templa
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/from-nf-core-run/#name-the-project"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/from-nf-core-run/#name-the-project"}
 :::
 
 ::: notes

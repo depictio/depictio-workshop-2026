@@ -515,7 +515,7 @@ $ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
 
 [Training material]{.nm}
 
-[[Hands-on course, Day 1 and Day 2](https://depictio.github.io/depictio-docs/latest/tutorials/workshop/)]{.rl}
+[[Hands-on course, Day 1 and Day 2](https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/)]{.rl}
 
 ![](assets/img/qr-training-round.svg){.qr}
 :::
@@ -556,7 +556,7 @@ Questions?
 ::: r
 ::: lk
 [[]{.i .i-mdi-star}[[Star us on GitHub]{.t1}[github.com/depictio/depictio](https://github.com/depictio/depictio){.t2}]{.tt}]{.ln}
-[[]{.i .i-mdi-school-outline}[[Training material]{.t1}[Learn › Hands-on courses](https://depictio.github.io/depictio-docs/latest/tutorials/workshop/){.t2}]{.tt}]{.ln}
+[[]{.i .i-mdi-school-outline}[[Training material]{.t1}[Learn › Hands-on courses](https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/){.t2}]{.tt}]{.ln}
 [[]{.i .i-mdi-book-open-variant}[[Documentation]{.t1}[depictio.github.io/depictio-docs](https://depictio.github.io/depictio-docs/latest/){.t2}]{.tt}]{.ln}
 [[]{.i .i-mdi-web}[[Public dashboards]{.t1}[showcases.depictio.embl.org](https://showcases.depictio.embl.org/){.t2}]{.tt}]{.ln}
 :::
@@ -749,7 +749,7 @@ Last line, quickly: it is not a run monitor, not a LIMS, and not a host for your
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/view/#guide" app="dashboards"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/view/#guide" app="dashboards"}
 :::
 
 ::: notes
@@ -989,7 +989,7 @@ Last line, quickly: it is not a run monitor, not a LIMS, and not a host for your
 :::
 
 ::: notes
-[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]
+[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/#export]
 
 [2:00] [LIVE DEMO: dashboard, gear, Dashboard settings, Export, on your own copy, then Dashboard only. The three screens are here as a backup. Only Dashboard only was run and checked; the report formats are shown as offered.] You have edited your copy; now, how do you hand it to someone who has no account, or no server? Dashboard settings, Export. Every format uses the filters you have right now. Four formats. Report, as HTML or PDF: the dashboard written up as a document, with a cover and text around the figures. Report plus dashboard: one HTML file to send, with the rendered report and the whole interactive dashboard one click away. Dashboard only, serverless: the interactive dashboard alone, as one HTML file that opens without a server. And a Quarto notebook, a .qmd: the report's source, to render and keep working in yourself. The workshop server has the static export and the notebook export switched on; both are off by default in 1.24.0.
 
@@ -1334,13 +1334,13 @@ Dashboard on `joined_penguins`: **Interactive** `species`, **Figure** bill × fl
 
 [Training material › 4. Create a project from files › Hands-on 4a]{.yt-where}
 
-[depictio.github.io/depictio-docs/tutorials/workshop/from-a-file]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#create-the-project]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file/#create-the-project]
 
 [NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
 
@@ -1353,7 +1353,7 @@ Dashboard on `joined_penguins`: **Interactive** `species`, **Figure** bill × fl
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/from-a-file/#create-the-project"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/from-a-file/#create-the-project"}
 :::
 
 ::: notes
@@ -1471,13 +1471,13 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 
 [Training material › 4. Create a project from files › Hands-on 4b]{.yt-where}
 
-[depictio.github.io/depictio-docs/tutorials/workshop/from-a-file]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#share-it-your-group-then-everyone]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file/#share-it-your-group-then-everyone]
 
 [NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
 
@@ -1488,7 +1488,7 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 
 [[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
-::: {.workspace doc="tutorials/workshop/from-a-file/#share-it-your-group-then-everyone"}
+::: {.workspace doc="tutorials/workshop-2026-12/day1/from-a-file/#share-it-your-group-then-everyone"}
 :::
 
 ::: notes
@@ -1872,7 +1872,7 @@ On the Gentoo figure, the blue dot, **Before | Now**: how many new points?
 [Training material › 5. Follow a new run (optional)]{.t-cap}
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/new-run-and-versions/#append-the-2009-season]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/new-run-and-versions/#append-the-2009-season]
 
 [6:00] [FLAG: What's new needs DEPICTIO_DASHBOARD_VERSIONS_CHANGES_SINCE_ENABLED, on in values-embl-workshop.yaml.] Download the two 2009 files from the chat. In your project, the database icon on the physical_features row is Manage data: drop physical_features_2009.csv and click Append folders, once. Then the same on demographic_data with demographic_data_2009.csv. Measurements first: the join keeps every penguin of the census, so after the measurements nothing changes yet, and after the census the 119 new penguins arrive in joined_penguins with their measurements. You did not touch joined_penguins: Depictio rebuilds it after each append. Split stays greyed: an append adds rows, not a new run, so Before | Now is the view that shows them. Reload your dashboard and open What's new, the clock icon with a number left of the gear: joined_penguins went from 223 to 342 rows. Your dashboard comes back with Gentoo still selected from your last visit: do not click Gentoo again, that clears the filter. On the Gentoo figure, the blue dot, then Before | Now: 80 points before, 123 now, 43 new. Mark as seen only after that: it removes the blue dot. Appended twice by mistake? Unlock the table, Version history, and restore the version from before the second append: the join follows.
 
@@ -1912,7 +1912,7 @@ A folder on the server's own disk works only when Depictio runs on that machine 
 :::
 
 ::: notes
-[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/reference/#where-data-can-come-from]
+[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/reference/#where-data-can-come-from]
 
 [1:15] Backup, optional in episode 3 of the training material: where data can come from. Three sources. An S3 bucket: a public one, a private one with credentials, another S3-compatible storage; Google Cloud Storage is in progress. Today you read the public bucket of the test run. A URL: one file by its https address, which is the optional exercise at the end of episode 3. Your computer: upload files or whole folders, which is what you did with sampling_sites.tsv. Each source can be reached from the browser, as today, or from the command line; that second interface, and the end of a Nextflow run, are for tomorrow, on Day 2. One limit: a folder on the server's own disk only works when Depictio runs on that machine, so local, Docker with mounted disks, or the Python bundle. It does not work on today's server.
 :::

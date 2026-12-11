@@ -222,7 +222,7 @@ Questions
 ::: r
 ::: lk
 [[]{.i .i-mdi-star}[[Star us on GitHub]{.t1}[github.com/depictio/depictio](https://github.com/depictio/depictio){.t2}]{.tt}]{.ln}
-[[]{.i .i-mdi-school-outline}[[Training material]{.t1}[Learn › Hands-on courses](https://depictio.github.io/depictio-docs/latest/tutorials/workshop/){.t2}]{.tt}]{.ln}
+[[]{.i .i-mdi-school-outline}[[Training material]{.t1}[Learn › Hands-on courses](https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/){.t2}]{.tt}]{.ln}
 [[]{.i .i-mdi-book-open-variant}[[Documentation]{.t1}[depictio.github.io/depictio-docs](https://depictio.github.io/depictio-docs/latest/){.t2}]{.tt}]{.ln}
 [[]{.i .i-mdi-web}[[Public dashboards]{.t1}[showcases.depictio.embl.org](https://showcases.depictio.embl.org/){.t2}]{.tt}]{.ln}
 :::

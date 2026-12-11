@@ -190,7 +190,7 @@ local function menti(el)
   return raw('<div class="menti-live">' .. frame(src) .. '</div>')
 end
 
--- ::: {.docpage src="tutorials/workshop/view/#guide" title="..." part=true}
+-- ::: {.docpage src="tutorials/workshop-2026-12/day1/view/#guide" title="..." part=true}
 -- -> a lesson page in an iframe, under a bar: previous slide, full screen, open in a
 -- new tab, next slide (after.html). Full tab opens the page in the Docs / Depictio
 -- panel (after.html), over the whole browser tab. src is relative to the deck's `docs-base`
@@ -240,7 +240,7 @@ end
 local function docpage(el) return framepage(el, "doc") end
 local function apppage(el) return framepage(el, "app") end
 
--- ::: {.workspace doc="tutorials/workshop/view/#multiqc" app="dashboards"} -> the place, on
+-- ::: {.workspace doc="tutorials/workshop-2026-12/day1/view/#multiqc" app="dashboards"} -> the place, on
 -- this slide, where the docs and the Depictio server show side by side (after.html).
 -- doc= and app= are optional: without them each side follows the slides.
 local function workspace(el)

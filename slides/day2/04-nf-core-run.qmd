@@ -233,20 +233,20 @@ $ depictio ingest viralrecon/ \
 
 [Training material › Depictio: build and share › 2. An nf-core run from the terminal]{.yt-where}
 
-[depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run]{.yt-url}
+[depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/nf-core-run]{.yt-url}
 
 [[]{.i .i-mdi-message-text-outline}Link in chat · stuck? DocBot]{.yt-chat}
 :::
 
 ::: notes
-[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]
+[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/nf-core-run/]
 
 [10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip with the curl line of the lesson page, 1.3 megabytes, into ~/depictio-workshop, and unzip it there. It is not the zip of episode 1: this one is a complete nf-core run, with its pipeline_info folder, which is what lets the CLI find the template; the episode 1 one had none. Then the dry run, with a project name of your own: always pass `--project`, without it the template's default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without `--dry-run`, with `--rich-tables`: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.
 :::
 
 ## Hands-on 2: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
 
-::: {.workspace doc="tutorials/workshop-cli/nf-core-run/#warm-up" app="projects"}
+::: {.workspace doc="tutorials/workshop-2026-12/day2/nf-core-run/#warm-up" app="projects"}
 :::
 
 ::: notes
