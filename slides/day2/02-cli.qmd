@@ -108,7 +108,7 @@ s3_storage: [[3]]
 ::: {.cols .d2ready widths="1.35fr 1fr"}
 ```{.term .console .framed style="font-size:14.5px;line-height:1.6;padding:14px 20px;"}
 $ depictio --version
-Depictio CLI version: 1.24.10
+Depictio CLI version: 1.24.11
 $ depictio config check
 • Server: https://… (configuration ~/.depictio/CLI.yaml)
 • Checking server accessibility...
@@ -126,7 +126,7 @@ $ depictio config check
 
 [Ready]{.nm}
 
-[**1.24.10** and the three ✓ lines.\
+[**1.24.11** and the three ✓ lines.\
 Keep the terminal open.]{.ds}
 
 :::
@@ -146,7 +146,7 @@ write in the **chat**.]{.ds}
 :::
 
 ::: notes
-[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.10. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
+[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.11. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
 :::
 
 ## The CLI runs [where your files are]{.acc} {.wide .nw}
@@ -205,11 +205,11 @@ write in the **chat**.]{.ds}
 ::: {.ib .now}
 [Today, on the hub]{.tg}
 
-[**Nothing to install**: the CLI **1.24.10** is in the image]{.d}
+[**Nothing to install**: the CLI **1.24.11** is in the image]{.d}
 :::
 
 ::: {.ib}
-[Elsewhere]{.tg} `pip install "depictio[multiqc,builder]==1.24.10"`
+[Elsewhere]{.tg} `pip install "depictio[multiqc,builder]==1.24.11"`
 
 [**multiqc** reads MultiQC reports · **builder** is the **Project Builder**]{.d}
 :::
