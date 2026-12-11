@@ -24,7 +24,8 @@
 [2:15] The Edit button in the bottom toolbar switches the dashboard to editing. The plus button then offers a component or a section, and a component opens a chooser: you can start a new component, or pick a ready-made one from the catalogue of what Depictio recognised in your data. A new component takes three steps: the type, the data collection, and the design, with a live preview. In this clip I add a scatter plot from the differential abundance table: log fold change against significance, coloured by contrast. It appears in the tab, and you can drag it where you want it and resize it.
 :::
 
-## Components: [Figure and Advanced viz]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+## Components: [Figure]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
 
 ::: {.blocks .app .focus}
 ::: {.bk .c-figure .fragment .fx fragment-index="1"}
@@ -106,115 +107,6 @@
 
 :::
 
-::: {.bk .c-advviz .fragment .fx fragment-index="2"}
-[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
-
-[Advanced viz]{.nm}
-
-[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
-
-:::
-
-::: {.bk .c-soon}
-[[]{.i .i-mdi-microscope}]{.tile .soon}
-
-[Bioimage]{.nm}
-
-[OME-Zarr images, in a viewer]{.ds}
-
-[Next]{.tg .soon}
-:::
-
-:::
-
-[**Figure**: you pick the type and the columns. **Advanced viz**: a ready-made analysis plot, such as a volcano.]{.t-cap}
-
-::: notes
-[0:30] [CLICKS: figure, advanced viz] Clicking plus opens this chooser: ten types of component, and each reads one data collection. First the Figure: the type is yours, scatter, bar, box, and so are the columns. [CLICK] Then the Advanced viz: a ready-made analysis plot for a type of result, such as a volcano plot. You will build one of each in the exercise.
-:::
-
-## Components: [KPI and filters]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
-
-::: {.blocks .app .focus}
-::: {.bk .c-figure}
-[[]{.i .i-mdi-graph-box}]{.tile}
-
-[Figure]{.nm}
-
-[Interactive data visualizations]{.ds}
-
-:::
-
-::: {.bk .c-card .fragment .fx fragment-index="1"}
-[[]{.i .i-formkit-number}]{.tile}
-
-[Card]{.nm}
-
-[KPI cards: a summary value, such as a count or a median]{.ds}
-
-:::
-
-::: {.bk .c-interactive .fragment .fx fragment-index="2"}
-[[]{.i .i-bx-slider-alt}]{.tile}
-
-[Interactive]{.nm}
-
-[Interactive data controls]{.ds}
-
-:::
-
-::: {.bk .c-table}
-[[]{.i .i-octicon-table-24}]{.tile}
-
-[Table]{.nm}
-
-[Data tables and grids]{.ds}
-
-:::
-
-::: {.bk .c-multiqc}
-[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
-
-[MultiQC]{.nm}
-
-[MultiQC quality control reports and visualizations]{.ds}
-
-:::
-
-::: {.bk .c-image}
-[[]{.i .i-mdi-image-area}]{.tile}
-
-[Image]{.nm}
-
-[Interactive image grid with modal viewer]{.ds}
-:::
-
-::: {.bk .c-map}
-[[]{.i .i-mdi-map-marker-multiple}]{.tile}
-
-[Map]{.nm}
-
-[Geospatial map visualization with markers]{.ds}
-
-:::
-
-::: {.bk .c-jbrowse}
-[[]{.i .i-mdi-dna}]{.tile}
-
-[Genome browser]{.nm}
-
-[Genome browser over a collection of genomic tracks]{.ds}
-:::
-
-::: {.bk .c-text}
-[[]{.i .i-mdi-text-box-edit}]{.tile}
-
-[Text]{.nm}
-
-[Section headings and notes to document the dashboard]{.ds}
-
-:::
-
 ::: {.bk .c-advviz}
 [[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
 
@@ -236,10 +128,10 @@
 
 :::
 
-[**Card**: one KPI, such as a count or a median. **Interactive**: the filters that narrow every component that reads the same data.]{.t-cap}
+[**Figure**: you pick the type and the columns. Interactive data visualizations, from a scatter to a box plot.]{.t-cap}
 
 ::: notes
-[0:20] [CLICKS: card, interactive] Two more types you have already used as a reader. [CLICK 1] The Card shows one KPI: a count, a median, a range. It can carry a breakdown, and the bonus of the exercise builds one. [CLICK 2] Interactive components are the filters: a pick in one of them narrows every component that reads the same data, linked collections included.
+[0:30] [CLICK] Clicking plus opens this chooser: ten types of component, and each reads one data collection. [CLICK] First the Figure: the type is yours, scatter, bar, box, and so are the columns. It is the component you will use the most. How it is built comes next: three steps, then two ways, the interface or a line of Python.
 :::
 
 ## Every component [in three steps]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
@@ -333,6 +225,115 @@ Code Mode gives the same figure in one line of Python with Plotly Express: df is
 And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters. Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are available; the code runs restricted, on the server.
 :::
 
+## Components: [Advanced viz]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+::: {.blocks .app .focus}
+::: {.bk .c-figure}
+[[]{.i .i-mdi-graph-box}]{.tile}
+
+[Figure]{.nm}
+
+[Interactive data visualizations]{.ds}
+
+:::
+
+::: {.bk .c-card}
+[[]{.i .i-formkit-number}]{.tile}
+
+[Card]{.nm}
+
+[KPI cards: a summary value, such as a count or a median]{.ds}
+
+:::
+
+::: {.bk .c-interactive}
+[[]{.i .i-bx-slider-alt}]{.tile}
+
+[Interactive]{.nm}
+
+[Interactive data controls]{.ds}
+
+:::
+
+::: {.bk .c-table}
+[[]{.i .i-octicon-table-24}]{.tile}
+
+[Table]{.nm}
+
+[Data tables and grids]{.ds}
+
+:::
+
+::: {.bk .c-multiqc}
+[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
+
+[MultiQC]{.nm}
+
+[MultiQC quality control reports and visualizations]{.ds}
+
+:::
+
+::: {.bk .c-image}
+[[]{.i .i-mdi-image-area}]{.tile}
+
+[Image]{.nm}
+
+[Interactive image grid with modal viewer]{.ds}
+:::
+
+::: {.bk .c-map}
+[[]{.i .i-mdi-map-marker-multiple}]{.tile}
+
+[Map]{.nm}
+
+[Geospatial map visualization with markers]{.ds}
+
+:::
+
+::: {.bk .c-jbrowse}
+[[]{.i .i-mdi-dna}]{.tile}
+
+[Genome browser]{.nm}
+
+[Genome browser over a collection of genomic tracks]{.ds}
+:::
+
+::: {.bk .c-text}
+[[]{.i .i-mdi-text-box-edit}]{.tile}
+
+[Text]{.nm}
+
+[Section headings and notes to document the dashboard]{.ds}
+
+:::
+
+::: {.bk .c-advviz .fragment .fx fragment-index="1"}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
+
+[Advanced viz]{.nm}
+
+[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+
+:::
+
+::: {.bk .c-soon}
+[[]{.i .i-mdi-microscope}]{.tile .soon}
+
+[Bioimage]{.nm}
+
+[OME-Zarr images, in a viewer]{.ds}
+
+[Next]{.tg .soon}
+:::
+
+:::
+
+[**Advanced viz**: a ready-made analysis plot for a type of result, such as a volcano.]{.t-cap}
+
+::: notes
+[0:20] [CLICK] The Advanced viz is the other plot component: not a type you pick and columns you map, but a ready-made analysis plot for a type of result, such as a volcano plot for a differential abundance table. Next: what exists, how Depictio finds the one that fits your table, and what goes in and out. You will build one in the exercise.
+:::
+
 ## Advanced viz: [what is available]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
 
 ```{=html}
@@ -360,47 +361,57 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 
 ```{=html}
 <style>
-.avk { position: relative; width: 948px; height: 322px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; }
+.avk { position: relative; width: 948px; height: 336px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; }
 .avk * { box-sizing: border-box; }
-.avk .ktab { position: absolute; left: 0; top: 0; width: 948px; height: 40px; border: 2px solid #12b886; border-radius: 10px; background: #e6faf3; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; }
-.avk .ktab b { font-size: 15px; color: #0b8a66; margin-right: 6px; }
-.avk .kc { display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; height: 40px; padding: 0 9px; border-radius: 8px; border: 1.5px solid; font-size: 13px; line-height: 1.15; white-space: nowrap; }
-.avk .kc small { font-family: Inter, sans-serif; font-size: 11.5px; font-weight: 600; color: #495057; }
-.avk .kc small .ty { color: #1971c2; } .avk .kc small .nm { color: #7048e8; }
-.avk .kc.ok { background: #e6faf3; border-color: #12b886; color: #0b6e53; }
-.avk .kc.half { background: #fff4e0; border-color: #f59f00; border-style: dashed; color: #b25e00; }
-.avk .kc.shape { background: #edf2ff; border-color: #748ffc; border-style: dashed; color: #3b5bdb; }
-.avk .kc.dt { background: #fff; border-color: #ced4da; color: #495057; flex-direction: row; align-items: center; gap: 6px; height: 28px; padding: 0 8px; font-size: 13px; }
-.avk .kc.dt i { font-style: normal; font-size: 12px; font-weight: 600; opacity: .8; font-family: Inter, sans-serif; }
-.avk .kmono { font-family: "JetBrains Mono", Menlo, monospace; }
+.avk .mono { font-family: "JetBrains Mono", Menlo, monospace; }
+.avk .dty { font-family: Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 13px; border-radius: 5px; padding: 0 7px; line-height: 21px; white-space: nowrap; }
+.avk .dty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
+.avk .dty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
+.avk .strip { position: absolute; left: 0; top: 0; width: 948px; height: 44px; border: 2px solid #12b886; border-radius: 10px; background: #e6faf3; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; }
+.avk .strip b { font-size: 15px; color: #0b8a66; margin-right: 4px; }
+.avk .strip .c { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 8px; border-radius: 7px; border: 1.5px solid #ced4da; background: #fff; font-size: 14px; }
 .avk .kh { position: absolute; top: 50px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #868e96; }
-.avk .kname { position: absolute; left: 8px; width: 122px; height: 46px; display: flex; align-items: center; font-size: 15px; font-weight: 700; line-height: 17px; }
-.avk .kchips { position: absolute; left: 134px; height: 46px; display: flex; align-items: center; gap: 6px; }
-.avk .kbar { position: absolute; left: 700px; height: 22px; border-radius: 0 5px 5px 0; background: #adb5bd; }
-.avk .kbar.on { background: var(--adv); }
-.avk .kval { position: absolute; width: 56px; text-align: right; padding-right: 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: #fff; }
-.avk .kaxis { position: absolute; left: 700px; top: 64px; height: 236px; border-left: 2px solid #adb5bd; }
-.avk .kdl { position: absolute; left: 860px; top: 62px; height: 238px; border-left: 2px dashed var(--adv); }
-.avk .krec { position: absolute; left: 785px; top: 46px; width: 150px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); }
-.avk .kmore { position: absolute; left: 8px; top: 286px; font-size: 14px; color: #868e96; }
-.avk-l { width: 948px; margin: 4px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 16.5px; line-height: 1.4; }
+.avk .kname { position: absolute; left: 0; width: 122px; height: 62px; display: flex; align-items: center; font-size: 15px; font-weight: 700; line-height: 17px; }
+.avk .cell { position: absolute; width: 238px; height: 62px; border: 2px solid; border-radius: 9px; padding: 3px 6px 0; }
+.avk .cell .role { font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+.avk .cell .pl { display: flex; gap: 4px; align-items: center; margin-top: 2px; }
+.avk .cell .pl span { font-size: 12.5px; font-weight: 700; line-height: 22px; padding: 0 5px; border-radius: 5px; white-space: nowrap; }
+.avk .cell .pl .f { background: #fff; border: 1px solid #ced4da; color: #495057; font-weight: 600; }
+.avk .pl .ok { background: #12b886; color: #fff; }
+.avk .pl .no { background: #e03131; color: #fff; }
+.avk .pl .any { background: #e9ecef; color: #495057; }
+.avk .cell.ok { background: #e6faf3; border-color: #12b886; }
+.avk .cell.half { background: #fff4e0; border-color: #f59f00; border-style: dashed; }
+.avk .cell.shape { background: #edf2ff; border-color: #748ffc; border-style: dashed; }
+.avk .sc { position: absolute; left: 856px; width: 92px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: #f1f3f5; color: #495057; }
+.avk .sc b { font-size: 24px; line-height: 26px; }
+.avk .sc small { font-size: 12px; font-weight: 700; }
+.avk .sc.rec { background: var(--adv); color: #fff; }
+.avk .kmore { position: absolute; left: 0; top: 298px; font-size: 13.5px; color: #868e96; }
+.avk-l { width: 948px; margin: 6px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 16.5px; line-height: 1.4; }
 .avk-l .t { font-weight: 600; color: #1c1c2e; }
-.avk-l .r { display: flex; align-items: center; gap: 18px; margin-top: 6px; flex-wrap: nowrap; font-size: 15px; white-space: nowrap; }
-.avk-l .r > span { display: flex; align-items: center; gap: 8px; }
+.avk-l .r { display: flex; align-items: center; gap: 22px; margin-top: 6px; font-size: 15px; white-space: nowrap; }
+.avk-l .r > span { display: flex; align-items: center; gap: 7px; }
+.avk-l .pp { font-size: 13px; font-weight: 700; line-height: 22px; padding: 0 7px; border-radius: 5px; color: #fff; }
+.avk-l .pp.ok { background: #12b886; } .avk-l .pp.no { background: #e03131; } .avk-l .pp.any { background: #e9ecef; color: #495057; }
 </style>
-<div class="avk"><div class="ktab"><b>Your table: ancombc_results</b><span class="kc dt kmono">id<i>String</i></span><span class="kc dt kmono">contrast<i>String</i></span><span class="kc dt kmono">lfc<i>Float64</i></span><span class="kc dt kmono">q_val<i>Float64</i></span><span class="kc dt kmono">&hellip;</span></div>
-<div class="kh" style="left:134px;">Columns each kind needs, filled by your table</div><div class="kh" style="left:700px;">Score</div>
-<div class="fragment" data-fragment-index="1"><div class="kname" style="top:76px;">Volcano plot</div><div class="kchips" style="top:76px;"><span class="kc ok kmono">&#10003; feature_id<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc ok kmono">&#10003; effect_size<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc ok kmono">&#10003; significance<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span></div><div class="kname" style="top:128px;">Differential-abundance bars</div><div class="kchips" style="top:128px;"><span class="kc ok kmono">&#10003; feature_id<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc ok kmono">&#10003; contrast<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc ok kmono">&#10003; lfc<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span></div><div class="kname" style="top:180px;">Scatter (X/Y)</div><div class="kchips" style="top:180px;"><span class="kc shape kmono">&#8776; x<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name any</span></small></span><span class="kc shape kmono">&#8776; y<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name any</span></small></span><span class="kc shape kmono">&#8776; label<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name any</span></small></span></div><div class="kname" style="top:232px;">MA plot</div><div class="kchips" style="top:232px;"><span class="kc ok kmono">&#10003; feature_id<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc ok kmono">&#10003; log2_fold_change<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10003;</span></small></span><span class="kc half kmono">~ avg_log_intensity<small><span class="ty">type &#10003;</span> &middot; <span class="nm">name &#10007;</span></small></span></div><div class="kmore">&hellip; 45 more kinds</div></div>
-<div class="fragment" data-fragment-index="2"><div class="kaxis"></div><div class="kdl"></div><div class="krec">Recommended &ge; 0.8</div><div class="kbar on" style="top:89px;width:200px;"></div><div class="kval" style="top:89px;left:844px;">1.00</div><div class="kbar on" style="top:141px;width:200px;"></div><div class="kval" style="top:141px;left:844px;">1.00</div><div class="kbar on" style="top:193px;width:160px;"></div><div class="kval" style="top:193px;left:804px;">0.80</div><div class="kbar " style="top:245px;width:150px;"></div><div class="kval" style="top:245px;left:794px;">0.75</div></div>
+<div class="avk"><div class="strip"><b>Your table: ancombc_results</b><span class="c mono">id<i class="dty s">String</i></span><span class="c mono">contrast<i class="dty s">String</i></span><span class="c mono">lfc<i class="dty f">Float64</i></span><span class="c mono">q_val<i class="dty f">Float64</i></span><span class="c mono">&hellip;</span></div>
+<div class="kh" style="left:124px;">Each kind needs these columns: found in your table, then checked</div><div class="kh" style="left:856px;">Score</div>
+<div class="fragment" data-fragment-index="1"><div class="kname" style="top:70px;">Volcano plot</div><div class="cell ok" style="left:124px;top:70px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:70px;"><div class="role mono">effect_size</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:612px;top:70px;"><div class="role mono">significance</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div>
+<div class="kname" style="top:136px;">Differential-abundance bars</div><div class="cell ok" style="left:124px;top:136px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:136px;"><div class="role mono">contrast</div><div class="pl"><span class="f mono">&larr; contrast</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:612px;top:136px;"><div class="role mono">lfc</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div>
+<div class="kname" style="top:202px;">Scatter (X/Y)</div><div class="cell shape" style="left:124px;top:202px;"><div class="role mono">x</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="any">any</span></div></div><div class="cell shape" style="left:368px;top:202px;"><div class="role mono">y</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="any">any</span></div></div><div class="cell shape" style="left:612px;top:202px;"><div class="role mono">label</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="any">any</span></div></div>
+<div class="kname" style="top:268px;">MA plot</div><div class="cell ok" style="left:124px;top:268px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:268px;"><div class="role mono">log2_fold_change</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell half" style="left:612px;top:268px;"><div class="role mono">avg_log_intensity</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="no">name &#10007;</span></div></div>
+</div>
+<div class="fragment" data-fragment-index="2"><div class="sc rec" style="top:70px;"><b>1.00</b><small>recommended</small></div><div class="sc rec" style="top:136px;"><b>1.00</b><small>recommended</small></div><div class="sc rec" style="top:202px;"><b>0.80</b><small>recommended</small></div><div class="sc " style="top:268px;"><b>0.75</b><small>capped</small></div></div>
 </div>
 <div class="avk-l">
-<div><span class="t">Each column a kind needs is checked twice:</span> its <b style="color:#1971c2">type</b> (text or number) and its <b style="color:#7048e8">name</b> (one of the names the kind knows, such as lfc or log2fc for an effect size).</div>
-<div class="r"><span><i class="kc ok kmono" style="height:26px;">&#10003;</i>type + name: 1</span><span><i class="kc half kmono" style="height:26px;">~</i>type only: 0.5</span><span><i class="kc shape kmono" style="height:26px;">&#8776;</i>no name needed: shape</span><span style="color:#1c1c2e;font-weight:600;">Score = average; from 0.8, recommended</span></div>
+<div><span class="t">Each column is checked twice.</span> <b>Type</b>: does its type fit (text or number)? <b>Name</b>: is it a name the kind knows, such as lfc or log2fc for an effect size? 45 more kinds are checked the same way.</div>
+<div class="r"><span><i class="pp ok">&#10003;</i>fits</span><span><i class="pp no">&#10007;</i>does not fit</span><span><i class="pp any">any</i>no name needed</span><span style="color:#1c1c2e;font-weight:600;">Score: average, 1 type and name, 0.5 type only. From 0.8: recommended</span></div>
 </div>
 ```
 
 ::: notes
-[0:40] [CLICKS: what each kind needs, the scores] You pick a data collection, and Depictio compares its columns, names and types, with every kind of advanced viz. Each kind needs a few columns: the volcano plot a feature, an effect size and a significance; the differential-abundance bars a feature, a contrast and a log fold change; the scatter just two numbers and a label; the MA plot an average intensity as well. A column fills a role with a score of 1 if its type and a known name fit, 0.5 if only the type fits; the score of the kind is the average. [CLICK] Here the volcano plot and the bars score 1, the scatter 0.8 on the shape of the table, and the MA plot only 0.75: no column is named like an average intensity. From 0.8 a kind is recommended; the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
+[0:40] [CLICKS: what each kind needs, the scores] You pick a data collection, and Depictio compares its columns with every kind of advanced viz. Each kind needs a few columns, here in the cells: the volcano plot a feature, an effect size and a significance. Next to each role you see the column of your table that fills it, then two checks: its type, String or Float, and its name. Green fits, red does not. For the volcano plot id, lfc and q_val all fit on both checks. The scatter only asks for the shape: two numbers and a label, any name will do. The MA plot needs an average intensity: q_val is a number, so the type fits, but no column is named like an intensity, so the name check is red. [CLICK] A column with type and name scores 1, type only 0.5, and the score of the kind is the average, but a kind with a role no name matches is capped at 0.75. So the volcano plot and the bars score 1, the scatter 0.8 on the shape of the table, and the MA plot 0.75. From 0.8 a kind is recommended; the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
 :::
 
 ## Advanced viz: [why the volcano fits: a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
@@ -488,6 +499,180 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 
 ::: notes
 [0:45] Think of an advanced viz as a function: a schema in, a plot out. Each kind declares the columns it needs, with a type and the names it knows. The volcano plot needs three roles: a feature, text, with names such as id or gene; an effect size, a number named lfc, log2fc or fc; and a significance, a number named q_val, padj or fdr. Depictio compares the schema of your table with these roles: the type of each column, and its name. Here id, lfc and q_val each fit a role, so the volcano plot scores 1. A column with the right type but an unknown name gives 0.5, a wrong type gives 0, and the score is the average over the roles. From 0.8 a kind is recommended; the others stay pickable. The columns found are filled in for you, and the output is the plot, with its own controls.
+:::
+
+## Components: [KPI and filters]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+::: {.blocks .app .focus}
+::: {.bk .c-figure}
+[[]{.i .i-mdi-graph-box}]{.tile}
+
+[Figure]{.nm}
+
+[Interactive data visualizations]{.ds}
+
+:::
+
+::: {.bk .c-card .fragment .fx fragment-index="1"}
+[[]{.i .i-formkit-number}]{.tile}
+
+[Card]{.nm}
+
+[KPI cards: a summary value, such as a count or a median]{.ds}
+
+:::
+
+::: {.bk .c-interactive .fragment .fx fragment-index="1"}
+[[]{.i .i-bx-slider-alt}]{.tile}
+
+[Interactive]{.nm}
+
+[Interactive data controls]{.ds}
+
+:::
+
+::: {.bk .c-table}
+[[]{.i .i-octicon-table-24}]{.tile}
+
+[Table]{.nm}
+
+[Data tables and grids]{.ds}
+
+:::
+
+::: {.bk .c-multiqc}
+[![](assets/brand/multiqc_light.svg)]{.tile .mqc}
+
+[MultiQC]{.nm}
+
+[MultiQC quality control reports and visualizations]{.ds}
+
+:::
+
+::: {.bk .c-image}
+[[]{.i .i-mdi-image-area}]{.tile}
+
+[Image]{.nm}
+
+[Interactive image grid with modal viewer]{.ds}
+:::
+
+::: {.bk .c-map}
+[[]{.i .i-mdi-map-marker-multiple}]{.tile}
+
+[Map]{.nm}
+
+[Geospatial map visualization with markers]{.ds}
+
+:::
+
+::: {.bk .c-jbrowse}
+[[]{.i .i-mdi-dna}]{.tile}
+
+[Genome browser]{.nm}
+
+[Genome browser over a collection of genomic tracks]{.ds}
+:::
+
+::: {.bk .c-text}
+[[]{.i .i-mdi-text-box-edit}]{.tile}
+
+[Text]{.nm}
+
+[Section headings and notes to document the dashboard]{.ds}
+
+:::
+
+::: {.bk .c-advviz}
+[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
+
+[Advanced viz]{.nm}
+
+[Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+
+:::
+
+::: {.bk .c-soon}
+[[]{.i .i-mdi-microscope}]{.tile .soon}
+
+[Bioimage]{.nm}
+
+[OME-Zarr images, in a viewer]{.ds}
+
+[Next]{.tg .soon}
+:::
+
+:::
+
+[**Card**: a hero metric plus more, such as a median with its min and max. **Interactive**: the filters that narrow every component that reads the same data.]{.t-cap}
+
+::: notes
+[0:20] [CLICK] Two more types you have already used as a reader: the Card, KPIs with several metrics in one card, and the Interactive component, the filters. They work as a pair, and the next slide shows how.
+:::
+
+## Card and Interactive: [KPIs and filters]{.acc} {.wide pill="Edit mode" pill-icon="mdi-puzzle-outline"}
+
+```{=html}
+<style>
+.ci { position: relative; width: 948px; height: 304px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --int: #8BC34A; --car: #45B8AC; }
+.ci * { box-sizing: border-box; }
+.ci .pn { position: absolute; top: 6px; height: 292px; background: #fff; border: 2px solid var(--bc); border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.ci .nb { position: absolute; top: -13px; left: -13px; width: 28px; height: 28px; border-radius: 50%; background: var(--bc); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.ci .cfh { margin: 12px 18px 0; font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.ci .cfh .i, .ci .cfl .i { font-size: 20px; color: #5b8a1f; }
+.ci .cfl { margin: 10px 18px 4px; font-weight: 700; font-size: 14.5px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.ci .cfl .i { font-size: 17px; }
+.ci .sel { margin: 0 18px; height: 34px; border: 1.5px solid #ced4da; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; color: #adb5bd; background: #fff; }
+.ci .sel i { font-style: normal; font-size: 18px; color: #868e96; }
+.ci .sel.on { border-color: var(--int); box-shadow: 0 0 0 3px color-mix(in srgb, var(--int) 25%, #fff); }
+.ci .chip { line-height: 22px; background: color-mix(in srgb, var(--int) 22%, #fff); border: 1.5px solid var(--int); color: #3b5d0c; font-weight: 700; border-radius: 6px; padding: 0 8px; font-size: 14px; }
+.ci .chip b { margin-left: 7px; font-weight: 700; }
+.ci .rs { position: relative; margin: 8px 26px 4px; height: 8px; border-radius: 4px; background: #e9ecef; }
+.ci .rs .rg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--int); }
+.ci .rs .hd { position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--int); }
+.ci .rv { display: flex; justify-content: space-between; margin: 8px 18px 0; font-size: 13.5px; color: #868e96; }
+.ci .kt { position: absolute; top: 0; width: 204px; height: 244px; }
+.ci .kti { position: absolute; top: 14px; right: 14px; font-size: 38px; color: color-mix(in srgb, var(--car) 38%, #fff); line-height: 1; }
+.ci .ktt { position: absolute; left: 16px; top: 14px; font-weight: 700; font-size: 15px; }
+.ci .kth { position: absolute; left: 16px; top: 38px; font-weight: 800; font-size: 46px; line-height: 1.1; letter-spacing: -.5px; }
+.ci .kts { position: absolute; left: 16px; top: 92px; font-size: 13.5px; color: #868e96; }
+.ci .kt::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #dee2e6; border-radius: 12px; }
+.ci .bxp { position: absolute; left: 16px; right: 16px; top: 160px; height: 22px; }
+.ci .bxp .ln { position: absolute; top: 10px; height: 2px; background: #343a40; }
+.ci .bxp .bx { position: absolute; top: 2px; bottom: 2px; background: color-mix(in srgb, var(--car) 55%, #fff); border: 2px solid #343a40; border-radius: 2px; }
+.ci .bxp .md { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #212529; }
+.ci .bxl { position: absolute; left: 16px; right: 16px; top: 190px; display: flex; justify-content: space-between; font-size: 13.5px; color: #868e96; }
+.ci .bxl b { color: #1c1c2e; font-weight: 700; }
+.ci .hst { position: absolute; left: 16px; right: 16px; top: 128px; height: 64px; display: flex; align-items: flex-end; gap: 4px; }
+.ci .hst span { flex: 1; background: color-mix(in srgb, var(--car) 70%, #5c7cfa); border-radius: 2px 2px 0 0; min-height: 2px; }
+.ci .bl2 { position: absolute; left: 16px; right: 16px; top: 140px; display: flex; flex-direction: column; gap: 9px; }
+.ci .bl2 div { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.ci .bl2 em { font-style: normal; width: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci .bl2 .tr { flex: 1; height: 10px; border-radius: 5px; background: #e9ecef; position: relative; }
+.ci .bl2 .tr span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--car); }
+.ci .bl2 u { text-decoration: none; color: #868e96; width: 22px; text-align: right; }
+.ci-k { width: 948px; margin: 12px auto 0; display: flex; gap: 16px; font-family: Inter, sans-serif; }
+.ci-k .it { flex: 1; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--bc); background: color-mix(in srgb, var(--bc) 9%, #fff); }
+.ci-k .tl { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--bc); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.ci-k .nm { font-weight: 800; font-size: 18px; line-height: 22px; color: #1c1c2e; }
+.ci-k .nm small { font-weight: 600; font-size: 15px; color: #495057; }
+.ci-k .ds { font-size: 15px; line-height: 20px; color: #495057; }
+</style>
+<div class="ci">
+<div class="pn" style="left:0;width:268px;--bc:#8BC34A;"><span class="nb">1</span><div class="cfh"><span class="i i-mdi-filter-variant"></span>Filters</div><div class="cfl"><span class="i i-mdi-flask-outline"></span>Habitat</div><div class="sel"><span>Select habitat&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-test-tube"></span>Sample ID</div><div class="sel"><span>Select sample&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-chart-bell-curve"></span>Shannon diversity</div><div class="rs"><span class="rg"></span><span class="hd" style="left:0"></span><span class="hd" style="right:0"></span></div><div class="rv"><span>5.37</span><span>9.42</span></div><div class="fragment" data-fragment-index="1" style="position:absolute;inset:0;background:#fff;border-radius:12px;"><div class="cfh"><span class="i i-mdi-filter-variant"></span>Filters</div><div class="cfl"><span class="i i-mdi-flask-outline"></span>Habitat</div><div class="sel on"><span class="chip">Soil<b>&times;</b></span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-test-tube"></span>Sample ID</div><div class="sel"><span>Select sample&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-chart-bell-curve"></span>Shannon diversity</div><div class="rs"><span class="rg"></span><span class="hd" style="left:0"></span><span class="hd" style="right:0"></span></div><div class="rv"><span>5.37</span><span>9.42</span></div></div></div>
+<div class="pn" style="left:288px;width:660px;--bc:#45B8AC;"><span class="nb">2</span><div style="position:absolute;left:10px;top:20px;width:640px;height:250px;">
+<div style="position:absolute;left:0;top:0;width:100%;height:100%;"><div class="kt" style="left:0px;"><div class="kti"><span class="i i-mdi-chart-bell-curve"></span></div><div class="ktt">Shannon</div><div class="kth">7.70</div><div class="kts">median, with its spread</div><div class="bxp"><span class="ln" style="left:4%;right:4%"></span><span class="bx" style="left:28%;right:22%"></span><span class="md" style="left:56%"></span></div><div class="bxl"><span>5.37</span><b>7.70</b><span>9.42</span></div></div><div class="kt" style="left:214px;"><div class="kti"><span class="i i-mdi-numeric"></span></div><div class="ktt">Observed ASVs</div><div class="kth">816</div><div class="kts">median, with its distribution</div><div class="hst"><span style="height:55%"></span><span style="height:20%"></span><span style="height:12%"></span><span style="height:8%"></span><span style="height:6%"></span><span style="height:5%"></span><span style="height:4%"></span><span style="height:30%"></span><span style="height:45%"></span><span style="height:12%"></span><span style="height:8%"></span><span style="height:38%"></span></div></div><div class="kt" style="left:428px;"><div class="kti"><span class="i i-mdi-family-tree"></span></div><div class="ktt">Phyla</div><div class="kth">57</div><div class="kts">split by kingdom</div><div class="bl2"><div><em>Bacteria</em><span class="tr"><span style="width:92%"></span></span><u>52</u></div><div><em>Archaea</em><span class="tr"><span style="width:12%"></span></span><u>6</u></div><div><em>Unclassified</em><span class="tr"><span style="width:4%"></span></span><u>1</u></div></div></div></div>
+<div class="fragment" data-fragment-index="1" style="position:absolute;inset:0;background:#fff;border-radius:12px;"><div class="kt" style="left:0px;"><div class="kti"><span class="i i-mdi-chart-bell-curve"></span></div><div class="ktt">Shannon</div><div class="kth">6.84</div><div class="kts">median, with its spread</div><div class="bxp"><span class="ln" style="left:4%;right:20%"></span><span class="bx" style="left:14%;right:38%"></span><span class="md" style="left:38%"></span></div><div class="bxl"><span>5.37</span><b>6.84</b><span>8.10</span></div></div><div class="kt" style="left:214px;"><div class="kti"><span class="i i-mdi-numeric"></span></div><div class="ktt">Observed ASVs</div><div class="kth">412</div><div class="kts">median, with its distribution</div><div class="hst"><span style="height:60%"></span><span style="height:34%"></span><span style="height:22%"></span><span style="height:16%"></span><span style="height:12%"></span><span style="height:8%"></span><span style="height:6%"></span><span style="height:4%"></span><span style="height:3%"></span><span style="height:2%"></span><span style="height:1%"></span><span style="height:1%"></span></div></div><div class="kt" style="left:428px;"><div class="kti"><span class="i i-mdi-family-tree"></span></div><div class="ktt">Phyla</div><div class="kth">41</div><div class="kts">split by kingdom</div><div class="bl2"><div><em>Bacteria</em><span class="tr"><span style="width:92%"></span></span><u>37</u></div><div><em>Archaea</em><span class="tr"><span style="width:8%"></span></span><u>3</u></div><div><em>Unclassified</em><span class="tr"><span style="width:3%"></span></span><u>1</u></div></div></div></div>
+</div></div>
+</div>
+<div class="ci-k">
+<div class="it" style="--bc:#8BC34A;"><span class="tl"><span class="i i-bx-slider-alt"></span></span><div><div class="nm">Interactive <small>a filter on one column</small></div><div class="ds">select, slider, date range, by column type</div></div></div>
+<div class="it" style="--bc:#45B8AC;"><span class="tl"><span class="i i-formkit-number"></span></span><div><div class="nm">Card <small>a value and its spread</small></div><div class="ds">median, count, min, max, std dev, percentile&hellip;</div></div></div>
+</div>
+```
+
+::: notes
+[1:00] [CLICK: pick Soil in the filter] This is how it looks in a real dashboard. Left, the Interactive components, the filters: here a select on the habitat, a text column, and a range slider on the Shannon diversity, a number column. The type of filter follows the type of the column: select or multi-select for text, slider for numbers, date range for dates. Right, the Cards: each one has a value and more than the value: the median of the Shannon index with its spread, from the minimum to the maximum; the median of the observed ASVs with its distribution; the number of phyla split by kingdom. The aggregation is yours to choose: count, sum, average, median, min, max, standard deviation, percentile. [CLICK] Pick one habitat: the filter narrows the data, and every Card is recomputed, as is every other component that reads the same data collection. The numbers after the click are illustrative. You build a card in the bonus of the exercise.
 :::
 
 ## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
