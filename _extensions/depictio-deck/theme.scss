@@ -1462,6 +1462,15 @@ section.closing .funding { margin-top: auto; }
 .blocks.app .bk .ds { font-size: 13px; }
 .blocks.app .bk .tg { position: absolute; top: 8px; right: 8px; margin: 0; }
 .blocks.app .bk.today { background: #fff; box-shadow: 0 0 0 2px #18A86055, var(--shadow); }
+// 11 tiles: an 8-column grid, two columns each, the last row of three centred (no empty corner).
+.blocks.app { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.blocks.app .bk { grid-column: span 2; }
+.blocks.app .bk:nth-child(9) { grid-column: 2 / span 2; }
+.blocks.app { flex: none; grid-auto-rows: auto; gap: 8px 10px; }
+.blocks.app .bk { padding: 8px 10px; gap: 3px; }
+.blocks.app .bk .tile { width: 36px; height: 36px; border-radius: 10px; }
+.blocks.app .bk .tile .i { font-size: 20px; } .blocks.app .bk .tile img { width: 22px; height: 22px; }
+.blocks.app + .t-cap { margin-top: 8px; }
 
 // Slide 4: a colour per step, with what the step looks like.
 .mock { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 10px; border-radius: 10px; background: var(--gray-0); border: 1px solid var(--hair); }
@@ -1841,6 +1850,10 @@ section.sec-why::before, section.sec-run::before, section.sec-nfcore::before, se
 // The bottom line: a neutral well, no accent fill.
 .message { background: var(--well); color: var(--gray-7); font-size: 16px; }
 .message strong { color: var(--gray-9); font-weight: 650; }
+// The feedback line of Next steps: a rounded well with the form's QR code on the left.
+.message.fb { border-radius: var(--radius); padding: 10px 22px 10px 14px; gap: 16px; text-align: left; max-width: 900px; font-size: 17px; }
+.message.fb p { margin: 0; display: flex; align-items: center; gap: 10px; }
+.message.fb img.qrfb { width: 92px; height: 92px; flex: none; background: #fff; border-radius: 10px; padding: 4px; }
 
 // Three starting points and the comparison grid, in paper.
 .uc .ucard { border: 0; box-shadow: var(--shadow); }

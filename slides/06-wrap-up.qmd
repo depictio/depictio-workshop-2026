@@ -31,8 +31,8 @@ Search its name. None? Take **viralrecon**.
 **Overview** first, then any tab: hover, click, one **filter**.
 :::
 
-::: {.card .hstep num="4" icon="mdi-message-text-outline" title="In the chat"}
-The **pipeline** you opened, and the component you **liked most**.
+::: {.card .hstep num="4" icon="mdi-camera-outline" title="Screenshot in the chat"}
+The component you **liked most**, and its **pipeline**.
 :::
 :::
 
@@ -52,7 +52,73 @@ The **pipeline** you opened, and the component you **liked most**.
 ::: notes
 [PASTE IN CHAT: https://showcases.depictio.embl.org/dashboards]
 
-[5:00] Five minutes. Open the showcases server and search a pipeline you have already worked with; none, or not there? Take viralrecon. Read its Overview first, then open any tab: hover, click a row, try one filter, as this morning. Then post in the chat the pipeline you opened and the component you liked most. I read a few of them aloud at the end, and we look at one or two together.
+[5:00] Five minutes. Open the showcases server and search a pipeline you have already worked with; none, or not there? Take viralrecon. Read its Overview first, then open any tab: hover, click a row, try one filter, as this morning. Then paste in the Zoom chat a screenshot of the component you liked most, and the name of the pipeline. I show a few of them at the end, and we look at one or two together.
+:::
+
+## Public dashboards: [advanced use cases]{.acc} {.port pill="Public dashboards" pill-icon="mdi-web"}
+
+::: adv
+::: uc
+![](assets/video/genome.mp4){.bare label="The genome browser inside the nf-core/chipseq dashboard"}
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-dna}]{.ct .c-jbrowse}Genome browser]{.t}[JBrowse 2 · chipseq, cutandrun]{.s}
+:::
+:::
+
+::: uc
+![](assets/video/structure.mp4){.bare label="A predicted protein structure in 3D in the nf-core/proteinfold dashboard"}
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-molecule}]{.ct .c-advviz}3D structures]{.t}[Coloured by confidence · proteinfold]{.s}
+:::
+:::
+
+::: uc
+![](assets/shots/oncoanalyser_cn.jpg)
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-ribbon}]{.ct .c-figure}Cancer genomics]{.t}[Copy number, drivers · oncoanalyser]{.s}
+:::
+:::
+
+::: uc
+![](assets/shots/bioimage_mcmicro.jpg)
+
+[Next]{.st .soon}
+
+::: ov
+[[[]{.i .i-mdi-microscope}]{.ct .soon}Spatial omics & imaging]{.t}[mcmicro · viewer next]{.s}
+:::
+:::
+
+::: uc
+![](assets/video/advviz_tile.png)
+
+[Live]{.st .live}
+
+::: ov
+[[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.ct .c-advviz}Advanced visualisations]{.t}[Volcano, Sankey, oncoplot · 54 kinds]{.s}
+:::
+:::
+
+::: {.uc style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;"}
+![](assets/img/qr-showcases-round.svg){style="position:static;width:104px;height:104px;object-fit:contain;"}
+
+[showcases.depictio.embl.org]{.mono style="font-size:13px;font-weight:700;color:var(--gray-8);"}
+
+[No account needed. Look for **your own pipeline**.]{style="font-size:13px;color:var(--gray-6);text-align:center;"}
+:::
+:::
+
+::: notes
+[2:30] Depictio does more than what you did today, and I'd like you to explore it on the public server, no account needed. The genome browser is JBrowse 2, embedded in the dashboard: take the chipseq or the cutandrun dashboard and step through the peaks. Protein structures are shown in 3D for proteinfold, coloured by the confidence of the prediction. For cancer genomics, the oncoanalyser dashboard follows a tumour from the reads to the copy number profile, the drivers and the immune context. Spatial omics and imaging is the youngest part: the template for nf-core/mcmicro shows segmented cells where they sit in the tissue, and a viewer for full-resolution images is next. And the advanced visualisations, volcano, Sankey, oncoplot, are ready-made components of the catalog, 54 kinds. The AI assistant has its own slide at the end. Try the dashboards for the pipeline you use, and tell us what you would want for it.
 :::
 
 # Wrap-up {short="Wrap-up" icon="mdi-clipboard-check-outline"}
@@ -81,7 +147,7 @@ The **pipeline** you opened, and the component you **liked most**.
 [[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/hands_figure.jpg){.frame .nobar label="Designed"}
+![](assets/shots/hands_figure_clean.jpg){.frame .nobar label="Designed"}
 
 ::: pts
 [Made your own copy]{}[Added a figure]{}[Saved it]{}
@@ -104,6 +170,159 @@ The **pipeline** you opened, and the component you **liked most**.
 
 ::: notes
 [1:00] Three things you did today, in three roles. As a reader, you explored a dashboard someone shared: MultiQC, a filter, your own groups; and you opened the showcase of a pipeline you run. As a designer, you made your own copy and added a figure. And as a creator, you turned an nf-core results folder into a project: the template recognised the run, the checks told you what it found, and you got the same dashboard. Everything we skipped, comments, annotations, versions, projects from your own files, is in the bonus sections of the lesson pages.
+:::
+
+## Ingesting a run [at the end of Nextflow]{.acc} {.port .acc-nf pill="How it works · Nextflow" pill-icon="mdi-cog-outline" mark="assets/brand/nf-core_icon.svg"}
+
+::: nfx
+
+::: {.nfa}
+[[]{.i .i-simple-icons-nextflow}A. The trigger: when the run ends, it calls Depictio]{.nh}
+
+::: nfa-row
+
+```{.term .framed style="font-size:12px;padding:10px 14px;line-height:1.6;"}
+$ depictio config nextflow ~~--install~~ ==--default-disabled==
+
+$ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
+    ==--depictio_enabled true== ~~--depictio_project~~ my_project
+```
+
+::: nfs
+[[]{.i .i-mdi-flag-checkered}[The run ends]{.a}[calls the CLI]{.b}]{.st}
+[[]{.i .i-mdi-shield-check}[Failed? Skipped.]{.a}[the run is never touched]{.b}]{.st}
+[[]{.i .i-mdi-layers-triple-outline}[Template picked]{.a}[from the run]{.b}]{.st}
+[[]{.i .i-mdi-view-dashboard-outline}[Dashboard ready]{.a}[in your project]{.b}]{.st}
+:::
+
+:::
+
+:::
+
+::: {.nfb .fragment}
+[![](assets/brand/nf-core_icon.svg){.nfi}B. In the pipeline: no server needed]{.nh}
+
+::: bflow
+
+::: sw
+[[subworkflow]{.kind}[depictio/publish]{.nm}]{.swh}
+[Called by the pipeline: waits for the results, picks the template]{.sd}
+
+::: md
+[[module]{.kind}[depictio/ingest]{.nm}]{.mdh}
+[Starts a temporary Depictio, ingests the run, stops]{.sd}
+:::
+
+:::
+
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-folder-outline}[The artifact]{.a}[data and dashboards, in one folder]{.b}]{.ms}]{.art}
+[]{.i .i-mdi-arrow-right .ar}
+
+::: fork
+[[[]{.i .i-mdi-laptop}[Reopen it]{.a}[docker, apptainer, depictio local up]{.b}]{.ms}]{.fk}
+[[[]{.i .i-mdi-package-variant-closed}[Export a bundle]{.a}[dashboard, PDF report, Quarto]{.b}]{.ms}]{.fk}
+:::
+
+:::
+
+[Pipeline developer: calls **DEPICTIO_PUBLISH** in **main.nf** · you: add **\-\-depictio true** · ships with Depictio today, nf-core/modules proposal to follow]{.mnote}
+
+:::
+
+:::
+
+::: notes
+[1:10] [CLICK: part B] Two ways to get a run into Depictio without opening the interface. A, the trigger, available since 1.10: one setup command, once, installed silent, then one flag on one run. When the run ends, onComplete calls the Depictio command line from the machine that runs Nextflow, outside the pipeline; a failed run is skipped and its exit status is untouched; the template is picked from the pipeline name and version, and the dashboard lands in the project you named, on a server that is already running. B, inside the pipeline, since 1.22, with no server. Two pieces, in the nf-core layout, and they are not the same thing. The subworkflow, depictio publish, is what the pipeline calls: it waits until the results are published, adds the samplesheet, picks the template from the run, and calls the module. The module, depictio ingest, is one task: it starts a temporary single-user Depictio, ingests the run, stops, and leaves the data folder. The pipeline developer calls the subworkflow once at the end of main.nf; whoever runs the pipeline adds depictio true. The run writes results slash depictio slash run underscore depictio, the artifact: a self-contained folder with the data and the dashboards. Anyone reopens it with docker, apptainer or depictio local up, on a laptop or a cluster node, and from the reopened dashboard exports a bundle: the dashboard alone as one HTML file, a report as PDF, or the Quarto notebook that is the report's source, the same exports as in Dashboard settings. A failed ingestion never fails the run. Both ship inside the Depictio package today; the proposal to nf-core modules follows. We don't use the command line today: that is for Day 2.
+:::
+
+## AI [integration]{.acc} {.port .acc-next pill="AI" pill-icon="mdi-robot-outline"}
+
+::: aiv
+
+::: {.avp .fragment fragment-index=1}
+[[1]{.avn}Reuse what we know]{.avh}
+[[]{.i .i-mdi-file-cog-outline}[Templates]{.a}[42 pipelines]{.b}]{.avt}
+[[]{.i .i-mdi-hammer-wrench}[Catalog]{.a}[tools and their renders]{.b}]{.avt}
+[[]{.i .i-mdi-ruler-square}[Dashboard rules]{.a}[how a dashboard is built]{.b}]{.avt}
+:::
+
+[]{.i .i-mdi-arrow-right .avr .fragment fragment-index=2}
+
+::: {.avp .fragment fragment-index=2}
+[[2]{.avn}Who decides]{.avh}
+[[]{.i .i-mdi-ruler-square}[Rules]{.a}[the clear cases]{.b}]{.avt}
+[[]{.i .i-mdi-scale-balance}[A decision model]{.a}[the ambiguous ones]{.b}]{.avt}
+[[]{.i .i-mdi-creation}[A language model]{.a}[the words]{.b}]{.avt}
+:::
+
+[]{.i .i-mdi-arrow-right .avr .fragment fragment-index=3}
+
+::: {.avp .avu .fragment fragment-index=3}
+[[3]{.avn}You can]{.avh}
+[[]{.i .i-mdi-comment-text-outline}[Describe]{.a}[a component]{.b}]{.avt}
+[[]{.i .i-mdi-creation}[Generate]{.a}[a whole dashboard]{.b}]{.avt}
+[[]{.i .i-mdi-folder-play-outline}[Compose]{.a}[with no template]{.b}]{.avt}
+[[]{.i .i-mdi-forum-outline}[Ask]{.a}[agents about the data]{.b}]{.avt}
+:::
+
+::: {.ave .fragment fragment-index=4}
+::: avtx
+[[]{.i .i-mdi-magnify-scan}Explainable]{.avh}
+[Every decision is traced: who took it, how sure it was. The project carries an **AI-assisted** badge.]{.avs}
+
+::: avchips
+[[]{.i .i-mdi-account-check-outline}You review before saving]{.c}
+[[]{.i .i-mdi-toggle-switch-off-outline}Opt-in, off by default]{.c}
+:::
+:::
+
+![](assets/video/ai_construction.mp4){.bare poster="assets/video/ai_construction.png" label="The Construction view of an AI-assisted project, scrolled slowly"}
+:::
+
+:::
+
+::: notes
+[1:30] [SKIPPABLE, CLICKS 1 to 4] Where AI fits: it does not start from a blank page. [CLICK 1] It reuses what we built by hand: the templates of 42 pipelines, the tools catalog with its outputs and ready-made renders, and the rules of how a dashboard is structured. [CLICK 2] Then the work is split. Rules, deterministic, settle every clear case: they pick or compose the template and lay out tabs and cards. A decision model, called Jev, probabilistic and opt-in because the question leaves the server, answers only the ambiguous closed questions, which tab, which figure, with a confidence; under seventy percent, or on any failure, its answer is ignored. A language model writes the open slots, captions, intros and findings, and proposes figures; never the layout, never what is plotted. After each step the same rules lint and repair, only real columns are used, and each component is test-rendered. [CLICK 3] What you can do: describe a component, generate a whole dashboard from a project, compose one with no template from a run folder, or ask agents, through an MCP server, about the data. [CLICK 4] And all of it is explainable: every decision is traced, with who took it, rule, Jev, language model, default or you, and how sure it was. The clip is the Construction view of an AI-assisted project, on the latest code of the pull requests: the catalog placed 31 figures by rules, the language model proposed 6, the decision model settled 5 duels, and the model wrote 29 texts. The project carries an AI-assisted badge. You review before anything is saved; agents never publish. All opt-in and off by default, in review as three stacked pull requests. Available today without it: DocBot, the Depictio Tutor of this workshop, and Code Mode.
+:::
+
+## Depictio [in the community]{.acc} {.port .acc-why pill="Adoption" pill-icon="mdi-earth"}
+
+```{=html}
+<div class="pr-dep3">
+  <div class="mapcol"><svg class="pr-map2" viewBox="0 0 400 399" width="400" height="399"><clipPath id="mc"><rect width="400" height="399" rx="14"/></clipPath><g clip-path="url(#mc)"><rect width="400" height="399" fill="#F7F9FC"/><path d="M421.6 110.3L398.7 110.6L383.3 108.4L386.1 99.8L403.4 93.5L416.4 96.9L422.0 100.0L420.6 105.3L421.6 110.3ZM526.3 -185.9L505.0 -178.1L494.9 -176.3L500.2 -189.9L484.2 -197.7L464.7 -191.1L458.6 -176.8L446.7 -168.2L433.3 -172.9L417.0 -171.9L403.1 -182.2L395.6 -177.1L387.8 -176.3L386.0 -163.5L362.4 -166.6L359.1 -155.8L347.1 -155.8L338.9 -142.0L326.4 -120.4L306.9 -93.1L311.5 -86.4L307.1 -78.7L294.7 -79.1L286.6 -60.8L287.4 -35.0L295.4 -25.2L291.3 -2.3L280.9 11.0L275.3 22.2L267.0 10.3L242.3 32.8L225.6 37.4L208.3 27.5L203.9 6.5L199.9 -38.3L211.4 -50.8L244.4 -67.2L269.1 -87.2L292.0 -114.3L322.0 -151.9L342.9 -166.5L377.3 -190.9L404.7 -199.4L425.3 -198.4L444.3 -214.5L467.1 -213.6L489.6 -217.5L528.7 -203.3L512.6 -198.1L526.3 -185.9ZM-447.0 -440.0L-405.1 -451.6L-361.2 -450.8L-345.3 -457.9L-301.1 -459.8L-201.3 -457.4L-123.1 -442.0L-146.1 -434.5L-194.0 -433.6L-261.2 -431.7L-255.0 -428.2L-210.7 -430.4L-173.1 -423.7L-148.8 -429.6L-138.4 -422.7L-152.1 -411.3L-120.3 -418.6L-59.6 -426.1L-22.1 -422.4L-15.1 -414.0L-66.1 -400.2L-73.1 -395.7L-113.1 -392.4L-84.1 -391.4L-98.7 -377.3L-108.8 -364.6L-108.4 -343.0L-93.4 -330.3L-112.9 -329.5L-133.5 -323.4L-110.4 -313.1L-107.5 -296.5L-120.9 -294.7L-104.7 -278.0L-132.4 -276.6L-117.9 -268.7L-122.0 -261.8L-139.7 -258.8L-157.1 -258.8L-141.4 -245.6L-141.2 -236.9L-166.0 -245.0L-172.4 -239.8L-155.5 -234.9L-139.2 -223.0L-134.4 -207.4L-156.7 -203.6L-166.3 -211.1L-181.8 -222.3L-177.5 -209.1L-192.0 -198.9L-159.1 -198.0L-141.9 -197.0L-175.4 -180.1L-209.3 -164.7L-245.9 -158.0L-259.7 -157.9L-272.6 -150.4L-290.0 -129.9L-316.9 -116.3L-325.5 -115.5L-342.2 -110.7L-360.2 -106.1L-370.9 -94.1L-371.0 -80.5L-377.4 -67.7L-397.7 -52.2L-392.7 -37.0L-398.3 -20.9L-404.7 -1.9L-422.3 -0.7L-440.8 -16.6L-465.8 -16.7L-477.9 -27.4L-486.3 -46.3L-507.9 -70.5L-514.3 -83.2L-516.0 -100.7L-533.3 -118.6L-528.8 -132.9L-537.1 -139.8L-524.8 -162.5L-505.9 -169.8L-501.0 -177.9L-498.4 -193.1L-512.7 -186.2L-519.5 -183.3L-530.7 -180.5L-546.0 -186.9L-546.9 -200.1L-542.0 -210.4L-530.4 -210.7L-504.9 -205.5L-526.4 -217.9L-537.6 -224.6L-550.0 -221.8L-560.4 -226.6L-546.5 -244.8L-554.1 -252.0L-564.0 -265.4L-579.0 -286.1L-595.0 -293.6L-594.8 -301.8L-628.4 -313.1L-654.9 -314.6L-688.3 -313.8L-718.8 -312.3L-733.3 -318.5L-755.0 -330.8L-722.2 -336.9L-697.0 -337.9L-750.5 -343.0L-778.7 -350.9L-777.0 -358.5L-729.7 -367.8L-683.9 -377.2L-679.0 -384.2L-712.8 -391.2L-701.9 -399.0L-658.6 -412.5L-640.4 -414.6L-645.6 -423.4L-616.0 -428.5L-577.6 -431.5L-539.2 -431.7L-525.5 -425.7L-492.4 -436.4L-462.5 -429.1L-445.0 -427.6L-419.0 -421.2L-448.8 -431.7L-447.0 -440.0ZM256.0 577.4L250.7 542.5L243.0 534.7L242.9 530.0L232.7 518.4L231.6 503.7L239.3 492.9L242.2 476.8L240.2 458.3L242.8 448.3L256.4 440.5L265.1 442.8L264.8 452.6L275.4 445.5L276.3 449.2L270.0 458.7L269.9 467.7L274.2 472.6L272.6 489.4L264.4 499.2L266.7 509.8L273.2 510.1L276.4 519.4L281.1 522.4L280.4 537.3L274.3 542.9L270.5 549.1L261.9 556.6L263.2 564.7L262.1 572.9L256.0 577.4ZM28.9 634.0L29.2 630.3L29.2 629.0L29.1 605.9L49.3 591.6L61.7 588.6L72.0 583.4L76.8 573.7L91.4 566.0L91.9 551.6L99.1 549.9L104.8 542.7L121.2 539.4L123.4 531.8L120.1 527.7L115.8 507.2L115.1 495.3L110.4 482.9L122.4 472.3L135.9 468.9L143.8 460.9L155.8 454.9L177.0 451.5L197.7 449.9L204.0 452.8L215.8 445.1L229.1 445.0L234.2 449.5L242.8 448.3L240.2 458.3L242.2 476.8L239.3 492.9L231.6 503.7L232.7 518.4L242.9 530.0L243.0 534.7L250.7 542.5L256.0 577.4L260.1 594.6L260.7 603.6L258.5 619.5L259.5 628.4L257.9 639.0L259.0 651.2L254.0 659.3L261.4 673.5L261.9 681.9L266.3 692.7L272.1 689.1L282.0 698.2L287.5 710.3L244.7 747.4L208.5 785.6L190.8 794.3L177.0 796.2L176.8 783.8L171.0 780.7L163.3 775.1L160.3 766.0L118.1 723.6L76.0 681.1L28.9 634.0ZM489.7 74.5L502.9 79.4L504.6 84.2L511.2 81.9L523.4 86.5L524.6 95.6L522.0 100.9L529.8 113.6L534.9 117.2L534.1 120.7L542.6 124.1L546.2 129.3L541.3 133.5L531.2 132.9L528.8 134.7L531.8 141.1L534.8 153.6L534.8 153.6L524.1 154.7L520.2 159.0L519.4 168.8L514.5 166.9L503.2 167.9L499.9 163.3L495.2 166.7L490.5 163.9L480.7 163.5L466.7 158.8L454.1 157.3L444.4 157.7L437.6 163.0L431.6 163.8L431.4 155.1L427.5 146.1L435.0 142.1L435.1 134.4L431.6 127.0L431.1 118.4L443.1 118.5L456.7 111.2L459.6 100.2L469.9 94.0L468.7 85.3L476.3 82.0L489.7 74.5ZM534.8 153.6L539.5 154.4L542.7 150.0L546.4 150.9L559.4 149.1L567.4 160.1L564.3 164.0L565.3 170.0L575.3 171.0L579.7 179.4L579.5 183.2L595.3 190.1L604.9 187.0L612.6 196.1L619.9 195.9L638.4 202.2L638.5 207.9L633.4 218.1L636.2 228.8L634.2 235.3L622.1 236.7L615.7 242.2L615.3 250.8L605.3 252.4L597.0 258.7L585.3 259.7L574.5 266.9L575.2 277.4L573.3 276.8L571.7 272.9L567.6 272.2L558.7 268.0L555.4 272.8L553.7 270.7L534.3 265.8L533.4 258.5L521.9 260.9L517.2 271.6L507.5 286.0L501.9 282.7L496.0 285.8L490.4 282.2L493.6 280.1L495.7 273.4L499.2 267.2L498.3 263.7L500.9 262.2L502.1 264.9L509.5 265.4L512.8 264.0L510.5 262.0L511.4 259.1L507.0 254.2L505.2 246.1L500.6 242.9L501.5 236.3L495.9 231.1L490.7 230.3L481.5 224.3L473.2 226.2L470.2 229.1L465.0 229.1L461.8 233.6L452.6 235.5L448.3 238.5L442.5 233.7L434.5 233.6L426.8 231.5L421.4 235.6L420.5 230.4L413.6 225.1L416.0 217.3L419.5 212.2L422.2 213.4L419.0 204.6L430.3 188.5L436.5 186.2L437.9 180.7L431.6 163.8L437.6 163.0L444.4 157.7L454.1 157.3L466.7 158.8L480.7 163.5L490.5 163.9L495.2 166.7L499.9 163.3L503.2 167.9L514.5 166.9L519.4 168.8L520.2 159.0L524.1 154.7L534.8 153.6ZM431.1 118.4L431.6 127.0L435.1 134.4L435.0 142.1L427.5 146.1L431.4 155.1L431.6 163.8L437.9 180.7L436.5 186.2L430.3 188.5L419.0 204.6L422.2 213.4L419.5 212.2L407.6 204.8L398.6 207.5L392.7 205.5L385.3 209.7L379.0 202.8L373.9 205.4L373.2 204.3L367.4 194.7L358.1 193.5L356.9 187.4L348.4 185.2L346.5 190.3L339.7 186.2L340.5 180.9L331.1 179.2L325.2 172.9L320.1 160.5L321.1 153.8L318.0 143.4L313.4 136.5L316.9 131.3L314.0 121.4L322.5 115.7L342.0 106.7L357.8 100.1L370.3 103.4L371.2 108.1L383.3 108.4L398.7 110.6L421.6 110.3L428.0 112.4L431.1 118.4ZM349.7 231.0L348.8 238.9L341.8 238.9L344.2 243.2L340.0 255.7L337.6 259.0L326.7 259.4L320.4 263.9L310.1 262.3L292.2 257.3L289.4 250.6L277.1 253.9L275.6 257.6L268.0 254.9L261.7 254.3L256.0 250.8L257.9 246.0L257.4 242.6L261.2 241.5L267.5 246.9L269.3 241.8L280.3 242.6L289.3 239.1L295.3 239.7L299.2 243.7L300.3 240.4L298.6 227.7L303.0 225.3L307.4 216.3L316.7 222.6L323.8 214.6L328.2 213.2L337.9 219.1L343.7 218.1L349.5 221.7L348.5 224.2L349.7 231.0ZM413.6 225.1L420.5 230.4L421.4 235.6L413.7 239.7L407.8 252.9L400.3 266.1L390.3 269.8L382.5 268.9L372.9 274.0L372.9 274.0L368.2 276.9L357.9 273.2L348.5 264.8L344.6 262.5L342.1 255.9L340.0 255.7L344.2 243.2L341.8 238.9L348.8 238.9L349.7 231.0L356.1 235.9L360.7 238.1L371.2 235.7L372.2 231.8L377.2 231.2L383.3 228.2L384.6 229.4L390.5 227.0L393.4 222.4L397.5 221.2L410.9 227.1L413.6 225.1ZM490.4 282.2L496.0 285.8L501.9 282.7L507.5 286.0L507.8 291.0L501.8 295.2L498.0 293.4L494.5 316.8L487.1 314.8L478.0 307.7L463.3 312.2L457.1 317.2L438.8 316.2L429.2 313.1L424.3 314.6L420.7 306.6L418.4 303.2L421.3 299.9L418.2 297.5L414.3 301.8L407.0 296.2L406.0 288.2L398.4 283.6L397.0 277.4L390.3 269.8L400.3 266.1L407.8 252.9L413.7 239.7L421.4 235.6L426.8 231.5L434.5 233.6L442.5 233.7L448.3 238.5L452.6 235.5L461.8 233.6L465.0 229.1L470.2 229.1L474.1 231.0L477.9 236.7L481.9 244.9L489.1 256.5L489.5 265.0L488.2 273.3L490.4 282.2ZM468.7 85.3L469.9 94.0L459.6 100.2L456.7 111.2L443.1 118.5L431.1 118.4L428.0 112.4L421.6 110.3L420.6 105.3L422.0 100.0L416.4 96.9L403.4 93.5L400.7 77.2L415.0 71.2L436.0 72.5L448.3 70.5L450.0 74.6L456.7 75.8L468.7 85.3ZM478.6 49.1L484.6 53.6L485.7 63.0L489.7 74.5L476.3 82.0L468.7 85.3L456.7 75.8L450.0 74.6L448.3 70.5L436.0 72.5L415.0 71.2L400.7 77.2L401.1 62.5L407.3 50.3L419.1 43.7L429.0 58.2L439.0 57.8L441.4 42.9L452.1 39.5L457.5 41.9L468.3 49.1L478.6 49.1ZM487.3 10.2L487.3 10.2L489.1 13.6L480.3 24.8L484.0 42.9L478.6 49.1L468.3 49.1L457.5 41.9L452.1 39.5L441.4 42.9L442.9 31.4L438.3 33.9L430.3 27.0L429.2 15.8L445.1 10.4L460.8 7.6L474.4 10.8L487.3 10.2L487.3 10.2ZM420.7 306.6L424.3 314.6L429.2 313.1L438.8 316.2L457.1 317.2L463.3 312.2L478.0 307.7L487.1 314.8L494.5 316.8L488.0 324.9L483.4 338.8L487.5 349.9L476.7 347.3L464.0 353.4L463.8 363.1L452.5 364.9L443.7 358.1L433.7 363.5L424.4 362.9L423.5 350.1L417.3 343.8L419.3 341.1L418.0 338.8L420.1 332.6L424.8 326.5L418.8 318.1L417.6 311.0L420.7 306.6ZM466.1 480.3L464.6 486.1L446.6 487.7L446.7 484.5L431.4 480.7L433.7 472.5L440.6 479.0L450.3 477.9L459.6 479.3L459.3 482.7L466.1 480.3ZM424.4 362.9L433.7 363.5L443.7 358.1L452.5 364.9L463.8 363.1L464.0 353.4L470.1 358.6L466.2 370.7L463.2 372.9L455.6 372.4L449.1 370.5L433.9 375.6L442.6 386.5L436.2 389.7L429.3 389.7L422.7 379.7L420.3 383.9L423.1 395.6L429.4 404.7L424.7 408.9L431.6 417.9L437.8 423.5L438.0 434.5L426.4 429.4L430.1 439.3L422.2 441.3L426.9 458.5L418.6 458.7L408.4 450.3L403.7 434.7L401.5 421.8L396.6 412.9L390.2 401.8L389.4 396.2L395.2 386.8L395.9 380.5L400.0 377.7L400.3 372.5L408.4 370.8L413.2 366.6L420.0 366.9L422.0 363.6L424.4 362.9ZM400.3 372.5L400.0 377.7L395.9 380.5L395.2 386.8L389.4 396.2L387.3 394.9L387.0 390.6L380.1 384.1L379.0 374.8L380.0 361.5L381.8 355.5L379.6 352.4L379.6 352.4L378.8 346.2L384.2 336.7L385.0 340.3L388.4 338.6L391.0 343.8L394.0 345.8L394.9 352.8L394.9 352.8L393.3 359.5L395.1 367.8L400.3 372.5ZM344.6 262.5L348.5 264.8L357.9 273.2L368.2 276.9L372.9 274.0L375.9 281.6L379.9 287.1L375.1 294.4L369.4 290.1L360.8 290.4L350.0 287.2L344.2 287.6L341.5 291.6L337.0 287.2L334.4 295.2L340.5 304.3L343.2 310.3L349.0 317.6L353.7 321.9L358.4 330.0L369.5 337.4L368.1 340.7L368.1 340.7L356.4 333.5L349.1 326.5L337.7 320.7L327.2 306.4L329.7 305.0L324.0 296.8L323.8 290.2L315.7 287.2L311.9 295.5L308.2 289.0L308.5 282.3L308.9 282.0L317.6 282.6L319.9 279.4L324.2 282.5L329.1 282.9L329.0 277.5L333.4 275.5L334.6 267.6L344.6 262.5ZM213.0 192.0L215.5 196.4L214.8 204.9L211.2 205.3L208.4 203.6L209.8 192.7L213.0 192.0ZM223.8 126.7L226.2 133.3L223.0 151.1L219.9 158.4L212.4 158.5L214.5 178.8L207.6 174.3L199.7 165.8L188.1 169.8L178.9 168.3L178.9 168.3L185.4 163.0L196.3 134.3L213.4 126.2L223.8 126.7ZM24.6 352.4L29.1 347.4L34.2 344.6L37.3 354.1L44.7 354.1L46.9 351.6L54.1 352.3L57.6 362.1L51.9 367.3L51.7 382.5L49.7 385.3L49.2 394.5L43.8 396.1L48.8 407.8L45.3 420.6L49.6 426.4L47.9 431.6L43.3 438.9L44.3 445.4L39.3 450.4L32.7 447.7L26.3 449.8L28.2 434.6L27.0 422.6L21.4 420.9L18.4 413.5L19.4 400.8L24.4 393.7L25.3 385.8L27.9 374.1L27.6 365.9L25.1 358.9L24.6 352.4ZM268.0 254.9L275.6 257.6L277.1 253.9L289.4 250.6L292.2 257.3L310.1 262.3L308.7 271.9L311.7 280.2L301.8 277.4L291.6 284.3L292.3 293.9L290.8 299.5L294.9 309.4L306.6 319.2L312.9 335.2L326.8 350.9L336.6 350.8L339.6 355.1L336.1 359.0L347.3 366.0L356.5 371.9L367.2 382.0L368.5 385.6L366.2 392.6L359.2 383.5L348.4 380.3L343.1 392.9L352.1 400.1L350.7 410.3L345.4 411.4L338.8 428.1L333.6 429.6L333.6 423.7L336.1 413.2L338.9 409.1L334.0 397.8L330.2 388.0L325.0 385.6L321.3 377.2L313.3 373.6L307.8 365.8L298.6 364.6L288.8 355.8L277.4 343.1L268.9 331.9L265.0 312.7L258.8 310.4L248.6 304.0L242.9 306.6L235.6 315.7L230.4 317.1L231.9 308.7L225.1 306.2L221.9 291.1L226.2 285.2L222.5 277.9L223.0 272.4L228.4 276.6L234.4 275.7L241.5 269.1L243.6 272.2L249.6 271.5L252.3 263.7L261.5 266.1L267.0 262.8L268.0 254.9ZM322.0 425.0L331.5 423.3L327.0 438.6L328.9 444.7L326.2 454.7L316.7 447.3L310.3 445.2L292.9 435.4L294.6 425.4L309.3 427.1L322.0 425.0ZM246.4 371.4L252.6 365.4L260.1 379.2L258.4 404.9L252.7 403.7L247.6 410.2L242.9 405.0L242.4 381.6L239.5 370.5L246.4 371.4ZM261.5 97.6L253.5 100.5L244.1 98.0L239.0 87.2L238.6 67.3L240.7 62.0L244.3 56.2L255.3 55.0L259.7 49.6L269.8 44.1L269.3 54.1L265.6 60.5L267.1 65.9L273.9 68.9L270.8 76.2L267.1 74.1L258.1 88.1L261.5 97.6ZM292.1 75.6L296.1 85.4L288.6 101.1L275.5 90.1L273.8 82.1L292.1 75.6ZM-43.9 -125.5L-46.7 -113.0L-32.6 -99.7L-48.9 -84.9L-84.9 -71.5L-95.7 -68.0L-112.2 -70.9L-147.0 -77.0L-134.7 -85.6L-161.9 -95.1L-139.8 -98.9L-140.3 -104.6L-166.6 -109.1L-158.1 -121.8L-139.2 -124.7L-119.7 -111.5L-100.7 -122.1L-85.0 -116.6L-64.6 -126.9L-43.9 -125.5ZM310.1 262.3L320.4 263.9L326.7 259.4L337.6 259.0L340.0 255.7L342.1 255.9L344.6 262.5L334.6 267.6L333.4 275.5L329.0 277.5L329.1 282.9L324.2 282.5L319.9 279.4L317.6 282.6L308.9 282.0L311.7 280.2L308.7 271.9L310.1 262.3ZM494.9 -176.3L493.1 -162.7L512.2 -149.7L500.7 -135.0L515.2 -112.9L506.8 -96.2L518.1 -81.8L512.9 -69.1L531.5 -55.8L526.7 -45.8L515.1 -34.6L488.4 -9.8L488.4 -9.8L488.4 -9.8L465.7 -8.2L443.7 -1.1L423.4 3.0L416.1 -7.6L404.0 -14.0L406.8 -33.2L400.7 -50.7L406.7 -62.0L418.0 -74.2L446.6 -95.3L455.0 -99.4L453.7 -107.6L436.3 -116.8L432.1 -124.4L431.7 -154.3L412.2 -167.6L395.6 -177.1L403.1 -182.2L417.0 -171.9L433.3 -172.9L446.7 -168.2L458.6 -176.8L464.7 -191.1L484.2 -197.7L500.2 -189.9L494.9 -176.3ZM419.5 212.2L416.0 217.3L413.6 225.1L410.9 227.1L397.5 221.2L393.4 222.4L390.5 227.0L384.6 229.4L383.3 228.2L377.2 231.2L372.2 231.8L371.2 235.7L360.7 238.1L356.1 235.9L349.7 231.0L348.5 224.2L349.5 221.7L351.3 217.5L356.8 217.8L361.1 215.8L361.4 214.0L363.8 213.1L364.6 208.6L367.5 207.8L369.4 204.3L373.2 204.3L373.9 205.4L379.0 202.8L385.3 209.7L392.7 205.5L398.6 207.5L407.6 204.8L419.5 212.2ZM325.2 172.9L331.1 179.2L340.5 180.9L339.7 186.2L346.5 190.3L348.4 185.2L356.9 187.4L358.1 193.5L367.4 194.7L373.2 204.3L369.4 204.3L367.5 207.8L364.6 208.6L363.8 213.1L361.4 214.0L361.1 215.8L356.8 217.8L351.3 217.5L349.5 221.7L343.7 218.1L337.9 219.1L328.2 213.2L323.8 214.6L316.7 222.6L307.4 216.3L300.4 207.9L294.0 203.3L292.7 195.1L290.5 189.3L299.6 185.1L304.2 180.2L313.2 176.4L316.3 172.7L319.6 175.0L325.2 172.9ZM110.4 482.9L115.1 495.3L115.8 507.2L120.1 527.7L123.4 531.8L121.2 539.4L104.8 542.7L99.1 549.9L91.9 551.6L91.4 566.0L76.8 573.7L72.0 583.4L61.7 588.6L49.3 591.6L29.1 605.9L29.2 629.0L27.3 629.0L27.6 639.4L19.8 640.0L15.8 644.4L10.1 644.4L5.6 641.9L-4.9 644.0L-9.0 659.2L-12.9 660.6L-18.8 685.1L-36.1 706.1L-40.3 732.9L-45.4 741.7L-46.9 748.7L-75.0 750.2L-75.3 750.2L-74.7 741.2L-69.9 735.9L-65.8 725.8L-66.6 719.2L-62.3 705.5L-55.3 693.1L-51.1 690.0L-47.8 678.6L-47.5 668.3L-43.0 656.2L-34.7 649.1L-26.7 629.3L-26.5 629.0L-20.2 621.5L-8.6 619.4L1.2 606.1L7.5 600.9L17.9 584.7L14.8 560.5L19.6 543.8L21.2 533.5L29.3 520.4L41.8 511.5L51.1 503.5L59.4 483.3L63.4 471.4L72.6 471.5L80.1 479.7L92.0 478.4L104.9 482.7L110.4 482.9ZM369.5 337.4L358.4 330.0L353.7 321.9L349.0 317.6L343.2 310.3L340.5 304.3L334.4 295.2L337.0 287.2L341.5 291.6L344.2 287.6L350.0 287.2L360.8 290.4L369.4 290.1L375.1 294.4L375.1 294.4L379.6 294.4L376.5 302.9L382.5 310.4L380.7 319.5L377.7 320.4L375.4 322.2L371.3 326.7L369.5 337.4ZM417.3 343.8L423.5 350.1L424.4 362.9L422.0 363.6L420.0 366.9L413.2 366.6L408.4 370.8L400.3 372.5L395.1 367.8L393.3 359.5L394.9 352.8L394.9 352.8L396.5 353.0L397.0 349.0L404.4 346.0L407.2 345.3L411.5 344.1L417.3 343.8ZM372.9 274.0L372.9 274.0L382.5 268.9L390.3 269.8L397.0 277.4L398.4 283.6L406.0 288.2L407.0 296.2L414.3 301.8L418.2 297.5L421.3 299.9L418.4 303.2L420.7 306.6L417.6 311.0L418.8 318.1L424.8 326.5L420.1 332.6L418.0 338.8L419.3 341.1L417.3 343.8L411.5 344.1L407.2 345.3L406.8 343.8L408.3 341.5L409.7 336.8L407.9 336.9L405.5 333.3L403.4 332.3L401.8 329.3L399.5 328.0L397.7 325.3L395.4 326.4L393.7 332.8L390.7 334.2L391.7 332.6L387.0 328.5L382.9 326.4L381.0 323.7L377.7 320.4L380.7 319.5L382.5 310.4L376.5 302.9L379.6 294.4L375.1 294.4L375.1 294.4L379.9 287.1L375.9 281.6L372.9 274.0ZM388.4 338.6L385.0 340.3L384.2 336.7L378.8 346.2L379.6 352.4L377.0 350.9L373.5 344.6L368.1 340.7L369.5 337.4L371.3 326.7L375.4 322.2L377.7 320.4L381.0 323.7L382.9 326.4L387.0 328.5L391.7 332.6L390.7 334.2L388.4 338.6ZM394.9 352.8L394.0 345.8L391.0 343.8L388.4 338.6L390.7 334.2L393.7 332.8L395.4 326.4L397.7 325.3L399.5 328.0L401.8 329.3L403.4 332.3L405.5 333.3L407.9 336.9L409.7 336.8L408.3 341.5L406.8 343.8L407.2 345.3L404.4 346.0L397.0 349.0L396.5 353.0L394.9 352.8Z" fill="#E6E9EE" stroke="#fff" stroke-width="0.8"/><path d="M214.8 204.9L220.7 210.0L238.7 213.6L232.4 226.9L230.8 240.7L227.4 244.1L221.7 242.3L222.1 247.2L213.0 258.1L212.8 266.9L218.8 263.9L223.0 272.4L222.5 277.9L226.2 285.2L221.9 291.1L225.1 306.2L231.9 308.7L230.4 317.1L219.1 328.1L194.5 322.8L176.3 329.1L174.8 340.8L160.3 343.4L146.3 334.6L141.7 338.8L118.7 329.9L113.7 322.4L120.2 310.7L122.6 272.0L109.7 251.6L100.5 241.7L81.4 234.2L80.1 220.1L96.3 215.8L117.3 220.8L113.3 198.8L125.1 207.2L154.2 192.0L158.0 176.1L168.9 172.1L170.7 179.0L176.5 179.3L182.4 187.1L191.1 196.3L197.5 194.7L208.4 203.6L211.2 205.3L214.8 204.9ZM246.8 337.8L254.9 330.4L257.0 347.1L252.9 362.1L247.2 358.1L244.3 345.0L246.8 337.8ZM275.3 22.2L280.9 11.0L291.3 -2.3L295.4 -25.2L287.4 -35.0L286.6 -60.8L294.7 -79.1L307.1 -78.7L311.5 -86.4L306.9 -93.1L326.4 -120.4L338.9 -142.0L347.1 -155.8L359.1 -155.8L362.4 -166.6L386.0 -163.5L387.8 -176.3L395.6 -177.1L412.2 -167.6L431.7 -154.3L432.1 -124.4L436.3 -116.8L414.8 -111.3L402.7 -97.7L404.6 -85.8L384.7 -70.2L360.6 -53.5L351.5 -26.1L360.4 -12.4L372.3 -1.6L360.9 20.3L347.9 24.9L343.1 57.5L336.0 75.8L320.8 73.9L313.8 89.3L299.3 90.2L295.3 71.8L284.8 49.7L275.3 22.2ZM314.0 121.4L316.9 131.3L313.4 136.5L318.0 143.4L321.1 153.8L320.1 160.5L325.2 172.9L319.6 175.0L316.3 172.7L313.2 176.4L304.2 180.2L299.6 185.1L290.5 189.3L292.7 195.1L294.0 203.3L300.4 207.9L307.4 216.3L303.0 225.3L298.6 227.7L300.3 240.4L299.2 243.7L295.3 239.7L289.3 239.1L280.3 242.6L269.3 241.8L267.5 246.9L261.2 241.5L257.4 242.6L244.0 236.6L241.5 240.9L230.8 240.7L232.4 226.9L238.7 213.6L220.7 210.0L214.8 204.9L215.5 196.4L213.0 192.0L214.5 178.8L212.4 158.5L219.9 158.4L223.0 151.1L226.2 133.3L223.8 126.7L226.3 122.6L236.7 121.6L239.0 125.9L247.5 116.3L244.7 109.0L244.1 98.0L253.5 100.5L261.5 97.6L261.7 105.1L274.4 109.6L274.2 116.5L287.0 112.9L294.0 107.5L308.1 115.2L314.0 121.4ZM257.4 242.6L257.9 246.0L256.0 250.8L261.7 254.3L268.0 254.9L267.0 262.8L261.5 266.1L252.3 263.7L249.6 271.5L243.6 272.2L241.5 269.1L234.4 275.7L228.4 276.6L223.0 272.4L218.8 263.9L212.8 266.9L213.0 258.1L222.1 247.2L221.7 242.3L227.4 244.1L230.8 240.7L241.5 240.9L244.0 236.6L257.4 242.6ZM214.5 178.8L213.0 192.0L209.8 192.7L208.4 203.6L197.5 194.7L191.1 196.3L182.4 187.1L176.5 179.3L170.7 179.0L168.9 172.1L178.9 168.3L178.9 168.3L178.9 168.3L188.1 169.8L199.7 165.8L207.6 174.3L214.5 178.8ZM44.3 445.4L43.3 438.9L47.9 431.6L49.6 426.4L45.3 420.6L48.8 407.8L43.8 396.1L49.2 394.5L49.7 385.3L51.7 382.5L51.9 367.3L57.6 362.1L54.1 352.3L46.9 351.6L44.7 354.1L37.3 354.1L34.2 344.6L29.1 347.4L24.6 352.4L25.2 338.5L20.1 330.1L37.8 316.0L53.1 319.5L69.9 319.4L83.2 322.7L93.5 321.7L113.7 322.4L118.7 329.9L141.7 338.8L146.3 334.6L160.3 343.4L174.8 340.8L175.5 352.1L163.6 365.1L147.6 369.2L146.5 375.7L138.8 386.5L134.0 402.3L138.9 413.5L131.7 422.1L129.0 434.8L119.5 438.7L110.7 453.6L94.8 453.9L82.9 453.5L75.1 460.4L70.3 467.8L64.2 466.1L59.5 459.6L56.0 448.4L44.3 445.4ZM60.0 119.3L62.1 133.1L52.6 150.5L30.5 162.0L12.8 159.1L22.9 138.8L16.4 119.0L33.4 103.8L42.8 94.7L45.4 105.1L42.8 115.5L50.6 115.2L60.0 119.3ZM60.0 119.3L50.6 115.2L42.8 115.5L45.4 105.1L42.8 94.7L53.3 93.9L66.7 105.9L60.0 119.3ZM98.8 128.3L98.8 128.3L100.7 117.0L92.3 105.0L92.1 104.7L76.9 101.3L74.0 96.0L78.5 87.3L74.4 82.0L67.7 91.2L66.9 72.4L60.6 62.5L65.2 42.4L74.9 26.6L84.9 28.2L99.9 26.5L86.6 47.6L99.3 44.9L113.0 45.0L109.8 60.9L98.5 78.3L111.4 79.5L112.4 81.6L123.6 104.5L132.1 107.6L139.8 129.8L143.4 137.5L158.5 141.2L157.0 153.6L150.6 159.3L155.6 169.4L144.4 179.6L127.7 179.4L106.4 184.7L100.5 180.9L92.3 190.0L80.7 187.8L71.9 195.2L65.3 191.4L83.6 170.9L94.8 166.7L94.7 166.7L75.2 163.5L71.7 155.7L84.7 149.7L77.9 139.2L80.3 126.5L98.8 128.3Z" fill="#DCE3FD" stroke="#fff" stroke-width="0.8"/><circle cx="236.8" cy="206.1" r="11" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><circle cx="257.8" cy="206.1" r="11" fill="#fff" stroke="#627BF2" stroke-width="2.5"/><text x="274.8" y="210.1" text-anchor="start" class="bl">Heidelberg</text><circle cx="282.4" cy="176.4" r="14" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="282.4" y="180.9" text-anchor="middle" class="bn">2</text><text x="300.4" y="180.4" text-anchor="start" class="bl">Jena</text><circle cx="264.3" cy="110.5" r="14" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="264.3" y="115.0" text-anchor="middle" class="bn">2</text><text x="282.3" y="114.5" text-anchor="start" class="bl">Kiel</text><circle cx="139.8" cy="153.6" r="14" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="139.8" y="158.1" text-anchor="middle" class="bn">2</text><text x="139.8" y="133.6" text-anchor="middle" class="bl">Cambridge</text><circle cx="185.6" cy="173.7" r="14" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="185.6" y="178.2" text-anchor="middle" class="bn">2</text><text x="175.6" y="201.7" text-anchor="middle" class="bl">Ghent</text><circle cx="164.6" cy="361.9" r="8" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="176.6" y="365.9" text-anchor="start" class="bl">Barcelona</text><circle cx="363.4" cy="13.0" r="8" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="351.4" y="17.0" text-anchor="end" class="bl">Stockholm</text><circle cx="59.3" cy="129.3" r="8" fill="#627BF2" stroke="#627BF2" stroke-width="2.5"/><text x="47.3" y="133.3" text-anchor="end" class="bl">Dublin</text><circle cx="230.6" cy="253.8" r="8" fill="#fff" stroke="#627BF2" stroke-width="2.5"/><text x="218.6" y="259.8" text-anchor="end" class="bl">Bern</text></g></svg></div>
+  <div class="rcol">
+    <div class="hl"><b>18</b><span>sites in 11 countries</span></div>
+    <div class="fn">Anonymous telemetry, seen since 20 Oct 2026, before the workshop</div>
+    <div class="ctry"><span class="cc2"><img class="fl sm" src="assets/flags/de.svg" alt="" title="">Germany<b>6</b></span><span class="cc2"><img class="fl sm" src="assets/flags/gb.svg" alt="" title="">UK<b>2</b></span><span class="cc2"><img class="fl sm" src="assets/flags/be.svg" alt="" title="">Belgium<b>2</b></span><span class="cc2"><img class="fl sm" src="assets/flags/us.svg" alt="" title="">USA<b>2</b></span><span class="cc2"><img class="fl sm" src="assets/flags/es.svg" alt="" title="">Spain<b>1</b></span><span class="cc2"><img class="fl sm" src="assets/flags/ch.svg" alt="" title="">Switzerland<b>1</b></span><span class="cc2"><img class="fl sm" src="assets/flags/se.svg" alt="" title="">Sweden<b>1</b></span><span class="cc2"><img class="fl sm" src="assets/flags/ie.svg" alt="" title="">Ireland<b>1</b></span><span class="cc2"><img class="fl sm" src="assets/flags/fr.svg" alt="" title="">France<b>1</b></span><span class="cc2"><img class="fl sm" src="assets/flags/sa.svg" alt="" title="">Saudi Arabia<b>1</b></span></div>
+    <div class="leg"><span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#627BF2" stroke="#627BF2" stroke-width="2"/></svg>docker compose · Kubernetes</span><span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#627BF2" stroke-width="2"/></svg>Python bundle</span></div>
+    <div class="adopt"><div class="ad"><span class="lo"><img class="" src="assets/brand/scilifelab_symbol.png" alt=""></span><span><b>SciLifeLab Serve</b> in production</span></div><div class="ad"><span class="lo"><img class="" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt=""></span><span><b>EMBL</b> in production</span></div><div class="ad"><span class="lo"><span class="i i-ph-globe-light"></span></span><span><b>EBI · GHGA · ISCIII</b> trials</span></div><div class="ad"><span class="lo"><img class="" src="assets/logos/trec.png" alt=""></span><span><b>TREC</b> flagship paper</span></div><div class="ad"><span class="lo"><img class="" src="assets/brand/nf-core_icon.svg" alt=""></span><span><b>nf-core</b> Slack #depictio, docs in pipelines</span></div></div>
+  </div>
+</div>
+```
+
+::: {.adopt-strip}
+
+::: stats
+[[]{.i .i-ph-star-light}[**80**]{.v}[GitHub stars]{.l}]{.n}
+[![](assets/brand/nf-core_icon.svg)[**42**]{.v}[nf-core templates]{.l}]{.n}
+:::
+
+::: slk
+![](assets/img/qr-nfcore-slack.svg){.qr}
+
+::: sx
+[![](assets/brand/nf-core_icon.svg)[]{.i .i-simple-icons-slack}]{.lg}
+[#depictio]{.ch}
+[on the nf-core Slack · scan to join]{.s}
+:::
+
+:::
+
+:::
+
+::: notes
+[1:00] [SKIPPABLE] Who uses it. 18 sites in 11 countries from the anonymous telemetry, seen since 20 October 2026: filled bubbles are server deployments, with docker compose or Kubernetes; open ones are local installs, the Python bundle. In production at SciLifeLab Serve and EMBL; trials at EBI, GHGA and ISCIII; the TREC consortium will use it for its flagship paper; and nf-core is next, inside the pipelines. Public numbers on 10 December 2026: 42 templates and 80 GitHub stars. Download counts and releases do not say how many people use it, so they are left out; the telemetry is the only estimate, anonymous and opt-out. To talk to us: the nf-core Slack, channel depictio; the QR code opens the join page. Heidelberg has both a server deployment and local installs.
 :::
 
 ## 42 pipelines have a template: [contributing more]{.acc} {.port .acc-next pill="The ask" pill-icon="mdi-account-group-outline"}
@@ -222,64 +441,42 @@ The **pipeline** you opened, and the component you **liked most**.
 [1:30] Read the staircase left to right. Forty-two nf-core pipelines have a template. Forty are experimental: run on real data and shared as they are. Two are reviewed, ampliseq and viralrecon. Certified means the lead developer of the pipeline validated it, and that step is empty. Many of you use these pipelines, and some of you develop them. Run a template on your data and tell us what it gets wrong; if you lead a pipeline, certify its template; add your tool with Tool Studio. Everything is open to contributions.
 :::
 
-## Serve, [and what comes next]{.acc} {.wide pill="Roadmap" pill-icon="mdi-calendar-blank-outline"}
+## Migrate [to Serve]{.acc} {.wide pill="SciLifeLab Serve" pill-icon="mdi-rocket-launch-outline" mark="assets/brand/scilifelab_symbol.png"}
 
-::: road
-::: {.lane .now}
-[[]{.i .i-mdi-check-circle}Today]{.lh}
+::: {.mig .migs}
 
-::: it
-![](assets/brand/scilifelab_symbol.png)[**Publish on SciLifeLab Serve**: for EMBL and Swedish researchers]{}
+::: {.mshot}
+![](assets/shots/migrate/send_checked.webp){.frame}
+[Send: destination, invite code, check]{.t-cap}
 :::
 
-::: it
-[]{.i .i-mdi-server-network}[**Send a project** to another server (beta)]{}
+::: {.mcol}
+
+::: {.mrow}
+[[[]{.i .i-mdi-laptop}Your Depictio]{.t}[laptop or group server]{.s}]{.mb .src}
+[]{.i .i-mdi-arrow-right .ar}
+
+::: ways
+[[]{.i .i-mdi-send-outline}[Send]{.a}[invite code, read-only copy]{.b}]{.wy}
+[[]{.i .i-mdi-archive-arrow-down-outline}[Export as ZIP]{.a}[offline, with the data]{.b}]{.wy}
+[[]{.i .i-mdi-console}[CLI]{.a}[`depictio migrate`]{.b}]{.wy}
 :::
 
-::: it
-![](assets/brand/nf-core_icon.svg)[**42** nf-core templates]{}
-:::
-:::
-
-::: {.lane .next}
-[[]{.i .i-mdi-progress-wrench}Next]{.lh}
-
-::: it
-[]{.i .i-mdi-account-group-outline}[**More templates**, with you]{}
+[]{.i .i-mdi-arrow-right .ar}
+[[![](assets/brand/scilifelab_symbol.png)Serve app]{.t}[private first, then public]{.s}]{.mb .dst}
 :::
 
-::: it
-[]{.i .i-mdi-microscope}[A **bioimage** viewer]{}
-:::
-:::
-
-::: {.lane .plan}
-[[]{.i .i-mdi-calendar-blank-outline}Planned]{.lh}
-
-::: it
-![](assets/brand/embl_mark.png)[**At EMBL**: publish read-only, with a DOI]{}
+::: mfacts
+[[]{.i .i-mdi-lock-outline}[Read-only on arrival]{.a}[the copy cannot be changed there; later sends add new versions]{.b}]{.mf}
+[[]{.i .i-mdi-eye-off-outline}[Private first]{.a}[create the Serve app private, switch it to public when ready: an app created public has no usable admin]{.b}]{.mf}
 :::
 
-::: it
-![](assets/logos/zenodo_wide.svg){.rlogo}[Freeze a dataset and its dashboard]{}
 :::
 
-::: it
-![](assets/logos/ebi.svg){.rlogo}[Links to **ENA** and the BioImage Archive]{}
-:::
-
-::: it
-![](assets/logos/labid.png){.rlogo}[**LabID**, EMBL data management]{}
-:::
-:::
-:::
-
-::: {.message}
-No dates on the last two columns: tell us which one you need.
 :::
 
 ::: notes
-[1:00] Where does this go? Today: a finished dashboard can be published on SciLifeLab Serve, through our partnership, for EMBL and for researchers in Sweden; a project can be sent from one Depictio server to another, in beta; and 42 nf-core pipelines have a template. Next: more templates, and this is where you can help, and a viewer for bioimages. Planned, without a date: the same publication at EMBL, read-only and with a DOI, so a paper can cite it, the EMBL infrastructure is not there yet; freezing a dataset with its dashboard on Zenodo; links to the raw data in ENA and the BioImage Archive; and LabID, EMBL's data management. Tell us which one you need. [Details on Serve and on sending a project: Backup.]
+[1:00] [SKIPPABLE] How a finished project gets onto SciLifeLab Serve, where EMBL and Swedish researchers can publish it. It starts on your laptop or your group's server. Three ways to move it: Send, from the project settings, with an invite code that an admin of the target issues, which gives a read-only copy and later sends your updates as new versions; Export as ZIP, offline, with the data inside; or the command line, depictio migrate, from your local server or a server to another. On Serve, create the app private first: Serve's own sign-in protects it and you are its admin, so you can migrate or ingest into it. When it is ready, switch the app to public or link only: visitors browse read-only, and your content and token stay in place. Careful: an app created public starts with no usable admin. [Details: docs, Migrate a project, and Installation, SciLifeLab Serve.]
 :::
 
 ## Next [steps]{.acc}
@@ -324,28 +521,26 @@ No dates on the last two columns: tell us which one you need.
 :::
 :::
 
-::: {.message}
-Please fill in the **feedback form**: Zoom opens it when the meeting ends.
+::: {.message .fb}
+![](assets/img/qr-feedback-form.svg){.qrfb}
+
+[[]{.i .i-mdi-message-text-outline}**Tell us what worked and what did not**: one short feedback form for Day 1 and Day 2. Scan the code; the link is also in the Zoom chat.]{.fbt}
 :::
 
 ::: notes
-[2:00] Tomorrow is Day 2, for the EMBL participants who registered: tables without a template in the browser, then an nf-core run ingested from the terminal, and last, comments, annotations and exports on your ampliseq copy. Your account and everything you made today stay, so you pick up where you stopped. You will need Python 3.11 to 3.13, and the details come by e-mail. If today was useful, please give Depictio a star on GitHub: it is how we show funders and the community that the tool is used; and the issue tracker is the best place to tell us what is missing for your pipeline. The training material stays online: every hands-on of today, step by step, with its solutions; the QR code opens it. When the meeting ends, Zoom opens a short feedback form: two minutes, and it helps us improve this workshop. If you used the backup environment, it stops on its own, and you can delete it from your GitHub Codespaces page.
+[PASTE IN CHAT: the feedback form link, https://docs.google.com/forms/d/e/1FAIpQLSfUZA-pqEwdhW85zVtDjXeCaN3C2jrWj_A0HSLJxZcZX-Fatg/viewform]
+
+[2:00] Tomorrow is Day 2, for the EMBL participants who registered: tables without a template in the browser, then an nf-core run ingested from the terminal, and last, comments, annotations and exports on your ampliseq copy. Your account and everything you made today stay, so you pick up where you stopped. You will need Python 3.11 to 3.13, and the details come by e-mail. If today was useful, please give Depictio a star on GitHub: it is how we show funders and the community that the tool is used; and the issue tracker is the best place to tell us what is missing for your pipeline. The training material stays online: every hands-on of today, step by step, with its solutions; the QR code opens it. The feedback form is a Google Form, one for Day 1 and Day 2: scan the code, I paste the link in the chat; it helps us improve this workshop. If you used the backup environment, it stops on its own, and you can delete it from your GitHub Codespaces page.
 :::
 
-## Your [questions]{.acc}
+## Questions {.no-head}
 
-::: {.cols n=2}
-::: {.card .big icon="mdi-message-question-outline" title="Ask now"}
-In the **Zoom chat** or **unmute**: about today, your pipeline, your data.
-:::
-
-::: {.card .big icon="mdi-school-outline" title="Later"}
-The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
-:::
+::: {.ask .center}
+Questions?
 :::
 
 ::: notes
-[15:00] Fifteen minutes for your questions, until noon. Francesco brings up those from the chat. If the room is quiet: which pipeline would you want a template for? What is missing for your own data? Close on the Thank you slide at 12:00.
+[15:00] Fifteen minutes for your questions, until noon. Francesco brings up those from the chat; you can also unmute. If the room is quiet: which pipeline would you want a template for? What is missing for your own data? The lesson pages stay online, with bonus sections, and issues go on GitHub. Close on the Thank you slide at 12:00.
 :::
 
 ## Thank you {.closing .no-head .no-foot}
@@ -355,8 +550,6 @@ The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
 ![](assets/brand/depictio_wordmark.svg){.mk}
 
 [Thank [you!]{.acc}]{.big}
-
-[Questions after today: an issue on GitHub, or the documentation.]{.lead}
 
 :::
 
@@ -393,7 +586,7 @@ EMBL Data Science Centre · EMBL IT · the ARISE board · SciLifeLab Data Centre
 [0:10] Backup section, for the lesson page or if we have time left: a project you follow gets a new run, and where data can come from.
 :::
 
-## [MultiQC]{.acc}: several reports, one collection {.port pill="In the stable release" pill-icon="mdi-check-circle"}
+## [MultiQC]{.acc}: a collection, linked to your samples {.port pill="In the stable release" pill-icon="mdi-check-circle"}
 
 ::: mqx
 ::: mqin
@@ -554,10 +747,14 @@ Last line, quickly: it is not a run monitor, not a LIMS, and not a host for your
 
 ## From sign-in [to the dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
 
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
+
 ::: {.workspace doc="tutorials/workshop/view/#guide" app="dashboards"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [1:30] [LIVE DEMO: sign in once on the right; it stays signed in for the whole deck] One walk, the one everyone does in a minute. After you sign in you land on Dashboards: every dashboard you can open, one row each. I open nf-core/ampliseq. The box About this dashboard: See how this dashboard works opens the Guide. In the Guide, Show me the filter, then Back to Overview. That is all you need for the hands-on. The rest of the interface comes when you need it: the Dashboards page again in episode 2, to copy one; a project in episode 3; your profile in episode 4. The arrows in the middle bar, or Shift and the left or right arrow, give one side more room; Full tab shows both over the whole window.
 :::
 
@@ -944,62 +1141,6 @@ with all their rows]{.lb}
 [CLICK 4] Activity tells how the project was filled: the nf-core/ampliseq template, Healthy, 11 of 11 required tables found. As a reader you look: Add data, Add link, and the actions of each table are greyed out, for the owners. Create a dashboard, at the top, is for everyone: episode 2.
 :::
 
-## The tools catalog: [ready-made components, tool by tool]{.acc} {.port .acc-cat pill="Tools catalog" pill-icon="mdi-hammer-wrench" mark="assets/catalog/tools_catalog_icon.webp"}
-
-::: kpi3
-
-::: {.kt .fragment fragment-index=1 style="--c:#9870FF;"}
-
-[[136]{.num}[tools · **471** outputs]{.sub}]{.fig}
-
-[with ready-made components]{.lb}
-
-[[![](assets/brand/multiqc_light.svg)MultiQC]{.ch}[STAR]{.ch}[Salmon]{.ch}[![](assets/catalog/deseq2.webp)DESeq2]{.ch}[Cell Ranger]{.ch}[Bismark]{.ch}[MACS2]{.ch}[BUSCO]{.ch}[Prokka]{.ch}[SnpEff]{.ch}[![](assets/catalog/nextclade.svg)Nextclade]{.ch}[![](assets/catalog/pangolin.webp)Pangolin]{.ch}[+ 113 more]{.ch .more}]{.chips}
-
-:::
-
-::: {.kt .fragment fragment-index=2 style="--c:#20c997;"}
-
-[[2217]{.num}]{.fig}
-
-[ready-made renders]{.lb}
-
-[[]{style="width:43.1%;background:#20c997;"}[]{style="width:18.9%;background:#d6336c;"}[]{style="width:18.0%;background:#4dabf7;"}[]{style="width:11.3%;background:#9775fa;"}[]{style="width:6.0%;background:#94d82d;"}[]{style="width:2.8%;background:#1a1b3a;"}]{.bar}
-
-[[[]{.dot style="background:#20c997;"}[Card]{.nm}[956]{.n}]{.lg}[[]{.dot style="background:#d6336c;"}[Advanced viz]{.nm}[418]{.n}]{.lg}[[]{.dot style="background:#4dabf7;"}[Table]{.nm}[398]{.n}]{.lg}[[]{.dot style="background:#9775fa;"}[Figure]{.nm}[251]{.n}]{.lg}[[]{.dot style="background:#94d82d;"}[Interactive]{.nm}[133]{.n}]{.lg}[[]{.dot style="background:#1a1b3a;"}[MultiQC]{.nm}[61]{.n}]{.lg}]{.legend}
-
-:::
-
-::: {.kt .fragment fragment-index=3 style="--c:#d6336c;"}
-
-[[54]{.num}]{.fig}
-
-[kinds of advanced visualization, each with its own controls]{.lb}
-
-[![](assets/catalog/volcano_light.webp)![](assets/catalog/sunburst_light.webp)![](assets/catalog/manhattan_light.webp)![](assets/catalog/complex_heatmap_light.webp)![](assets/catalog/sankey_light.webp)![](assets/catalog/oncoplot_light.webp)]{.thumbs}
-
-:::
-
-:::
-
-::: {.chain .fragment fragment-index=4}
-
-[Example]{.k}[![](assets/catalog/qiime2.webp)qiime2/ancombc]{.st .tool}[]{.i .i-mdi-chevron-right}[lfc_slice.csv]{.st .file}[]{.i .i-mdi-chevron-right}[3 plots · 4 cards · 1 table]{.st}[]{.i .i-mdi-chevron-right}[![](assets/brand/nf-core_icon.svg)**Differential Abundance** tab]{.st .tab}
-
-:::
-
-::: {.studio .fragment fragment-index=5}
-
-[[]{.i .i-mdi-hammer-wrench}]{.ic}[[Tool Studio: contribute a tool]{.t}[Drop an output file in the browser, bind its columns, preview: it opens the pull request for you.]{.d}]{.tx}[depictio.github.io/depictio-tool-studio]{.mono}
-
-:::
-
-[Counts: the Depictio Tools Catalog front page, build of 20 November 2026. Tool Studio v0.2.0.]{.t-cap style="margin-top:6px;"}
-
-::: notes
-[2:00] [CLICKS: tools, renders, advanced viz, example, Tool Studio] [LIVE DEMO optional: the catalog site, then Tool Studio.] Under every template sits the tools catalog: one entry per tool, built on the nf-core modules. Today it holds 136 tools and 471 outputs, each with ready-made components. [CLICK] That makes 2,217 ready-made renders: cards, advanced visualisations, tables, figures, interactive controls and MultiQC. [CLICK] 54 kinds of advanced visualisation, each with its own controls: volcano, sunburst, Manhattan, heatmaps, Sankey, oncoplot. [CLICK] One example from today's run: qiime2 ANCOM-BC writes lfc_slice.csv files; a recipe reshapes them; the entry renders three omics plots, four cards and a table; the ampliseq template uses it for the Differential Abundance tab in your project. Any template that runs ANCOM-BC gets the same. [CLICK] A tool the catalog lacks: Tool Studio, a static website. Drop an output file, bind its columns, preview, and it opens the pull request for you.
-:::
-
 ## No template? [The Project Builder]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
 
 ::: {.cols .bigside .pb widths="1.75fr 1fr"}
@@ -1201,6 +1342,8 @@ Dashboard on `joined_penguins`: **Interactive** `species`, **Figure** bill × fl
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#create-the-project]
 
+[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
+
 [SCREEN → app: step 1 quickly, then [LIVE DEMO: join] on the project page, Cross-DC links, Add join, name penguins, Create join. Watch, then do it. Then back to this slide.]
 
 [8:00] Download the two files from the link in the chat, demographic_data.csv and physical_features.csv: the 2007 and 2008 seasons, 223 penguins. Projects, New project, your own name, Add data, and drop both files. Create the project with two tables; the dialog then offers links: you do not need them, open the project. On the project page, Cross-DC links, Add join. Name it penguins: the new table will be joined_penguins. Depictio has already chosen demographic_data on the left, physical_features on the right, individual_id and a left join: every penguin of the census, with its measurements. The preview reads 223 rows and 9 columns. Create join. Then Create a dashboard on joined_penguins: an Interactive on species, and a Figure, bill length against flipper length, coloured by species. Save. In the filter, pick Gentoo: 80 points, one per Gentoo penguin of these two seasons. Keep this project and its dashboard: you need them in episode 5.
@@ -1208,10 +1351,14 @@ Dashboard on `joined_penguins`: **Interactive** `species`, **Figure** bill × fl
 
 ## Hands-on 4a: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
 
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
+
 ::: {.workspace doc="tutorials/workshop/from-a-file/#create-the-project"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [0:45] [LIVE DEMO] Hands-on 4a: the steps on the left, Projects on the right. I create the project from the two penguin tables, then show the join, then you do it.
 :::
 
@@ -1332,15 +1479,21 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#share-it-your-group-then-everyone]
 
+[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
+
 [4:00] Until now, what you created was yours alone. You are in one of two groups, Tea lovers or Coffee lovers: the list is in the chat. Open the penguin project you created in Hands-on 4a, then Permissions. Under Groups, type your group's name and add it: it joins as Viewer, and Everyone with access lists the people it adds. Sharing is per project: everyone you share it with sees all of its dashboards. Then go to Dashboards: you now see the projects of everyone in your group, and only theirs. Open one and leave a comment on a figure. Last, one volunteer per group switches their project from Private to Public: every signed-in account sees it, including the other group. Only the owner of a project can share it.
 :::
 
 ## Hands-on 4b: [lesson and project]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
 
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
+
 ::: {.workspace doc="tutorials/workshop/from-a-file/#share-it-your-group-then-everyone"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [0:45] [LIVE DEMO] Hands-on 4b: the steps on the left, your project on the right. I open Permissions, preview the group, share, then make it Public.
 :::
 
@@ -1384,7 +1537,7 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 [1:10] Once a dashboard is finished, where does it go? Today, the end of a dashboard's life is a link on a server. SciLifeLab Serve, the Swedish platform for research apps, goes further: 375 apps and models in June, 155 of them public, built with Shiny, Dash, Streamlit, Gradio or FastAPI, and Depictio is one of its frameworks. We have a partnership with Serve, for EMBL and for researchers in Sweden: a Depictio dashboard can be published there. That is the goal for EMBL as well: publish a finished dashboard read-only, with a DOI, so a paper can cite it. We are working towards it, but the EMBL infrastructure is not there yet.
 :::
 
-## Send a project [to another server]{.acc} {.port pill="New · v1.21.0 beta" pill-icon="mdi-update"}
+## Send a project [to another server]{.acc} {.port pill="Since v1.21.0" pill-icon="mdi-update"}
 
 ::: migx
 ::: {.mst .fragment fragment-index=0}
@@ -1404,137 +1557,6 @@ One volunteer per group: switch **Private** to **Public**. Every signed-in accou
 ::: notes
 [1:00] How a finished project gets there: it leaves your laptop or your group's server. A server admin turns it on. An admin of the target server, for example a public instance or a Serve app, issues an invite: a URL and a code, shown once. You, the owner, open the project settings, Send to another instance, and paste both. The project arrives as a published, read-only copy, and the same code later sends your updates, as new versions. That is the road to the read-only dashboard with a DOI I just mentioned.
 :::
-
-## Public dashboards: [advanced use cases]{.acc} {.port pill="Public dashboards" pill-icon="mdi-web"}
-
-::: adv
-::: uc
-![](assets/video/genome.mp4){.bare label="The genome browser inside the nf-core/chipseq dashboard"}
-
-[Live]{.st .live}
-
-::: ov
-[[[]{.i .i-mdi-dna}]{.ct .c-jbrowse}Genome browser]{.t}[JBrowse 2 in the dashboard: nf-core/chipseq, cutandrun]{.s}
-:::
-:::
-
-::: uc
-![](assets/video/structure.mp4){.bare label="A predicted protein structure in 3D in the nf-core/proteinfold dashboard"}
-
-[Live]{.st .live}
-
-::: ov
-[[[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.ct .c-advviz}3D structures]{.t}[nf-core/proteinfold, coloured by confidence]{.s}
-:::
-:::
-
-::: uc
-![](assets/shots/raredisease_parts.jpg)
-
-[Live]{.st .live}
-
-::: ov
-[[[]{.i .i-mdi-sitemap}]{.ct .c-figure}Rare disease ranking]{.t}[nf-core/raredisease: variants ranked against the pedigree]{.s}
-:::
-:::
-
-::: uc
-![](assets/shots/bioimage_mcmicro.jpg)
-
-[Next]{.st .soon}
-
-::: ov
-[[[]{.i .i-mdi-microscope}]{.ct .soon}Imaging]{.t}[nf-core/mcmicro: cells where they sit; full-resolution viewer next]{.s}
-:::
-:::
-
-::: uc
-![](assets/shots/ai_generate.png)
-
-[In review]{.st .soon}
-
-::: ov
-[[[]{.i .i-mdi-robot-outline}]{.ct style="--c:var(--gray-7);"}AI-assisted generation]{.t}[Describe the dashboard; review the draft it builds. Opt-in.]{.s}
-:::
-:::
-
-::: {.uc style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;"}
-![](assets/img/qr-showcases-round.svg){style="position:static;width:104px;height:104px;object-fit:contain;"}
-
-[showcases.depictio.embl.org]{.mono style="font-size:13px;font-weight:700;color:var(--gray-8);"}
-
-[No account needed. Look for **your own pipeline**.]{style="font-size:13px;color:var(--gray-6);text-align:center;"}
-:::
-:::
-
-::: notes
-[2:30] Depictio does more than what you did today, and I'd like you to explore it on the public server, no account needed. The genome browser is JBrowse 2, embedded in the dashboard: take the chipseq or the cutandrun dashboard and step through the peaks. Protein structures are shown in 3D for proteinfold, coloured by the confidence of the prediction and linked to per-residue information. For nf-core/raredisease, the dashboard follows a family from the alignment to the variants, ranked by GENMOD against the pedigree: here, why the twenty best variants rank where they do. Imaging is the youngest part: the template for nf-core/mcmicro shows segmented cells where they sit in the tissue; a viewer for full-resolution OME-TIFF and OME-Zarr images is next. And an opt-in AI assistant, still in review: you describe the dashboard you want, it plans and builds a draft, and you review it before anything is saved. Try the dashboards for the pipeline you use, and tell us what you would want for it.
-:::
-
-## Ingesting a run [at the end of Nextflow]{.acc} {.port .acc-nf pill="How it works · Nextflow" pill-icon="mdi-cog-outline" mark-icon="simple-icons-nextflow" sub="The same command, called by Nextflow when the run ends. Opt in once, then keep running Nextflow." auto-animate="true" auto-animate-duration="0.8"}
-
-::: {.col .grow .center}
-::: {.row .stretch .g32 style="height:270px;"}
-```{.term .framed box="flex:0 0 584px;display:flex;" style="font-size:15px;padding:18px 18px;display:flex;flex-direction:column;justify-content:center;width:100%;"}
-$ depictio config nextflow ~~--install~~ ==--default-disabled==
-✅ Copied the handler to ~/.depictio/nextflow.config
-✅ Installed opt-in in ~/.nextflow/config:
-   pipelines stay silent by default.
-
-$ nextflow run nf-core/ampliseq ~~-r~~ 2.18.0 \
-    ~~-profile~~ test,docker ~~--outdir~~ results \
-    ==--depictio_enabled true== ~~--depictio_project~~ my_project
-```
-
-::: {.vflow .big .grow}
-::: st
-[[]{.i .i-simple-icons-nextflow}]{.thumb .sm style="--c:var(--nextflow);"}
-
-::: {}
-[The run ends]{.ttl}
-
-[[workflow.onComplete]{.mono} calls the CLI]{.sub}
-:::
-:::
-
-::: st
-[[]{.i .i-mdi-shield-check}]{.thumb .sm style="--c:var(--nextflow);"}
-
-::: {}
-[Failed? Skipped.]{.ttl}
-
-[Exit status never touched]{.sub}
-:::
-:::
-
-::: st
-[[]{.i .i-mdi-layers-triple-outline}]{.thumb .sm style="--c:var(--nextflow);"}
-
-::: {}
-[Template picked]{.ttl}
-
-[From pipeline and version]{.sub}
-:::
-:::
-
-::: st
-[![](assets/brand/rose.svg){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
-
-::: {}
-[Dashboard ready]{.ttl}
-
-[In the project you named]{.sub}
-:::
-:::
-:::
-:::
-:::
-
-::: notes
-[1:10] The same thing, except you never open the interface. One setup command, once. It installs silent: nothing changes for any pipeline until you add one flag to one run. When the run ends, the onComplete handler calls the Depictio command line from the machine that runs Nextflow; a failed run is skipped and its exit status is untouched; the template comes from the pipeline name and version; the dashboard lands in the project you named. Available since version 1.10. We don't use the command line today: that is for Day 2.
-:::
-
-<!-- From the Summit 26 deck, slide 10. -->
 
 ## Where it stands {.port .acc-next .no-head .no-foot .no-bar canvas="gray bento-canvas"}
 
@@ -1625,7 +1647,7 @@ inside
 ::: {.b .site style="grid-area:j;justify-content:space-between;"}
 ::: {.row .between style="align-items:flex-start;"}
 ::: {.row .g8 style="align-items:baseline;"}
-[4]{.big style="font-size:44px;"}[deployments]{style="font-size:17px;font-weight:800;"}
+[5]{.big style="font-size:44px;"}[deployments]{style="font-size:17px;font-weight:800;"}
 :::
 
 ::: {.col style="gap:4px;align-items:flex-start;font-size:14px;font-weight:700;color:#ECE8FD;"}
@@ -1637,7 +1659,8 @@ inside
 [![](assets/brand/embl_mark.png)EMBL[]{.dot .on style="margin:0 0 0 2px;"}]{.sitechip}
 [![](assets/brand/scilifelab_symbol.png)SciLifeLab[]{.dot .on style="margin:0 0 0 2px;"}]{.sitechip}
 [ISCIII[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
-[MGnify[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
+[EBI[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
+[GHGA[]{.dot .trial style="margin:0 0 0 2px;"}]{.sitechip}
 :::
 :::
 
@@ -1663,7 +1686,7 @@ inside
 [Templates: Depictio docs, Nov 2026. Viz kinds, tools, outputs, components: Depictio code, 12 Nov 2026. Deployments: as of Nextflow Summit, Oct 2026.]{.bsrc}
 
 ::: notes
-[1:40] Don't read the grid. Pick three: 42 pipeline templates, 136 tools in the catalog with 471 outputs, and 4 deployments: EMBL and SciLifeLab in production, ISCIII and MGnify on trial. It's MIT, self-hosted, and available on SciLifeLab Serve. Ten component types, bottom right, and a bioimage viewer on its way.
+[1:40] Don't read the grid. Pick three: 42 pipeline templates, 136 tools in the catalog with 471 outputs, and 5 deployments: EMBL and SciLifeLab in production, EBI, GHGA and ISCIII on trial. It's MIT, self-hosted, and available on SciLifeLab Serve. Ten component types, bottom right, and a bioimage viewer on its way.
 :::
 
 <!-- From the Summit 26 deck, slide 13, with the template catalogue of November 2026. -->

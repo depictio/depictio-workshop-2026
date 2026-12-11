@@ -4,103 +4,6 @@
 [0:15] So far you used and changed a dashboard on a project somebody prepared. Now you create the project yourself, from the results folder of a pipeline run.
 :::
 
-## What a project holds: [data collections, links, dashboards]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
-
-::: dm2
-
-::: prj
-
-[[1]{.no}[]{.i .i-mdi-jira}[Project]{.t}[one study: its runs or uploaded files, its tables, its links and its dashboards]{.s}]{.ph}
-
-::: meta
-
-[[]{.i .i-mdi-table}metadata]{.mh}
-
-[[sample]{}[condition]{}]{.mr .hd}
-
-[[S01]{}[control]{}]{.mr}
-
-[[S02]{}[treated]{}]{.mr}
-
-[[S03]{}[treated]{}]{.mr}
-
-[one row per sample]{.cap}
-
-:::
-
-::: {.lk .fragment fragment-index=2}
-
-[[3]{.no}Links]{.lh}
-
-[[]{.i .i-mdi-link-variant}]{.lki}
-
-[match the sample IDs, whatever the column is called]{.cap}
-
-:::
-
-::: {.dcs .fragment fragment-index=1}
-
-[[2]{.no}Data collections]{.dh}
-
-[[]{.i .i-mdi-table}[counts]{.n}[table]{.ty}]{.dc}
-
-[![](assets/brand/multiqc_light.svg)[multiqc_data]{.n}[MultiQC report]{.ty}]{.dc}
-
-[[]{.i .i-mdi-image-outline}[microscopy]{.n}[images]{.ty}]{.dc}
-
-[[]{.i .i-mdi-file-tree-outline}[tree]{.n}[phylogeny]{.ty}]{.dc}
-
-[[]{.i .i-mdi-dna}[variants]{.n}[genomic tracks]{.ty}]{.dc}
-
-[[]{.i .i-mdi-map-marker-radius-outline}[sites]{.n}[GeoJSON]{.ty}]{.dc}
-
-:::
-
-::: {.ar .fragment fragment-index=3}
-
-[]{.i .i-mdi-arrow-right}
-
-[read by]{.cap}
-
-:::
-
-::: {.dsh .fragment fragment-index=3}
-
-[[4]{.no}[]{.i .i-mdi-view-dashboard}Dashboards]{.ph}
-
-[[Overview]{}[QC]{.on}[…]{}]{.tabs}
-
-::: mini
-
-[[Samples]{.k}[3]{.n}]{.cd}
-
-::: cbars
-
-[]{style="--h:55%"}[]{style="--h:90%"}[]{style="--h:38%"}[]{style="--h:70%"}
-
-:::
-
-:::
-
-[tabs of components, each reading one data collection]{.cap}
-
-:::
-
-:::
-
-:::
-
-::: {.c4legend .fragment fragment-index=3}
-[[1]{.no style="--nc:#12b886;"}[Project]{.k}[one study, all below]{.s}]{.it}
-[[2]{.no style="--nc:#12b886;"}[Data collection]{.k}[one kind of output]{.s}]{.it}
-[[3]{.no style="--nc:#868e96;"}[Link]{.k}[matching sample IDs]{.s}]{.it}
-[[4]{.no style="--nc:#fd7e14;"}[Dashboard]{.k}[tabs of components]{.s}]{.it}
-:::
-
-::: notes
-[2:00] [CLICKS: collections and links, the dashboard, other types] Four words before you build your own project, here on today's run. One, the project: today one ampliseq run; a project can also gather several runs, or files you upload. Two, data collections: one per kind of output, read from one file or several. Most of today's are tables, the metadata sheet, the diversity, the taxonomy; the MultiQC data is its own type. Three, links: the metadata sheet is linked to the other collections. A link says which identifiers match, here the sample IDs, whatever the column is called, and for MultiQC the sample names inside the report. So a filter on the metadata narrows every collection. Four, the dashboard: seven tabs of components, each reading one data collection.
-:::
-
 ## [Hands-on 3:]{.acc} as a creator {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
 
 ::: role3
@@ -155,6 +58,111 @@
 
 ::: notes
 [0:30] Episode 3, you are the creator: whoever holds the data, here with a pipeline run. You point Depictio at the results folder, read the checks, and the template builds the project: you open the same dashboard you read in episode 1.
+:::
+
+## A project file, [or a template]{.acc} {.port .acc-cat pill="How it works · Templates" pill-icon="mdi-file-cog-outline"}
+
+::: pvt
+
+::: topa
+
+[A project file: it points at one folder]{.pl .pa}
+
+::: {.pvt-row}
+[[[]{.i .i-mdi-folder-outline}Your folder]{.t}[runs and a sample sheet]{.s}]{.bx .fold}
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-jira}project.yaml]{.t}[which files make which data collection, and the links]{.s}]{.bx .prj}
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-table}Collections]{.t}[read as they are]{.s}]{.bx .dcs}
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-view-dashboard-outline}Dashboard]{.t}[empty: you build it]{.s}]{.bx .dsh .empty}
+:::
+
+:::
+
+::: {.fragment fragment-index=1}
+[A template: written once, for any run of one pipeline version]{.pl .pb}
+:::
+
+::: {.pvt-row .pvt-b .fragment fragment-index=1}
+[[[]{.i .i-mdi-folder-play-outline}A run folder]{.t}[nf-core/ampliseq, recognised from the folder]{.s}]{.bx .fold}
+[]{.i .i-mdi-arrow-right .ar}
+
+::: tpl
+
+[[]{.i .i-mdi-file-cog-outline}Template nf-core/ampliseq/2.18.0]{.th}
+
+[[[]{.i .i-mdi-jira}Project]{.t}[the data collections and the links]{.s}]{.m .p}
+
+[[[]{.i .i-mdi-script-text-outline}Recipes]{.t}[scripts that turn pipeline files into tables]{.s}]{.m .r}
+
+[[[]{.i .i-mdi-view-dashboard-outline}Dashboard]{.t}[its tabs and components, laid out]{.s}]{.m .d}
+
+:::
+
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-table}23 collections]{.t}[most made by a recipe]{.s}]{.bx .dcs}
+[]{.i .i-mdi-arrow-right .ar}
+[[[]{.i .i-mdi-view-dashboard-outline}Dashboard]{.t}[7 tabs, ready to open]{.s}]{.bx .dsh}
+:::
+
+:::
+
+::: notes
+[1:00] [CLICK: the template] Two ways to tell Depictio what a folder holds. A project file points at one folder: it says which files make which data collection, and the links between them; the Project Builder writes it from your clicks. The dashboard is then empty, you build it. [CLICK] A template is the same project plus two things, written once for every run of one pipeline version: the recipes and a dashboard already laid out. Depictio recognises the run, picks the template, and you get the collections and the seven tabs without writing anything. The recipes, next slide.
+:::
+
+## A recipe: [schema in, Python, schema out]{.acc} {.port .acc-cat pill="How it works · Recipes" pill-icon="mdi-script-text-outline"}
+
+::: {.pvt .rcp3}
+
+```{=html}
+<div class="rrow">
+  <div class="rc raw">
+    <div class="rh"><span class="i i-mdi-file-delimited-outline"></span>Schema in<span class="sub">rel-table-2.tsv</span></div>
+    <div class="tag"><span class="i i-mdi-hammer-wrench"></span>Tool: <b>QIIME2</b></div>
+    <div class="sch"><span class="k">#OTU ID</span><span class="t">Utf8</span></div>
+    <div class="sch opt"><span class="k">one column per sample</span><span class="t">text</span></div>
+    <div class="ln hd">#OTU ID                 S01  S02</div>
+    <div class="ln">Bacteria;Proteobacteria  0.41 0.12</div>
+    <div class="ln">Bacteria;Bacteroidota    0.33 0.52</div>
+  </div>
+  <span class="i i-mdi-arrow-right ar"></span>
+  <div class="rc rcp">
+    <div class="rh"><span class="i i-mdi-language-python"></span>The recipe<span class="sub">a few lines of polars</span></div>
+    <div class="ln"><span class="c0">df = df.rename({"#OTU ID": "taxonomy"})</span></div>
+    <div class="ln"><span class="c1">df = df.with_columns(pl.col(sample_cols)</span></div>
+    <div class="ln"><span class="c1">    .cast(pl.Float64))</span><span class="cm">  # text to numbers</span></div>
+    <div class="ln"><span class="c0">df = df.unpivot(on=sample_cols,</span></div>
+    <div class="ln"><span class="c0">    index="taxonomy", variable_name="sample",</span></div>
+    <div class="ln"><span class="c0">    value_name="rel_abundance")</span></div>
+  </div>
+  <span class="i i-mdi-arrow-right ar"></span>
+  <div class="rc tbl">
+    <div class="rh"><span class="i i-mdi-table"></span>Schema out</div>
+    <div class="tag"><span class="i i-mdi-database-outline"></span><b>Data collection</b></div>
+    <div class="sch"><span class="k">sample</span><span class="t">Utf8</span></div>
+    <div class="sch"><span class="k">taxonomy</span><span class="t">Utf8</span></div>
+    <div class="sch c1"><span class="k">rel_abundance</span><span class="t">Float64</span></div>
+  </div>
+</div>
+<div class="rrow2">
+  <div class="rc rr1"><div class="ln hd">sample  taxonomy                rel_abundance</div>
+    <div class="ln">S01     Bacteria;Proteobacteria  <span class="c1">0.41</span></div>
+    <div class="ln">S01     Bacteria;Bacteroidota    <span class="c1">0.33</span></div>
+    <div class="ln">S02     Bacteria;Proteobacteria  <span class="c1">0.12</span></div>
+  </div>
+  <div class="legend">
+    <div class="lg c0"><span class="i i-mdi-rename-box-outline"></span>rename, unpivot: one row per sample and taxon</div>
+    <div class="lg c1"><span class="i i-mdi-numeric"></span>cast: the values become numbers (Float64)</div>
+  </div>
+</div>
+```
+
+:::
+
+::: notes
+[1:00] A recipe, to see one, and its principle: a schema in, a few lines of Python, a schema out. On the left, the tool, QIIME2, and the file it wrote, the relative abundance table: one row per taxon, one column per sample, every value read as text. The recipe declares the columns it expects, here the first one, and Depictio checks them before it runs. Then the code, in polars, three steps: rename the first column to taxonomy; cast the values to numbers; and unpivot the samples into rows, one per sample and taxon. On the right, the schema the recipe promises to return, with the types, checked again after it runs. The output is a data collection of the project; at the bottom, the tidy table the dashboard reads. You will almost never write one: the templates bring theirs, 327 of them are bundled.
 :::
 
 ## Templates: [one per pipeline]{.acc} {.port .acc-cat pill="How it works · Templates" pill-icon="mdi-cog-outline" mark="assets/brand/templates_catalog_logo.png" sub="One folder per pipeline: the project, one or more dashboards, and recipes." auto-animate="true" auto-animate-duration="0.8"}
@@ -225,20 +233,76 @@ $ depictio ingest results/ \
 [2:00] A template is a folder, one per pipeline. The project file says what to register: which files that version writes, and how they link. The dashboard files say how to show them, and there can be several, all built from the same results folder. Recipes reshape an output into a plot-ready table, shared by every version. On the command line, one command does it all. This morning, you do the same in the web interface: the "From a run folder" form ingests the data, reshapes it where a recipe says so, and builds the dashboard. On today's run, its preview finds 23 data collections.
 :::
 
+## The tools catalog: [ready-made components, tool by tool]{.acc} {.port .acc-cat pill="Tools catalog" pill-icon="mdi-hammer-wrench" mark="assets/catalog/tools_catalog_icon.webp"}
+
+::: kpi3
+
+::: {.kt .fragment fragment-index=1 style="--c:#9870FF;"}
+
+[[136]{.num}[tools · **471** outputs]{.sub}]{.fig}
+
+[with ready-made components]{.lb}
+
+[[![](assets/brand/multiqc_light.svg)MultiQC]{.ch}[STAR]{.ch}[Salmon]{.ch}[![](assets/catalog/deseq2.webp)DESeq2]{.ch}[Cell Ranger]{.ch}[Bismark]{.ch}[MACS2]{.ch}[BUSCO]{.ch}[Prokka]{.ch}[SnpEff]{.ch}[![](assets/catalog/nextclade.svg)Nextclade]{.ch}[![](assets/catalog/pangolin.webp)Pangolin]{.ch}[+ 113 more]{.ch .more}]{.chips}
+
+:::
+
+::: {.kt .fragment fragment-index=2 style="--c:#20c997;"}
+
+[[2217]{.num}]{.fig}
+
+[ready-made renders]{.lb}
+
+[[]{style="width:43.1%;background:#20c997;"}[]{style="width:18.9%;background:#d6336c;"}[]{style="width:18.0%;background:#4dabf7;"}[]{style="width:11.3%;background:#9775fa;"}[]{style="width:6.0%;background:#94d82d;"}[]{style="width:2.8%;background:#1a1b3a;"}]{.bar}
+
+[[[]{.dot style="background:#20c997;"}[Card]{.nm}[956]{.n}]{.lg}[[]{.dot style="background:#d6336c;"}[Advanced viz]{.nm}[418]{.n}]{.lg}[[]{.dot style="background:#4dabf7;"}[Table]{.nm}[398]{.n}]{.lg}[[]{.dot style="background:#9775fa;"}[Figure]{.nm}[251]{.n}]{.lg}[[]{.dot style="background:#94d82d;"}[Interactive]{.nm}[133]{.n}]{.lg}[[]{.dot style="background:#1a1b3a;"}[MultiQC]{.nm}[61]{.n}]{.lg}]{.legend}
+
+:::
+
+::: {.kt .fragment fragment-index=3 style="--c:#d6336c;"}
+
+[[54]{.num}]{.fig}
+
+[kinds of advanced visualization, each with its own controls]{.lb}
+
+[![](assets/catalog/volcano_light.webp)![](assets/catalog/sunburst_light.webp)![](assets/catalog/manhattan_light.webp)![](assets/catalog/complex_heatmap_light.webp)![](assets/catalog/sankey_light.webp)![](assets/catalog/oncoplot_light.webp)]{.thumbs}
+
+:::
+
+:::
+
+::: {.chain .fragment fragment-index=4}
+
+[Example]{.k}[![](assets/catalog/qiime2.webp)qiime2/ancombc]{.st .tool}[]{.i .i-mdi-chevron-right}[lfc_slice.csv]{.st .file}[]{.i .i-mdi-chevron-right}[3 plots · 4 cards · 1 table]{.st}[]{.i .i-mdi-chevron-right}[![](assets/brand/nf-core_icon.svg)**Differential Abundance** tab]{.st .tab}
+
+:::
+
+::: {.studio .fragment fragment-index=5}
+
+[[]{.i .i-mdi-hammer-wrench}]{.ic}[[Tool Studio: contribute a tool]{.t}[Drop an output file in the browser, bind its columns, preview: it opens the pull request for you.]{.d}]{.tx}[depictio.github.io/depictio-tool-studio]{.mono}
+
+:::
+
+[Counts: the Depictio Tools Catalog front page, build of 20 November 2026. Tool Studio v0.2.0.]{.t-cap style="margin-top:6px;"}
+
+::: notes
+[2:00] [CLICKS: tools, renders, advanced viz, example, Tool Studio] [LIVE DEMO optional: the catalog site, then Tool Studio.] Under every template sits the tools catalog: one entry per tool, built on the nf-core modules. Today it holds 136 tools and 471 outputs, each with ready-made components. [CLICK] That makes 2,217 ready-made renders: cards, advanced visualisations, tables, figures, interactive controls and MultiQC. [CLICK] 54 kinds of advanced visualisation, each with its own controls: volcano, sunburst, Manhattan, heatmaps, Sankey, oncoplot. [CLICK] One example from today's run: qiime2 ANCOM-BC writes lfc_slice.csv files; a recipe reshapes them; the entry renders three omics plots, four cards and a table; the ampliseq template uses it for the Differential Abundance tab in your project. Any template that runs ANCOM-BC gets the same. [CLICK] A tool the catalog lacks: Tool Studio, a static website. Drop an output file, bind its columns, preview, and it opens the pull request for you.
+:::
+
 ## From [a run folder]{.acc} {.wide}
 
 ::: {.cols .bigside widths="1.75fr 1fr"}
 ::: {.r-stack .stk}
 ::: {.stk-1}
-![](assets/shots/v124/run_drop.jpg){.frame .shot height=340}
+![](assets/shots/v124/run_drop.jpg){.frame .shot height=290}
 :::
 
 ::: {.stk-2 .fragment fragment-index=2}
-![](assets/shots/v124/checks.jpg){.frame .shot height=340}
+![](assets/shots/v124/checks.jpg){.frame .shot height=290}
 :::
 
 ::: {.stk-3 .fragment fragment-index=3}
-![](assets/shots/v124/created_links.jpg){.frame .shot height=340}
+![](assets/shots/v124/created_links.jpg){.frame .shot height=290}
 :::
 :::
 
@@ -249,6 +313,13 @@ $ depictio ingest results/ \
 :::
 :::
 
+::: ways3
+[Same result, three ways]{.wh}
+[[]{.i .i-mdi-folder-arrow-up-outline}[Drop a folder]{.a}[Upload: files from your computer]{.b}]{.w}
+[[]{.i .i-mdi-folder-search-outline}[Point at a folder]{.a}[A bucket, a URL or a manifest]{.b}]{.w}
+[[]{.i .i-mdi-console}[CLI]{.a}[`depictio ingest <run>`]{.b}]{.w}
+:::
+
 ::: notes
 [2:00] In the web interface: Projects, New project. You name the project, then Add data, and you get this screen, with two halves side by side, "and / or". On the right, Read in place: you give the run location, an s3 address. Nothing is uploaded from your computer: Depictio fetches the run itself and keeps its own copy of the tables it builds. On the left, Upload, for your own files: a bonus today. Below, it offers three ways to read the folder, from flat tables to a pipeline template, and picks the best fit.
 
@@ -256,7 +327,9 @@ $ depictio ingest results/ \
 
 [CLICK 2] The template is picked from the run: nf-core/ampliseq 2.18.0, an exact match. Next shows the checks: the pipeline and its version, the engine, the tasks, 207 completed, 4 after a retry, none failed, and the collections found, with the files each one reads. Twenty-two with the default settings; twenty-three once the Group column is set to habitat, as you do in the exercise.
 
-[CLICK 3] Then Create Project. Ingestion runs in the background and takes 2 to 3 minutes here. The dialog then lists what was added: the run folder.
+[CLICK 3] Then Create Project. Ingestion runs in the background and takes about 30 seconds here. The dialog then lists what was added: the run folder.
+
+The same project comes out of three routes: Read in place, as today; dropping a folder in Upload; or the command line, depictio ingest on the folder. The form is the friendliest, the CLI is what you script, and Day 2 does it from the terminal.
 :::
 
 ## [Hands-on 3:]{.acc} create a project from an nf-core run {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -274,7 +347,7 @@ Under **Read in place**, paste the run's **`s3://` address** (in the lesson). **
 :::
 
 ::: {.card .hstep num="3" icon="mdi-clipboard-check-outline" title="Check, create, open"}
-Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs of episode 1, yours.
+Read the **checks**, **Create Project**, then open **the dashboard**: the template's 7 tabs, yours.
 :::
 :::
 
@@ -294,17 +367,23 @@ Read the **checks**, **Create Project**, then open **the dashboard**: the 7 tabs
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-nf-core-run/#name-the-project]
 
+[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
+
 [SCREEN → app for step 1 only: New project, a name, Add data, Read in place; then back to this slide.]
 
-[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and paste the address of the richer sample table in Metadata file: habitat, sampling date and place, CTD measurements. Without it, the Group column must be set to habitat, or you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes 2 to 3 minutes, longer when the whole room starts at once. Then open the dashboard: the same seven tabs as the dashboard you explored, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.
+[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and paste the address of the richer sample table in Metadata file: habitat, sampling date and place, CTD measurements. Without it, the Group column must be set to habitat, or you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes about 30 seconds, longer when the whole room starts at once. Then open the dashboard: seven tabs, the dashboard you explored without its two sampling-campaign tabs, Sampling Campaign and Environment, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.
 :::
 
 ## Hands-on 3: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
 ::: {.workspace doc="tutorials/workshop/from-nf-core-run/#name-the-project"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [0:45] [LIVE DEMO] Hands-on 3: the steps on the left, Projects on the right. I click New project, name it, and paste the run location, then you create yours.
 :::
 

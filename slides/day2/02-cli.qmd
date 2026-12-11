@@ -9,15 +9,15 @@
 ::: {.cols .hands .jhub widths="1fr 1.12fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-web" title="Sign in"}
-The **JupyterHub test instance**: link in the **e-mail** before today. Your **EMBL account**.
+Open the **JupyterHub test instance**: the link is in the **e-mail** you received. Sign in with your **EMBL account**.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-play-circle-outline" title="Pick and start"}
-**Visual Studio Coding environment**, in **Settings** the line **+ Depictio CLI**, then **Start**.
+Choose **Visual Studio Coding environment**. In its **Settings**, choose the line **+ Depictio CLI**, then click **Start**.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-console" title="Open a terminal"}
-**Cmd/Ctrl + Shift + P**, type `terminal editor`, **Create New Terminal in Editor Area**.
+Press **Cmd/Ctrl + Shift + P**, type `terminal editor`, then choose **Create New Terminal in Editor Area**.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-folder-outline" title="Your folder"}
@@ -33,10 +33,6 @@ The **JupyterHub test instance**: link in the **e-mail** before today. Your **EM
 :::
 :::
 
-::: {.message icon="mdi-github"}
-**Not at EMBL?** The workshop **GitHub Codespace**: the same VS Code and CLI. Link in the **Setup** page.
-:::
-
 ::: notes
 [1:30] [LIVE DEMO: start the server on the hub, or show the one already running] Everything today runs on the EMBL JupyterHub test instance. Step one: the link is in the e-mail you got before today; sign in with your EMBL account. [CLICK] Step two: under Server Options, select Visual Studio Coding environment; in its Settings list choose the line with the Depictio CLI; Start. It can take a minute or two: meanwhile, keep listening. [CLICK] Step three: VS Code opens in the browser. Cmd or Ctrl, Shift, P, type terminal editor, and create a new terminal in the editor area. Type depictio: the logo and the version. [CLICK] Step four: create the workshop folder and go into it; run the cd again in every new terminal. Not at EMBL: the workshop GitHub Codespace gives the same VS Code and the same CLI; the button is on the Setup page.
 :::
@@ -46,29 +42,35 @@ The **JupyterHub test instance**: link in the **e-mail** before today. Your **EM
 ::: {.cols .hands widths="1.05fr 1fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-link-variant" title="Sign in"}
-The **workshop server** link is in the **Zoom chat**. Today's account is new: **choose your own password**. Until then the server refuses everything else, the CLI included.
+Open the **workshop server** (link in the **Zoom chat**). First **choose your own password**.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-key-outline" title="Create and download"}
-**Profile badge** → **Account settings** → **CLI agents** → **Add configuration**. A **name**, **Create**, then **Download**: shown **only once**.
+**Profile badge**, **Account settings**, **CLI agents**, **Add configuration**. **Name** it, **Create**, then **Download** or **Copy**: shown **only once**.
 :::
 
-::: {.card .hstep num="3" icon="mdi-file-code-outline" title="Put it in place"}
-Drag it onto the **Explorer** of VS Code, then move it: `mv CLI.yaml ~/.depictio/CLI.yaml`
+::: {.card .hstep num="3" icon="mdi-cloud-outline" title="Bring it to the hub"}
+Your terminal runs **on the hub, in the cloud**, not on your laptop: the file must get there. First: `mkdir -p ~/.depictio`
 :::
 :::
 
 ![](assets/shots/day2/setup_cliagents.jpg){.frame height=338}
 :::
 
-::: {.message}
-**Copy** works too: paste the content into `~/.depictio/CLI.yaml` yourself.
+::: {.cols .bside n=2}
+::: {.bway .cliw}
+[[]{.i .i-mdi-download}You clicked **Download**]{.bk}[drag the file onto the **Explorer** of VS Code]{.bc}[then `mv CLI.yaml ~/.depictio/CLI.yaml`]{.bd}
+:::
+
+::: {.bway .srvw}
+[[]{.i .i-mdi-content-copy}You clicked **Copy**]{.bk}[`code ~/.depictio/CLI.yaml`]{.bc}[paste, then **Cmd/Ctrl + S**]{.bd}
+:::
 :::
 
 ::: notes
-[2:00] [LIVE DEMO: create and download a configuration with the instructor's learner account]
+[2:00] [LIVE DEMO: create and download a configuration with the instructor's learner account] [Key point: today the terminal is on the JupyterHub, a remote machine in the cloud, in your browser. Your laptop is a different computer. So a file downloaded in your browser lands on your laptop, and the terminal cannot see it. On a laptop install, browser and terminal are the same computer and the file is simply in your downloads folder.]
 
-The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server's storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today's accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the file landed on your own computer, and the CLI runs on the hub. Drag it from your downloads onto the Explorer panel of VS Code, on the left; it lands in the folder shown there. Then, in the terminal, move it to ~/.depictio/CLI.yaml from that folder; create ~/.depictio first with mkdir -p if it does not exist. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag the one you just downloaded. Copy works too: paste the content into ~/.depictio/CLI.yaml yourself. I do all of this on screen with a learner account now; my secrets stay masked.
+The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server's storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today's accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the CLI runs on the hub, in your browser, not on your computer, so a file saved in your downloads is not on the hub. In the window, Download saves CLI.yaml on your computer, and Copy puts its content in your clipboard; use one of them before you click Done. Downloaded: drag the file from your downloads onto the Explorer panel of VS Code, on the left, then in the terminal run mkdir -p ~/.depictio, and mv CLI.yaml ~/.depictio/CLI.yaml from the folder where it landed. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag that one and use its name in the mv command. Copied: mkdir -p ~/.depictio, then code ~/.depictio/CLI.yaml opens an empty file in the editor; paste, save with Cmd or Ctrl S. [TO TEST ON THE HUB before the day: the folder where the drop lands, and that the code command exists in the terminal; fallback: nano ~/.depictio/CLI.yaml, paste, Ctrl-O, Enter, Ctrl-X.] I do all of this on screen with a learner account now; my secrets stay masked.
 :::
 
 ## What is in your [CLI.yaml]{.acc} {.wide}
@@ -106,7 +108,7 @@ s3_storage: [[3]]
 ::: {.cols .d2ready widths="1.35fr 1fr"}
 ```{.term .console .framed style="font-size:14.5px;line-height:1.6;padding:14px 20px;"}
 $ depictio --version
-Depictio CLI version: 1.24.7
+Depictio CLI version: 1.24.10
 $ depictio config check
 • Server: https://… (configuration ~/.depictio/CLI.yaml)
 • Checking server accessibility...
@@ -124,7 +126,7 @@ $ depictio config check
 
 [Ready]{.nm}
 
-[**1.24.7** and the three ✓ lines.\
+[**1.24.10** and the three ✓ lines.\
 Keep the terminal open.]{.ds}
 
 :::
@@ -144,7 +146,7 @@ write in the **chat**.]{.ds}
 :::
 
 ::: notes
-[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.7. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
+[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.10. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
 :::
 
 ## The CLI runs [where your files are]{.acc} {.wide .nw}
@@ -153,7 +155,7 @@ write in the **chat**.]{.ds}
 
 ::: {.flow3}
 ::: {.fc .src}
-[Your results]{.k}
+[[]{.i .i-mdi-folder-outline}Your results]{.k}
 
 [[]{.i .i-mdi-console}[**VS Code on the hub**, today]{}]{.f}
 
@@ -169,7 +171,7 @@ write in the **chat**.]{.ds}
 :::
 
 ::: {.fc .cli .fragment fragment-index=1}
-[The CLI, next to them]{.k}
+[[]{.i .i-mdi-console}The CLI, next to them]{.k}
 
 [`depictio ingest`]{.big}
 
@@ -185,7 +187,7 @@ write in the **chat**.]{.ds}
 :::
 
 ::: {.fc .srv .fragment fragment-index=2}
-[The Depictio server]{.k}
+[![](assets/brand/rose.svg){.fav}The Depictio server]{.k}
 
 [in your browser]{.big}
 
@@ -203,11 +205,11 @@ write in the **chat**.]{.ds}
 ::: {.ib .now}
 [Today, on the hub]{.tg}
 
-[**Nothing to install**: the CLI **1.24.7** is in the image]{.d}
+[**Nothing to install**: the CLI **1.24.10** is in the image]{.d}
 :::
 
 ::: {.ib}
-[Elsewhere]{.tg} `pip install "depictio[multiqc,builder]==1.24.7"`
+[Elsewhere]{.tg} `pip install "depictio[multiqc,builder]==1.24.10"`
 
 [**multiqc** reads MultiQC reports · **builder** is the **Project Builder**]{.d}
 :::
@@ -242,9 +244,9 @@ write in the **chat**.]{.ds}
 
 [[`depictio watch <folder>`]{.c}[ingest again when the folder changes]{.d}]{.al}
 
-[[`depictio template export <project-id>`]{.c}[a project and its dashboards, reusable]{.d}]{.al}
+[[`depictio dashboard export | import`]{.c}[a dashboard to a YAML file, and back]{.d}]{.al}
 
-[[`depictio dashboard export <dashboard-id>`]{.c}[a dashboard as a YAML file]{.d}]{.al}
+[[`depictio migrate --project <name>`]{.c}[a project from one server to another]{.d}]{.al}
 
 [[`depictio local up`]{.c}[a whole server on your machine]{.d}]{.al}
 
@@ -254,5 +256,5 @@ write in the **chat**.]{.ds}
 :::
 
 ::: notes
-[1:30] Today, four commands. config check: is the CLI ready, do the server and the storage answer. project-builder, given a folder: it opens the Project Builder in a browser tab and writes a project file; that is episode 1. catalog info, given a tool: what Depictio looks for in that tool's outputs, and what it draws from them; that is episode 2. Then ingest, given a folder: in episode 1 with `--project-config-path` and the project file you just wrote; in episode 2 on an nf-core run, where with `--dry-run` it reads the folder, recognises the pipeline and says what it would create, and sends nothing; `--project` gives the project your own name. For an nf-core run you do not pass a template: the CLI finds the pipeline and its version in pipeline_info, and picks the template of that version. `--template` forces one, when the run has no pipeline_info; `--var` sets a template variable when the dry run asks for one, not needed for viralrecon. The result opens in the browser, on the same server as this morning. On the right, for information, what else the CLI does: show your configuration, list the catalog, watch a folder, export a template or a dashboard, run a whole server on your machine; depictio commands prints them all. Several come back in Going further.
+[1:30] Today, four commands. config check: is the CLI ready, do the server and the storage answer. project-builder, given a folder: it opens the Project Builder in a browser tab and writes a project file; that is episode 1. catalog info, given a tool: what Depictio looks for in that tool's outputs, and what it draws from them; that is episode 2. Then ingest, given a folder: in episode 1 with `--project-config-path` and the project file you just wrote; in episode 2 on an nf-core run, where with `--dry-run` it reads the folder, recognises the pipeline and says what it would create, and sends nothing; `--project` gives the project your own name. For an nf-core run you do not pass a template: the CLI finds the pipeline and its version in pipeline_info, and picks the template of that version. `--template` forces one, when the run has no pipeline_info; `--var` sets a template variable when the dry run asks for one, not needed for viralrecon. The result opens in the browser, on the same server as this morning. On the right, for information, what else the CLI does: show your configuration, list the catalog, watch a folder; dashboard export writes a dashboard to a YAML file and dashboard import reads one back, into a project of your choice; migrate moves a project, with its dashboards and files, from one server to another, with --dry-run first; local up runs a whole server on your machine; depictio commands prints them all, and there are more: backup, dashboard export-static for a file without a server.
 :::

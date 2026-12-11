@@ -532,4 +532,17 @@ local function parts(doc)
   return doc
 end
 
-return { { Pandoc = components }, { Pandoc = parts } }
+-- [the code is in the Zoom chat]{.mcode}: the public deck keeps that text; a local render with
+-- `menti-code` set (local/workshop.yml, gitignored) shows the Mentimeter code instead.
+local function menti_code(doc)
+  local code = doc.meta["menti-code"] and pandoc.utils.stringify(doc.meta["menti-code"]) or ""
+  return doc:walk({
+    Span = function(sp)
+      if not sp.classes:includes("mcode") then return nil end
+      if code == "" then return sp.content end
+      return pandoc.Strong({ pandoc.Str("code " .. code) })
+    end,
+  })
+end
+
+return { { Pandoc = menti_code }, { Pandoc = components }, { Pandoc = parts } }

@@ -15,7 +15,7 @@
 ![](assets/shots/day2/pb4_7_dashboard_main.jpg){.frame .nobar label="The dashboard on viralrecon-runs, filtered on one site"}
 
 ::: pts
-[Three runs, four collections]{}[Three links from the samplesheet]{}[A project file, then ingest]{}[A dashboard, seven components]{}
+[Three runs, four collections]{}[Three links from the samplesheet]{}[A project file, then ingest]{}[A dashboard of your own]{}
 :::
 :::
 
@@ -46,39 +46,39 @@
 :::
 
 ::: notes
-[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of seven components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component's history, the project shared with your neighbour, and one HTML file that opens without a server.
+[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of your own, from suggested components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component's history, the project shared with your neighbour, and one HTML file that opens without a server.
 :::
 
 ## Browser or [command line?]{.acc} {.wide}
 
 ::: bvr
 ::: {.r .web}
-[[]{.i .i-mdi-database-import-outline}]{.ic}[A **one-off** set of files]{.s}[The **Project Builder**: drop them, preview, create]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+[[]{.i .i-mdi-database-import-outline}]{.ic}[**Files** to add once]{.s}[**Project Builder**: add the files, create]{.how}[[]{.i .i-mdi-web}Browser]{.p}
 :::
 
 ::: {.r .web}
-[[]{.i .i-mdi-pencil-outline}]{.ic}[A dashboard to shape **by eye**]{.s}[**Edit**: add, move and resize components]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+[[]{.i .i-mdi-pencil-outline}]{.ic}[A dashboard to **adjust by hand**]{.s}[**Edit**: add, move, resize]{.how}[[]{.i .i-mdi-web}Browser]{.p}
 :::
 
 ::: {.r .web}
-[[]{.i .i-mdi-account-multiple-outline}]{.ic}[**Colleagues** to bring in]{.s}[Project **Permissions**, then comments on figures]{.how}[[]{.i .i-mdi-web}Browser]{.p}
+[[]{.i .i-mdi-account-multiple-outline}]{.ic}[**Colleagues** to invite]{.s}[**Permissions**, then comments]{.how}[[]{.i .i-mdi-web}Browser]{.p}
 :::
 
 ::: {.r .cli}
-[[]{.i .i-mdi-folder-outline}]{.ic}[Files that **stay where they are**]{.s}[`depictio ingest viralrecon/ --project …`]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+[[]{.i .i-mdi-folder-outline}]{.ic}[Files that **stay in their folder**]{.s}[`depictio ingest <folder> --project …`]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
 :::
 
 ::: {.r .cli}
-[[]{.i .i-mdi-update}]{.ic}[A **new run** every week]{.s}[From **Nextflow**, when a run ends]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+[[]{.i .i-mdi-update}]{.ic}[A **new run** every week]{.s}[**Nextflow** sends it when the run ends]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
 :::
 
 ::: {.r .cli}
-[[]{.i .i-mdi-source-branch}]{.ic}[A set-up to **keep in git**]{.s}[Project files and templates, reviewed like code]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
+[[]{.i .i-mdi-source-branch}]{.ic}[A set-up to **keep in git**]{.s}[Project files and templates, versioned]{.how}[[]{.i .i-mdi-console}Terminal]{.p}
 :::
 :::
 
 ::: {.message icon="mdi-server-outline"}
-Both reach the **same server and the same projects**. Most of you will use both.
+Same server, same projects. Most of you will use **both**.
 :::
 
 ::: notes
@@ -115,9 +115,9 @@ $ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
 [[]{.i .i-mdi-shield-check}]{.thumb .sm style="--c:var(--nextflow);"}
 
 ::: {}
-[Failed? Skipped.]{.ttl}
+[A failed run is skipped]{.ttl}
 
-[Exit status never touched]{.sub}
+[Nextflow's exit status is unchanged]{.sub}
 :::
 :::
 
@@ -125,9 +125,9 @@ $ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
 [[]{.i .i-mdi-layers-triple-outline}]{.thumb .sm style="--c:var(--nextflow);"}
 
 ::: {}
-[Template picked]{.ttl}
+[The template is chosen]{.ttl}
 
-[From pipeline and version]{.sub}
+[From the pipeline name and version]{.sub}
 :::
 :::
 
@@ -135,7 +135,7 @@ $ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
 [![](assets/brand/rose.svg){style="width:30px;height:30px;"}]{.thumb .sm style="--c:var(--nextflow);"}
 
 ::: {}
-[Dashboard ready]{.ttl}
+[Your dashboard is ready]{.ttl}
 
 [In the project you named]{.sub}
 :::
@@ -149,30 +149,6 @@ $ nextflow run nf-core/viralrecon ~~-r~~ 3.0.0 \
 :::
 
 <!-- From the Summit 26 deck, slide 10. -->
-
-## Going [further]{.acc} {.wide}
-
-::: gfr
-::: {.r .nf}
-[[]{.i .i-simple-icons-nextflow}]{.ic}[[From Nextflow]{.t}[Sends the results when the run ends]{.d}]{.s}[[$]{.pr}`nextflow run … -c $(depictio config nextflow)`]{.cmd}
-:::
-
-::: {.r .p5}
-[[]{.i .i-mdi-server-outline}]{.ic}[[Your own server]{.t}[On your machine, no Docker]{.d}]{.s}[[$]{.pr}`depictio local up`]{.cmd}
-:::
-
-::: {.r .p6}
-[[]{.i .i-mdi-puzzle-outline}]{.ic}[[No template yet]{.t}[Built from what the catalog recognises]{.d}]{.s}[[$]{.pr}`depictio ingest viralrecon/ --compose --project … --dry-run`]{.cmd}
-:::
-:::
-
-::: {.message}
-Details and options: the lesson's **Going further**.
-:::
-
-::: notes
-[1:00] Three directions after the workshop, all in the lesson's Going further; read the details there, I only name them. The Nextflow trigger: a command you add to a run so that the output folder is ingested when the pipeline finishes. Local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. And when there is no template, compose: depictio ingest viralrecon/ `--compose` `--project` yourname-composed `--dry-run` builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest.
-:::
 
 ## Next [steps]{.acc}
 
@@ -220,19 +196,13 @@ The workshop server is **deleted after today**, with everything on it. Please fi
 :::
 
 ::: notes
-[2:00] Before your questions, two things to take with you. If today was useful, a star on GitHub helps us show funders and the community that the tool is used, and the issue tracker is the best place to tell us what is missing for your pipeline. The lesson pages stay online — every episode of today step by step, with its solutions, and the Going further pages we just saw; the QR code opens the documentation. And remember: the workshop server and everything you sent to it are deleted after today, so take out anything you want to keep. When the meeting ends, Zoom opens a short feedback form: please fill it in.
+[2:00] Before your questions, two things to take with you. If today was useful, a star on GitHub helps us show funders and the community that the tool is used, and the issue tracker is the best place to tell us what is missing for your pipeline. The lesson pages stay online — every episode of today step by step, with its solutions; the QR code opens the documentation. And remember: the workshop server and everything you sent to it are deleted after today, so take out anything you want to keep. When the meeting ends, Zoom opens a short feedback form: please fill it in.
 :::
 
-## Your [questions]{.acc}
+## Questions {.no-head}
 
-::: {.cols n=2}
-::: {.card .big icon="mdi-message-question-outline" title="Ask now"}
-In the **Zoom chat** or **unmute**: your pipeline, your own tables, your server.
-:::
-
-::: {.card .big icon="mdi-school-outline" title="Later"}
-The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
-:::
+::: {.ask .center}
+Questions
 :::
 
 ::: notes
@@ -246,8 +216,6 @@ The **lesson pages** stay online, with **bonus** sections; issues on **GitHub**.
 ![](assets/brand/depictio_wordmark.svg){.mk}
 
 [Thank [you!]{.acc}]{.big}
-
-[Questions after today: an issue on GitHub, or the documentation.]{.lead}
 
 :::
 

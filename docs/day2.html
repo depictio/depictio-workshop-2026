@@ -32,7 +32,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-7ba84b2f4e5606de8f420e33642103fe.css">
+  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-6e60d271b2d35fc23b2c5b98b3f6bd58.css">
   <link href="day2_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -379,19 +379,19 @@ questions</span></p>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-web"></span></span><span class="cnum">1</span></div><div class="t-h3">Sign in</div>
 <div class="cbody">
-<p>The <strong>JupyterHub test instance</strong>: link in the <strong>e-mail</strong> before today. Your <strong>EMBL account</strong>.</p>
+<p>Open the <strong>JupyterHub test instance</strong>: the link is in the <strong>e-mail</strong> you received. Sign in with your <strong>EMBL account</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-play-circle-outline"></span></span><span class="cnum">2</span></div><div class="t-h3">Pick and start</div>
 <div class="cbody">
-<p><strong>Visual Studio Coding environment</strong>, in <strong>Settings</strong> the line <strong>+ Depictio CLI</strong>, then <strong>Start</strong>.</p>
+<p>Choose <strong>Visual Studio Coding environment</strong>. In its <strong>Settings</strong>, choose the line <strong>+ Depictio CLI</strong>, then click <strong>Start</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-console"></span></span><span class="cnum">3</span></div><div class="t-h3">Open a terminal</div>
 <div class="cbody">
-<p><strong>Cmd/Ctrl + Shift + P</strong>, type <code>terminal editor</code>, <strong>Create New Terminal in Editor Area</strong>.</p>
+<p>Press <strong>Cmd/Ctrl + Shift + P</strong>, type <code>terminal editor</code>, then choose <strong>Create New Terminal in Editor Area</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
@@ -406,10 +406,6 @@ questions</span></p>
 <div class="frame"><img src="assets/shots/day2/jhub_profile.jpg" alt="JupyterHub, Server Options: Visual Studio Coding environment, and the line with the Depictio CLI"></div>
 <div class="frame"><img src="assets/shots/day2/jhub_terminal.jpg" alt="A terminal in VS Code on the hub: depictio prints its logo and version"></div>
 </div>
-</div>
-<div class="message">
-<span class="i i-mdi-github"></span>
-<p><strong>Not at EMBL?</strong> The workshop <strong>GitHub Codespace</strong>: the same VS Code and CLI. Link in the <strong>Setup</strong> page.</p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · CLI</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">6</span></span></div>
 </div>
@@ -435,32 +431,37 @@ questions</span></p>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-link-variant"></span></span><span class="cnum">1</span></div><div class="t-h3">Sign in</div>
 <div class="cbody">
-<p>The <strong>workshop server</strong> link is in the <strong>Zoom chat</strong>. Today’s account is new: <strong>choose your own password</strong>. Until then the server refuses everything else, the CLI included.</p>
+<p>Open the <strong>workshop server</strong> (link in the <strong>Zoom chat</strong>). First <strong>choose your own password</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-key-outline"></span></span><span class="cnum">2</span></div><div class="t-h3">Create and download</div>
 <div class="cbody">
-<p><strong>Profile badge</strong> → <strong>Account settings</strong> → <strong>CLI agents</strong> → <strong>Add configuration</strong>. A <strong>name</strong>, <strong>Create</strong>, then <strong>Download</strong>: shown <strong>only once</strong>.</p>
+<p><strong>Profile badge</strong>, <strong>Account settings</strong>, <strong>CLI agents</strong>, <strong>Add configuration</strong>. <strong>Name</strong> it, <strong>Create</strong>, then <strong>Download</strong> or <strong>Copy</strong>: shown <strong>only once</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
-<div class="row between"><span class="ct md"><span class="i i-mdi-file-code-outline"></span></span><span class="cnum">3</span></div><div class="t-h3">Put it in place</div>
+<div class="row between"><span class="ct md"><span class="i i-mdi-cloud-outline"></span></span><span class="cnum">3</span></div><div class="t-h3">Bring it to the hub</div>
 <div class="cbody">
-<p>Drag it onto the <strong>Explorer</strong> of VS Code, then move it: <code>mv CLI.yaml ~/.depictio/CLI.yaml</code></p>
+<p>Your terminal runs <strong>on the hub, in the cloud</strong>, not on your laptop: the file must get there. First: <code>mkdir -p ~/.depictio</code></p>
 </div>
 </div>
 </div>
 <div class="frame bar shot"><img src="assets/shots/day2/setup_cliagents.jpg" alt="" style="height:338px;width:auto"></div>
 </div>
-<div class="message">
-<p><strong>Copy</strong> works too: paste the content into <code>~/.depictio/CLI.yaml</code> yourself.</p>
+<div class="cols bside grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+<div class="bway cliw">
+<p><span class="bk"><span class="i i-mdi-download"></span>You clicked <strong>Download</strong></span><span class="bc">drag the file onto the <strong>Explorer</strong> of VS Code</span><span class="bd">then <code>mv CLI.yaml ~/.depictio/CLI.yaml</code></span></p>
+</div>
+<div class="bway srvw">
+<p><span class="bk"><span class="i i-mdi-content-copy"></span>You clicked <strong>Copy</strong></span><span class="bc"><code>code ~/.depictio/CLI.yaml</code></span><span class="bd">paste, then <strong>Cmd/Ctrl + S</strong></span></p>
+</div>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · CLI</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">7</span></span></div>
 </div>
 <aside class="notes">
-<p>[2:00] [LIVE DEMO: create and download a configuration with the instructor’s learner account]</p>
-<p>The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server’s storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today’s accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the file landed on your own computer, and the CLI runs on the hub. Drag it from your downloads onto the Explorer panel of VS Code, on the left; it lands in the folder shown there. Then, in the terminal, move it to ~/.depictio/CLI.yaml from that folder; create ~/.depictio first with mkdir -p if it does not exist. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag the one you just downloaded. Copy works too: paste the content into ~/.depictio/CLI.yaml yourself. I do all of this on screen with a learner account now; my secrets stay masked.</p>
+<p>[2:00] [LIVE DEMO: create and download a configuration with the instructor’s learner account] [Key point: today the terminal is on the JupyterHub, a remote machine in the cloud, in your browser. Your laptop is a different computer. So a file downloaded in your browser lands on your laptop, and the terminal cannot see it. On a laptop install, browser and terminal are the same computer and the file is simply in your downloads folder.]</p>
+<p>The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server’s storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today’s accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the CLI runs on the hub, in your browser, not on your computer, so a file saved in your downloads is not on the hub. In the window, Download saves CLI.yaml on your computer, and Copy puts its content in your clipboard; use one of them before you click Done. Downloaded: drag the file from your downloads onto the Explorer panel of VS Code, on the left, then in the terminal run mkdir -p ~/.depictio, and mv CLI.yaml ~/.depictio/CLI.yaml from the folder where it landed. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag that one and use its name in the mv command. Copied: mkdir -p ~/.depictio, then code ~/.depictio/CLI.yaml opens an empty file in the editor; paste, save with Cmd or Ctrl S. [TO TEST ON THE HUB before the day: the folder where the drop lands, and that the code command exists in the terminal; fallback: nano ~/.depictio/CLI.yaml, paste, Ctrl-O, Enter, Ctrl-X.] I do all of this on screen with a learner account now; my secrets stay masked.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -515,12 +516,12 @@ git. Lost it? Create another one.</span></span>
 <h2>Is your <span class="acc">CLI ready?</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-console"></span>CLI</span><div class="head"><div class="t-h1">Is your <span class="acc">CLI ready?</span></div></div>
 <div class="cols d2ready grid" style="grid-template-columns:1.35fr 1fr;">
-<div class="frame bar term"><div class="code console ann" data-id="term" style="font-size:14.5px;line-height:1.6;padding:14px 20px;"><div><span class="ln cmd"><span class="p">$</span> depictio --version</span><span class="ln out">Depictio CLI version: 1.24.7</span><span class="ln cmd"><span class="p">$</span> depictio config check</span><span class="ln info">• Server: https://… (configuration ~/.depictio/CLI.yaml)</span><span class="ln info">• Checking server accessibility...</span><span class="ln g1 ok gh"><span class="gn">1</span>✓ Depictio CLI configuration is model-compliant.</span><span class="ln g2 ok gh"><span class="gn">2</span>✓ Server accessible - User: you@…</span><span class="ln dim">… Checking S3 storage configuration...</span><span class="ln g3 ok gh"><span class="gn">3</span>✓ S3 storage configuration is valid</span></div></div></div>
+<div class="frame bar term"><div class="code console ann" data-id="term" style="font-size:14.5px;line-height:1.6;padding:14px 20px;"><div><span class="ln cmd"><span class="p">$</span> depictio --version</span><span class="ln out">Depictio CLI version: 1.24.10</span><span class="ln cmd"><span class="p">$</span> depictio config check</span><span class="ln info">• Server: https://… (configuration ~/.depictio/CLI.yaml)</span><span class="ln info">• Checking server accessibility...</span><span class="ln g1 ok gh"><span class="gn">1</span>✓ Depictio CLI configuration is model-compliant.</span><span class="ln g2 ok gh"><span class="gn">2</span>✓ Server accessible - User: you@…</span><span class="ln dim">… Checking S3 storage configuration...</span><span class="ln g3 ok gh"><span class="gn">3</span>✓ S3 storage configuration is valid</span></div></div></div>
 <div class="ready2">
 <div class="rd ok">
 <p><span class="big"><span class="i i-mdi-check-circle"></span></span></p>
 <p><span class="nm">Ready</span></p>
-<p><span class="ds"><strong>1.24.7</strong> and the three ✓ lines.<br>
+<p><span class="ds"><strong>1.24.10</strong> and the three ✓ lines.<br>
 Keep the terminal open.</span></p>
 </div>
 <div class="rd no">
@@ -534,7 +535,7 @@ write in the <strong>chat</strong>.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · CLI</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">9</span></span></div>
 </div>
 <aside class="notes">
-<p>[2:30] Two commands, in the VS Code terminal of the hub. depictio <code>--version</code> must read the version the workshop server runs, 1.24.7. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.</p>
+<p>[2:30] Two commands, in the VS Code terminal of the hub. depictio <code>--version</code> must read the version the workshop server runs, 1.24.10. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -553,7 +554,7 @@ write in the <strong>chat</strong>.</span></p>
 <p><span class="lj-lead">Your files <strong>stay in their folder</strong>. The CLI reads them there and sends the server what the dashboards show.</span></p>
 <div class="flow3">
 <div class="fc src">
-<p><span class="k">Your results</span></p>
+<p><span class="k"><span class="i i-mdi-folder-outline"></span>Your results</span></p>
 <p><span class="f"><span class="i i-mdi-console"></span><span><strong>VS Code on the hub</strong>, today</span></span></p>
 <p><span class="f"><span class="i i-mdi-laptop"></span><span>Your laptop</span></span></p>
 <p><span class="f"><span class="i i-mdi-server-outline"></span><span>A lab server, a cluster</span></span></p>
@@ -563,7 +564,7 @@ write in the <strong>chat</strong>.</span></p>
 <p><span class="i i-mdi-arrow-right"></span></p>
 </div>
 <div class="fc cli fragment" data-fragment-index="1">
-<p><span class="k">The CLI, next to them</span></p>
+<p><span class="k"><span class="i i-mdi-console"></span>The CLI, next to them</span></p>
 <p><span class="big"><code>depictio ingest</code></span></p>
 <p><span class="f"><span class="i i-mdi-folder-search-outline"></span><span>finds the files</span></span></p>
 <p><span class="f"><span class="i i-mdi-table"></span><span>reads them, builds the tables</span></span></p>
@@ -573,7 +574,7 @@ write in the <strong>chat</strong>.</span></p>
 <p><span class="i i-mdi-arrow-right"></span></p>
 </div>
 <div class="fc srv fragment" data-fragment-index="2">
-<p><span class="k">The Depictio server</span></p>
+<p><span class="k"><img data-src="assets/brand/rose.svg" class="fav">The Depictio server</span></p>
 <p><span class="big">in your browser</span></p>
 <p><span class="f"><span class="i i-mdi-database-outline"></span><span>stores what was sent</span></span></p>
 <p><span class="f"><span class="i i-mdi-view-dashboard-outline"></span><span>draws the dashboards</span></span></p>
@@ -584,10 +585,10 @@ write in the <strong>chat</strong>.</span></p>
 <p><img data-src="assets/logos/fw/python.svg" style="height:40px;width:auto;"></p>
 <div class="ib now">
 <p><span class="tg">Today, on the hub</span></p>
-<p><span class="d"><strong>Nothing to install</strong>: the CLI <strong>1.24.7</strong> is in the image</span></p>
+<p><span class="d"><strong>Nothing to install</strong>: the CLI <strong>1.24.10</strong> is in the image</span></p>
 </div>
 <div class="ib">
-<p><span class="tg">Elsewhere</span> <code>pip install "depictio[multiqc,builder]==1.24.7"</code></p>
+<p><span class="tg">Elsewhere</span> <code>pip install "depictio[multiqc,builder]==1.24.10"</code></p>
 <p><span class="d"><strong>multiqc</strong> reads MultiQC reports · <strong>builder</strong> is the <strong>Project Builder</strong></span></p>
 </div>
 </div>
@@ -623,8 +624,8 @@ write in the <strong>chat</strong>.</span></p>
 <p><span class="al"><span class="c"><code>depictio config show</code></span><span class="d">your configuration, secrets masked</span></span></p>
 <p><span class="al"><span class="c"><code>depictio catalog list</code></span><span class="d">every tool and output Depictio knows</span></span></p>
 <p><span class="al"><span class="c"><code>depictio watch &lt;folder&gt;</code></span><span class="d">ingest again when the folder changes</span></span></p>
-<p><span class="al"><span class="c"><code>depictio template export &lt;project-id&gt;</code></span><span class="d">a project and its dashboards, reusable</span></span></p>
-<p><span class="al"><span class="c"><code>depictio dashboard export &lt;dashboard-id&gt;</code></span><span class="d">a dashboard as a YAML file</span></span></p>
+<p><span class="al"><span class="c"><code>depictio dashboard export | import</code></span><span class="d">a dashboard to a YAML file, and back</span></span></p>
+<p><span class="al"><span class="c"><code>depictio migrate --project &lt;name&gt;</code></span><span class="d">a project from one server to another</span></span></p>
 <p><span class="al"><span class="c"><code>depictio local up</code></span><span class="d">a whole server on your machine</span></span></p>
 <p><span class="al"><span class="c"><code>depictio commands</code></span><span class="d">every command in one table</span></span></p>
 </div>
@@ -632,7 +633,7 @@ write in the <strong>chat</strong>.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · CLI</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">11</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:30] Today, four commands. config check: is the CLI ready, do the server and the storage answer. project-builder, given a folder: it opens the Project Builder in a browser tab and writes a project file; that is episode 1. catalog info, given a tool: what Depictio looks for in that tool’s outputs, and what it draws from them; that is episode 2. Then ingest, given a folder: in episode 1 with <code>--project-config-path</code> and the project file you just wrote; in episode 2 on an nf-core run, where with <code>--dry-run</code> it reads the folder, recognises the pipeline and says what it would create, and sends nothing; <code>--project</code> gives the project your own name. For an nf-core run you do not pass a template: the CLI finds the pipeline and its version in pipeline_info, and picks the template of that version. <code>--template</code> forces one, when the run has no pipeline_info; <code>--var</code> sets a template variable when the dry run asks for one, not needed for viralrecon. The result opens in the browser, on the same server as this morning. On the right, for information, what else the CLI does: show your configuration, list the catalog, watch a folder, export a template or a dashboard, run a whole server on your machine; depictio commands prints them all. Several come back in Going further.</p>
+<p>[1:30] Today, four commands. config check: is the CLI ready, do the server and the storage answer. project-builder, given a folder: it opens the Project Builder in a browser tab and writes a project file; that is episode 1. catalog info, given a tool: what Depictio looks for in that tool’s outputs, and what it draws from them; that is episode 2. Then ingest, given a folder: in episode 1 with <code>--project-config-path</code> and the project file you just wrote; in episode 2 on an nf-core run, where with <code>--dry-run</code> it reads the folder, recognises the pipeline and says what it would create, and sends nothing; <code>--project</code> gives the project your own name. For an nf-core run you do not pass a template: the CLI finds the pipeline and its version in pipeline_info, and picks the template of that version. <code>--template</code> forces one, when the run has no pipeline_info; <code>--var</code> sets a template variable when the dry run asks for one, not needed for viralrecon. The result opens in the browser, on the same server as this morning. On the right, for information, what else the CLI does: show your configuration, list the catalog, watch a folder; dashboard export writes a dashboard to a YAML file and dashboard import reads one back, into a project of your choice; migrate moves a project, with its dashboards and files, from one server to another, with –dry-run first; local up runs a whole server on your machine; depictio commands prints them all, and there are more: backup, dashboard export-static for a file without a server.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -691,14 +692,14 @@ write in the <strong>chat</strong>.</span></p>
 <span class="no">2</span><span class="si"><span class="i i-mdi-table-search"></span></span><span class="tx"><span class="a">Collections and links</span><span class="w">then write the project file</span></span>
 </div>
 <div class="s2">
-<span class="no">3</span><span class="si"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="tx"><span class="a">Ingest, then a dashboard</span><span class="w">seven components</span></span>
+<span class="no">3</span><span class="si"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="tx"><span class="a">Ingest, then a dashboard</span><span class="w">with suggested components</span></span>
 </div>
 </div>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Project</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">13</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:00] Yesterday the run had a template: Depictio knew what each file was. Most of the folders you will meet have none. This is the data of episode 1: viralrecon-runs, three weekly runs of the same pipeline, 16 samples each, 48 in all, and a samplesheet with the site, the collection date and the Ct value of each sample. They come from the public full test of viralrecon, split into runs: test data, not a real surveillance series, and four samples failed Nextclade in it. There is no project file and no template. The Project Builder reads the folders, you say what each file is, and it writes the project file for you. Then one ingest command, and a dashboard of your own.</p>
+<p>[1:00] Yesterday the run had a template: Depictio knew what each file was. Most of the folders you will meet have none. This is the data of episode 1: viralrecon-runs, three weekly runs of the same pipeline, 16 samples each, 48 in all, and a samplesheet with the site, the collection date and the Ct value of each sample. They come from the public full test of viralrecon, split into runs: test data, not a real surveillance series, and four samples (22, 23, 26 and 39) were sequenced too poorly in it: almost no reads map to the virus, so there is no consensus and no Nextclade result. There is no project file and no template. The Project Builder reads the folders, you say what each file is, and it writes the project file for you. Then one ingest command, and a dashboard of your own.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -715,7 +716,7 @@ write in the <strong>chat</strong>.</span></p>
 <h2>No template? <span class="acc">The Project Builder</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-monitor-share"></span>Live demo</span><div class="head"><div class="t-h1">No template? <span class="acc">The Project Builder</span></div></div>
 <div class="cols bigside grid" style="grid-template-columns:1.5fr 1fr;">
-<div class="r-stack pbstk">
+<div class="r-stack pbstk pbs2">
 <div class="fragment fade-out" data-fragment-index="1">
 <div class="frame"><img src="assets/shots/day2/pb4_1_workflow.jpg" alt="Project Builder, step Workflow: viralrecon, Nextflow, Sequencing runs, 3 runs taken in, the repository"></div>
 </div>
@@ -731,33 +732,41 @@ write in the <strong>chat</strong>.</span></p>
 </div>
 <div class="list side col">
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-folder-multiple-outline"></span></span><span class="txt"><span class="ttl">1 · Workflow</span><span class="sub"><strong>Sequencing runs</strong>: 3 runs taken in. Name
-<strong>viralrecon</strong>, <strong>Nextflow</strong>, its repository.</span></span>
+<span class="thumb sm"><span class="i i-mdi-folder-multiple-outline"></span></span><span class="txt"><span class="ttl">1 · Workflow</span><span class="sub">Your <strong>3 runs</strong> are listed. Name the workflow
+<strong>viralrecon</strong>, choose <strong>Nextflow</strong>, add its
+repository.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-table"></span></span><span class="txt"><span class="ttl">2 · Collections</span><span class="sub"><strong>Add all as collections</strong>, rename
-<code>variants_long_table</code> <strong>variants</strong>; add
-<strong>samplesheet.csv</strong>.</span></span>
+<span class="thumb sm"><span class="i i-mdi-table"></span></span><span class="txt"><span class="ttl">2 · Collections</span><span class="sub">Click <strong>Add all as collections</strong>. Rename
+<code>variants_long_table</code> to <code>variants</code>. Add
+<code>samplesheet.csv</code>.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-link-variant"></span></span><span class="txt"><span class="ttl">3 · Links</span><span class="sub">Click the <strong>three suggested links</strong>, all from
-<strong><code>samplesheet.sample</code></strong>.</span></span>
+<span class="thumb sm"><span class="i i-mdi-link-variant"></span></span><span class="txt"><span class="ttl">3 · Links</span><span class="sub">Click the <strong>3 suggested links</strong>. Each one starts from
+<code>samplesheet.sample</code>.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-file-code-outline"></span></span><span class="txt"><span class="ttl">4 · Project file</span><span class="sub"><strong>Preview the ingestion</strong>, then <strong>Write project
+<span class="thumb sm"><span class="i i-mdi-file-code-outline"></span></span><span class="txt"><span class="ttl">4 · Project file</span><span class="sub">Click <strong>Preview the ingestion</strong>, then <strong>Write project
 file</strong>.</span></span>
 </div>
 </div>
 </div>
-<p><span class="t-cap">The builder opens in a browser tab of the hub. The screen changes with each click.</span></p>
+<div class="cols bside grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+<div class="bway cliw">
+<p><span class="bk"><span class="i i-mdi-console"></span>In the terminal</span><span class="bc"><code>depictio project-builder &lt;folder&gt;</code></span><span class="bd">writes a project file</span></p>
+</div>
+<div class="bway srvw">
+<p><span class="bk"><img data-src="assets/brand/rose.svg" class="fav">In the Depictio server</span><span class="bc"><strong>Projects</strong> › <strong>Add data</strong> › <strong>Custom workflows</strong></span><span class="bd">creates the project directly</span></p>
+</div>
+</div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Project</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">14</span></span></div>
 </div>
 <aside class="notes">
 <p>[5:00] [LIVE DEMO: in the VS Code terminal of the hub, depictio project-builder viralrecon-runs; the builder opens in a browser tab. The four screens here are the backup.]</p>
-<p>The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet. First, a project name of your own.</p>
+<p>You can open the Project Builder in two ways. From the terminal: depictio project-builder and a folder; it writes a project file. Or from the Depictio server, in the browser: Projects, Add data, Custom workflows; it creates the project directly. Today we use the terminal. The builder opens in a browser tab of the hub, and the screen changes with each click. The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet. First, a project name of your own.</p>
 <p>Step Workflow: the structure is Sequencing runs: run_2026-11-03, -10 and -17 are three runs, one per week. Then you describe the workflow: viralrecon, run with Nextflow (the builder proposes main and Python), and its repository address, so that the project says where the results come from. Fetch fills in the description and the logo, but also takes the repository’s name and latest version: set the name back to viralrecon and empty the version.</p>
 <p>[CLICK 1] Step Data collections. Add all as collections: the builder proposes one collection per kind of file: multiqc, nextclade and variants_long_table, which I rename variants with the pencil. For nextclade the sample name comes from the file name, so each file brings its own sample. Then the samplesheet, one file at the root: the builder types it as Metadata, one row per sample, with the site, the collection date and the Ct value. A data collection is not necessarily a table: the MultiQC one holds the three reports. Nextclade reads 44 files: four samples failed in the test and have none.</p>
-<p>[CLICK 2] Step Review and create. The builder suggests three links from samplesheet.sample: click each. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections. The counts under a link are a first check: nextclade shows 20 of 48 here because the builder reads only a sample of its 44 files; after the ingestion all 44 match.</p>
+<p>[CLICK 2] Step Review and create. The builder suggests three links from samplesheet.sample: click each. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections. The counts under a link are a first check, not an error: variants shows 44 of 48 because four samples failed Nextclade and have no file; nextclade shows 20 of 48 here because the builder reads only a sample of its 44 files; after the ingestion all 44 match. [CHECK BEFORE THE DAY: this lesson is written for a builder newer than the 1.24.7 release: ‘Add all as collections’ (commit 530a946d5), the suggested links with their match counts (commit b649f357d), both of 3 December and in no tag. The hub image and the CLI of the learners must carry them; on the released 1.24.7 builder there is no such button, collections are added one by one from the file tree and links are added by hand. Open the builder on the hub image before the day and check that the button and the suggested links are there.]</p>
 <p>[CLICK 3] Preview the ingestion: 4 of 4 collections ready. Write project file: viralrecon-runs/project.yaml, in the folder. That file is the result of episode 1.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -778,32 +787,32 @@ Builder</div></div>
 <p><span class="live"><span class="i i-mdi-monitor-share"></span>Right after the demo: your turn</span></p>
 <div class="cols hands grid" style="grid-template-columns:1fr 1.05fr;">
 <div class="stack steps col">
-<div class="card hstep fragment">
+<div class="card hstep c-fold fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-folder-outline"></span></span><span class="cnum">1</span></div><div class="t-h3">The data</div>
 <div class="cbody">
-<p><strong>viralrecon-runs.zip</strong>: the <code>curl</code> line of the lesson page, then <code>unzip</code>.</p>
+<p>Download <strong>viralrecon-runs.zip</strong> (<code>curl</code>), then <code>unzip</code> it.</p>
 </div>
 </div>
-<div class="card hstep fragment">
+<div class="card hstep c-prj fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-folder-search-outline"></span></span><span class="cnum">2</span></div><div class="t-h3">Open the builder</div>
 <div class="cbody">
-<p>A <strong>project name of your own</strong>, the workflow, <strong>Add all as collections</strong>, the sample sheet, three links.</p>
+<p>Run <code>depictio project-builder</code>: a <strong>new tab</strong> opens (<strong>port 8129</strong>). <strong>Leave the terminal running.</strong></p>
 </div>
 </div>
-<div class="card hstep fragment">
+<div class="card hstep c-prj fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-file-code-outline"></span></span><span class="cnum">3</span></div><div class="t-h3">Project file</div>
 <div class="cbody">
-<p><strong>Preview the ingestion</strong>, <strong>Write project file</strong>. Then <strong>ingest</strong>.</p>
+<p>Name it, add the collections and the sheet, click the 3 links, <strong>Write project file</strong>. Then run <strong>ingest</strong>.</p>
 </div>
 </div>
-<div class="card hstep fragment">
+<div class="card hstep c-dsh fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="cnum">4</span></div><div class="t-h3">A dashboard</div>
 <div class="cbody">
-<p>Two <strong>filters</strong> (site, Ct), two <strong>cards</strong>, the full-width <strong>nextclade</strong> table, the <strong>variants</strong> figure, <strong>MultiQC</strong>.</p>
+<p>Suggested: two <strong>filters</strong>, two <strong>cards</strong>, the <strong>nextclade</strong> table, the <strong>variants</strong> figure, <strong>MultiQC</strong>.</p>
 </div>
 </div>
 </div>
-<div class="frame bar term"><div class="code console" data-id="term" style="font-size:13.5px;line-height:1.55;padding:14px 16px;"><div><span class="ln cmt"># in the folder that holds viralrecon-runs/</span><span class="ln cmd"><span class="p">$</span> depictio project-builder viralrecon-runs</span><span class="ln out"></span><span class="ln cmt"># after Write project file</span><span class="ln cmd"><span class="p">$</span> depictio ingest \</span><span class="ln cmd">    <span class="s">--project-config-path</span> viralrecon-runs/project.yaml</span></div></div></div>
+<div class="frame bar term"><div class="code console" data-id="term" style="font-size:12.5px;line-height:1.5;padding:12px 14px;"><div><span class="ln cmd"><span class="p">$</span> cd ~/depictio-workshop</span><span class="ln cmd"><span class="p">$</span> depictio project-builder viralrecon-runs</span><span class="ln out">  Depictio Project Builder on …/viralrecon-runs</span><span class="ln out">  Open https://…/proxy/8129/projects/build</span><span class="ln out">  (Ctrl-C to stop)        # busy: leave it running</span><span class="ln cmt">                          # no tab? Cmd/Ctrl + click the address</span><span class="ln out"></span><span class="ln cmt"># another terminal, after Write project file</span><span class="ln cmd"><span class="p">$</span> depictio ingest \</span><span class="ln cmd">    <span class="s">--project-config-path</span> viralrecon-runs/project.yaml</span></div></div></div>
 </div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 15 min</span></p>
@@ -815,7 +824,7 @@ Builder</div></div>
 </div>
 <aside class="notes">
 <p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]</p>
-<p>[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the builder opens in a browser tab of the hub. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with <code>--project-config-path</code> and the path of the project file. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.</p>
+<p>[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the terminal prints where the builder listens, port 8129 by default (–port changes it if it is taken), and stays busy: leave it running. The builder opens in a new browser tab of the hub, through the hub’s proxy; if no tab opens, a pop-up blocker is the usual cause: Cmd or Ctrl click the address the terminal printed. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with <code>--project-config-path</code> and the path of the project file; the builder terminal is still busy, so open a second terminal for it (plus button of the terminal panel), or stop the builder with Ctrl-C. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -862,15 +871,15 @@ Builder</div></div>
 project is on the server, the files stayed in the folder.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · A dashboard</span><span class="sub"><strong>Seven components</strong>: pick a site in the filter, and the
-others follow the links.</span></span>
+<span class="thumb sm"><span class="i i-mdi-view-dashboard-outline"></span></span><span class="txt"><span class="ttl">3 · A dashboard</span><span class="sub">Here, <strong>suggested components</strong>: pick a site in the filter,
+and the others follow the links.</span></span>
 </div>
 </div>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Project</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">17</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard of seven components: two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.</p>
+<p>[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard, built from suggested components, not a fixed list: here two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -886,8 +895,8 @@ others follow the links.</span></span>
 <section id="a-project-file-or-a-template" class="slide level2 wide p3">
 <h2>A project file <span class="acc">or a template?</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-folder-multiple-outline"></span>1 · Project</span><div class="head"><div class="t-h1">A project file <span class="acc">or a template?</span></div></div>
-<div class="cols pvt grid" style="grid-template-columns:1fr 36px 1fr 36px 1fr;">
-<div class="card big c-p2">
+<div class="cols pvt3 grid" style="grid-template-columns:1fr 36px 1fr 36px 1fr;">
+<div class="card big c-prj">
 <div class="row between"><span class="ct md"><span class="i i-mdi-file-code-outline"></span></span></div><div class="t-h3">A project file</div>
 <div class="cbody">
 <p>Points at <strong>this folder</strong>: its runs, its collections, its links.</p>
@@ -895,7 +904,7 @@ others follow the links.</span></span>
 </div>
 </div>
 <p><span class="op">+</span></p>
-<div class="card big c-p5">
+<div class="card big c-dsh">
 <div class="row between"><span class="ct md"><span class="i i-mdi-view-dashboard-outline"></span></span></div><div class="t-h3">Dashboards</div>
 <div class="cbody">
 <p>The dashboards that go with it.</p>
@@ -903,7 +912,7 @@ others follow the links.</span></span>
 </div>
 </div>
 <p><span class="op">=</span></p>
-<div class="card big c-p3">
+<div class="card big c-tpl">
 <div class="row between"><span class="ct md"><span class="i i-mdi-layers-triple-outline"></span></span></div><div class="t-h3">A template</div>
 <div class="cbody">
 <p>Reusable on <strong>any run</strong> of the pipeline: no project file to write.</p>
@@ -913,12 +922,12 @@ others follow the links.</span></span>
 </div>
 <div class="message">
 <span class="i i-mdi-arrow-right"></span>
-<p>Next: for an <strong>nf-core run</strong>, the template <strong>already exists</strong>.</p>
+<p>Next: an <img data-src="assets/brand/nf-core_icon.svg" class="nfc-inline"> <strong>nf-core run</strong>. Its template <strong>already exists</strong>.</p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Project</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">18</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:30] The key difference. What you wrote with the builder is a project file: it points at this folder, its runs, its collections, its links. It works for viralrecon-runs and for nothing else. A template is a project plus its dashboards, written so that it fits any run of the same pipeline: you do not write a project file, the CLI picks the template of the pipeline and its version. That is episode 2: the same viralrecon, an nf-core run with its template, and no builder.</p>
+<p>[1:30] The key difference. What you wrote with the builder is a project file: it points at this folder, its runs, its collections, its links. It works for viralrecon-runs and for nothing else. A template is a project plus its dashboards, written so that it fits any run of the same pipeline: you do not write a project file, the CLI picks the template of the pipeline and its version. That is episode 2: the same viralrecon, an nf-core run with its template, and no builder. Why two different zips? A template is found from the pipeline_info folder of a results folder: viralrecon-runs, the 48 samples split into three runs with a samplesheet, has none, since it is an extract of test data made for the builder; viralrecon, three samples from a complete nf-core/viralrecon 3.0.0 run, keeps its pipeline_info, so the CLI recognises it. Same pipeline, same virus, two situations: a folder no template fits, and a run one does.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -932,8 +941,9 @@ others follow the links.</span></span>
       }</style></aside>
 </section>
 <section id="an-nf-core-run-with-its-template" class="slide level2 part p4">
-<h2>2. An nf-core run, with its template</h2>
-<div class="canvas"><div class="part-main"><span class="pill">Episode 2 of the training material</span><div class="t-display">2. An nf-core run, with its template</div><div class="ptime"></div><div class="roadmap"><span class=""><span class="i i-mdi-home-outline"></span>Welcome</span><span class=""><span class="i i-mdi-console"></span>CLI</span><span class=""><span class="i i-mdi-folder-multiple-outline"></span>1 · Project</span><span class="now"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><span class=""><span class="i i-mdi-account-group-outline"></span>3 · Together</span><span class=""><span class="i i-mdi-clipboard-check-outline"></span>Wrap-up</span></div></div><svg class="part-logo part-rose" data-rose="loading" aria-hidden="true"></svg>
+<h2>2. An <img data-src="assets/brand/nf-core_icon.svg" class="nfc-inline"> nf-core run, with its template</h2>
+<div class="canvas"><div class="part-main"><span class="pill">Episode 2 of the training material</span><div class="t-display">2. An <img src="assets/brand/nf-core_icon.svg" class="nfc-inline">
+nf-core run, with its template</div><div class="ptime"></div><div class="roadmap"><span class=""><span class="i i-mdi-home-outline"></span>Welcome</span><span class=""><span class="i i-mdi-console"></span>CLI</span><span class=""><span class="i i-mdi-folder-multiple-outline"></span>1 · Project</span><span class="now"><span class="i i-mdi-folder-play-outline"></span>2 · nf-core</span><span class=""><span class="i i-mdi-account-group-outline"></span>3 · Together</span><span class=""><span class="i i-mdi-clipboard-check-outline"></span>Wrap-up</span></div></div><svg class="part-logo part-rose" data-rose="loading" aria-hidden="true"></svg>
 </div>
 <aside class="notes">
 <p>[0:10] Episode 2: an nf-core run, sent from the terminal with its template. In episode 1 you wrote the project file; here the template does it.</p>
@@ -951,7 +961,7 @@ others follow the links.</span></span>
 </section>
 <section id="hands-on-2-as-a-creator-from-a-run-folder" class="slide level2 port p4">
 <h2><span class="acc">Hands-on 2:</span> as a creator, from a run folder</h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-database-import-outline"></span>Hands-on · 10 min</span><div class="head"><div class="t-h1"><span class="acc">Hands-on 2:</span> as a creator, from a run folder</div></div>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-database-import-outline"></span>Hands-on · 10 min</span><div class="head brand"><img class="mark" src="assets/brand/nf-core_icon.svg" alt=""><div class="htxt"><div class="t-h1"><span class="acc">Hands-on 2:</span> as a creator, from a run folder</div></div></div>
 <div class="role3">
 <div class="rcol you">
 <span class="k">You are</span>
@@ -972,10 +982,10 @@ others follow the links.</span></span>
 <div class="rcol will">
 <span class="k">You will</span>
 <div class="s2">
-<span class="no">1</span><span class="si"><span class="i i-mdi-book-search-outline"></span></span><span class="tx"><span class="a">Ask the catalog</span><span class="w">what Depictio reads of one tool</span></span>
+<span class="no">1</span><span class="si"><span class="i i-mdi-book-search-outline"></span></span><span class="tx"><span class="a">Ask the catalog</span><span class="w">what Depictio reads in one tool’s outputs</span></span>
 </div>
 <div class="s2">
-<span class="no">2</span><span class="si"><span class="i i-mdi-clipboard-check-outline"></span></span><span class="tx"><span class="a">Dry run</span><span class="w">the template found from the run</span></span>
+<span class="no">2</span><span class="si"><span class="i i-mdi-clipboard-check-outline"></span></span><span class="tx"><span class="a">Dry run</span><span class="w">the CLI finds the template</span></span>
 </div>
 <div class="s2">
 <span class="no">3</span><span class="si"><span class="i i-mdi-database-import-outline"></span></span><span class="tx"><span class="a">Ingest</span><span class="w">15 data collections, an 8-tab dashboard</span></span>
@@ -986,6 +996,51 @@ others follow the links.</span></span>
 </div>
 <aside class="notes">
 <p>[1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described a folder yourself, in the builder, and got a project file. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboards with it. The run is nf-core/viralrecon 3.0.0, the same pipeline as episode 1: SARS-CoV-2 genomes from amplicon reads, here a complete run of three samples. The question: must you write a project file again? [CLICK] No: for this pipeline the template is the project file, already written; a project file of your own is for folders no template fits. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-tools-catalog-ready-made-components-tool-by-tool" class="slide level2 port acc-cat p4">
+<h2>The tools catalog: <span class="acc">ready-made components, tool by tool</span></h2>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-hammer-wrench"></span>Tools catalog</span><div class="head brand"><img class="mark" src="assets/catalog/tools_catalog_icon.webp" alt=""><div class="htxt"><div class="t-h1">The tools catalog: <span class="acc">ready-made components, tool by
+tool</span></div></div></div>
+<div class="kpi3">
+<div class="kt fragment" data-fragment-index="1" style="--c:#9870FF;">
+<span class="fig"><span class="num">136</span><span class="sub">tools · <strong>471</strong> outputs</span></span>
+<span class="lb">with ready-made components</span>
+<span class="chips"><span class="ch"><img data-src="assets/brand/multiqc_light.svg">MultiQC</span><span class="ch">STAR</span><span class="ch">Salmon</span><span class="ch"><img data-src="assets/catalog/deseq2.webp">DESeq2</span><span class="ch">Cell Ranger</span><span class="ch">Bismark</span><span class="ch">MACS2</span><span class="ch">BUSCO</span><span class="ch">Prokka</span><span class="ch">SnpEff</span><span class="ch"><img data-src="assets/catalog/nextclade.svg">Nextclade</span><span class="ch"><img data-src="assets/catalog/pangolin.webp">Pangolin</span><span class="ch more">+ 113 more</span></span>
+</div>
+<div class="kt fragment" data-fragment-index="2" style="--c:#20c997;">
+<span class="fig"><span class="num">2217</span></span>
+<span class="lb">ready-made renders</span>
+<span class="bar"><span style="width:43.1%;background:#20c997;"></span><span style="width:18.9%;background:#d6336c;"></span><span style="width:18.0%;background:#4dabf7;"></span><span style="width:11.3%;background:#9775fa;"></span><span style="width:6.0%;background:#94d82d;"></span><span style="width:2.8%;background:#1a1b3a;"></span></span>
+<span class="legend"><span class="lg"><span class="dot" style="background:#20c997;"></span><span class="nm">Card</span><span class="n">956</span></span><span class="lg"><span class="dot" style="background:#d6336c;"></span><span class="nm">Advanced viz</span><span class="n">418</span></span><span class="lg"><span class="dot" style="background:#4dabf7;"></span><span class="nm">Table</span><span class="n">398</span></span><span class="lg"><span class="dot" style="background:#9775fa;"></span><span class="nm">Figure</span><span class="n">251</span></span><span class="lg"><span class="dot" style="background:#94d82d;"></span><span class="nm">Interactive</span><span class="n">133</span></span><span class="lg"><span class="dot" style="background:#1a1b3a;"></span><span class="nm">MultiQC</span><span class="n">61</span></span></span>
+</div>
+<div class="kt fragment" data-fragment-index="3" style="--c:#d6336c;">
+<span class="fig"><span class="num">54</span></span>
+<span class="lb">kinds of advanced visualization, each with its own controls</span>
+<span class="thumbs"><img data-src="assets/catalog/volcano_light.webp"><img data-src="assets/catalog/sunburst_light.webp"><img data-src="assets/catalog/manhattan_light.webp"><img data-src="assets/catalog/complex_heatmap_light.webp"><img data-src="assets/catalog/sankey_light.webp"><img data-src="assets/catalog/oncoplot_light.webp"></span>
+</div>
+</div>
+<div class="chain fragment" data-fragment-index="4">
+<span class="k">Example</span><span class="st tool"><img data-src="assets/catalog/qiime2.webp">qiime2/ancombc</span><span class="i i-mdi-chevron-right"></span><span class="st file">lfc_slice.csv</span><span class="i i-mdi-chevron-right"></span><span class="st">3 plots · 4 cards · 1 table</span><span class="i i-mdi-chevron-right"></span><span class="st tab"><img data-src="assets/brand/nf-core_icon.svg"><strong>Differential Abundance</strong> tab</span>
+</div>
+<div class="studio fragment" data-fragment-index="5">
+<span class="ic"><span class="i i-mdi-hammer-wrench"></span></span><span class="tx"><span class="t">Tool Studio: contribute a tool</span><span class="d">Drop an output file in the browser, bind its columns, preview: it opens the pull request for you.</span></span><span class="mono">depictio.github.io/depictio-tool-studio</span>
+</div>
+<span class="t-cap" style="margin-top:6px;">Counts: the Depictio Tools Catalog front page, build of 20 November 2026. Tool Studio v0.2.0.</span>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">21</span></span></div>
+</div>
+<aside class="notes">
+<p>[1:00] [CLICKS: tools, renders, advanced viz; optional: example, Tool Studio] [LIVE DEMO optional: the catalog site.] A reminder from yesterday, before you query it yourself. Under every template sits the tools catalog: one entry per tool, built on the nf-core modules; 136 tools and 471 outputs, each with ready-made components. [CLICK] 2,217 ready-made renders: cards, advanced visualisations, tables, figures, interactive controls and MultiQC. [CLICK] 54 kinds of advanced visualisation. [CLICK] The example from yesterday: ANCOM-BC writes lfc_slice.csv files, a recipe reshapes them, the entry renders plots, cards and a table. For viralrecon, Pangolin, Nextclade and mosdepth are entries of that catalog; in the next slide you ask the CLI about one of them.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1021,7 +1076,7 @@ others follow the links.</span></span>
 <span class="i i-mdi-puzzle-outline"></span>
 <p>Change <span class="chg">pangolin</span> for any tool. A <strong>template</strong> is a set of such outputs, one per tool of the pipeline.</p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">21</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">22</span></span></div>
 </div>
 <aside class="notes">
 <p>[1:30] Before the run, one small command. You checked the connection with config check a moment ago. Now ask the CLI what it knows about one tool of viralrecon, Pangolin, which names the lineage of each genome. Files: what Depictio looks for in a run, the files named pangolin.csv, one per sample. Built by: the recipe that turns those files into one table, and the table’s eight columns with their types. Renders: what it draws from that table, a figure, a table and two cards, each with its settings. Preview: the same components in your browser, with the command or the link under it. A template is a set of such outputs, one per tool of the pipeline: viralrecon has 22 tools. Try nextclade or mosdepth the same way.</p>
@@ -1049,7 +1104,7 @@ others follow the links.</span></span>
 <p><span class="pt fragment" data-fragment-index="5"><span class="n">5</span><span><span class="t">Nothing sent</span><span class="d">the same 8 steps, checked only</span></span></span></p>
 </div>
 <p><span class="t-cap">Real output, shortened: … marks the lines left out. The lesson page shows it in full.</span></p>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">22</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">23</span></span></div>
 </div>
 <aside class="notes">
 <p>[2:00] The dry run, read from the top; the output is shortened here, the lesson page shows all of it. [CLICK] Band 1: the CLI read pipeline_info, detected nf-core/viralrecon 3.0.0, and picked the template of that version: that is the template: a project file and its dashboards, written once for every run of the version. [CLICK] Band 2: the template variables, blanks the run fills in. This run has no groups of samples to compare, so GROUP_COL reads no_group, and there is nothing to set. [CLICK] Band 3: one line per table of the template, with the number of files it found. A scan reads a file as it is; a recipe computes a table from files of the run. pangolin_lineages is the Pangolin output you just asked the catalog about: three files, one per sample. [CLICK] Band 4: 15 tables will be written, none empty, none missing. [CLICK] Band 5: nothing was sent. The dry run checks the same eight steps as the ingestion and writes nothing.</p>
@@ -1067,7 +1122,7 @@ others follow the links.</span></span>
 </section>
 <section id="hands-on-2-an-nf-core-run-with-its-template" class="slide level2 wide p4">
 <h2><span class="acc">Hands-on 2:</span> an nf-core run with its template</h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-cursor-default-click-outline"></span>Hands-on · 10 min</span><div class="head"><div class="t-h1"><span class="acc">Hands-on 2:</span> an nf-core run with its template</div></div>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-cursor-default-click-outline"></span>Hands-on · 10 min</span><div class="head brand"><img class="mark" src="assets/brand/nf-core_icon.svg" alt=""><div class="htxt"><div class="t-h1"><span class="acc">Hands-on 2:</span> an nf-core run with its template</div></div></div>
 <div class="cols hands grid" style="grid-template-columns:0.9fr 1.4fr;">
 <div class="stack steps col">
 <div class="card hstep fragment">
@@ -1079,13 +1134,13 @@ others follow the links.</span></span>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-folder-outline"></span></span><span class="cnum">2</span></div><div class="t-h3">Get the run</div>
 <div class="cbody">
-<p><strong>viralrecon.zip</strong> onto the VS Code <strong>Explorer</strong>, in <code>~/depictio-workshop</code>.</p>
+<p><strong>viralrecon.zip</strong>: the <code>curl</code> line of the lesson page, then <code>unzip</code>, in <code>~/depictio-workshop</code>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-check-circle"></span></span><span class="cnum">3</span></div><div class="t-h3">Dry run</div>
 <div class="cbody">
-<p>Template found from the run. <strong>Nothing sent.</strong> Always pass <code>--project</code>.</p>
+<p>The CLI finds the template. <strong>Nothing is sent.</strong> Always add <code>--project</code>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
@@ -1103,11 +1158,11 @@ others follow the links.</span></span>
 <p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">23</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">24</span></span></div>
 </div>
 <aside class="notes">
 <p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]</p>
-<p>[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip from the lesson page, 1.3 megabytes, drag it onto the Explorer of VS Code, into ~/depictio-workshop, and unzip it there. Then the dry run, with a project name of your own: always pass <code>--project</code>, without it the template’s default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without <code>--dry-run</code>, with <code>--rich-tables</code>: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.</p>
+<p>[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip with the curl line of the lesson page, 1.3 megabytes, into ~/depictio-workshop, and unzip it there. It is not the zip of episode 1: this one is a complete nf-core run, with its pipeline_info folder, which is what lets the CLI find the template; the episode 1 one had none. Then the dry run, with a project name of your own: always pass <code>--project</code>, without it the template’s default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without <code>--dry-run</code>, with <code>--rich-tables</code>: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1160,7 +1215,7 @@ each sample: you work on it in episode 3.</span></span>
 </div>
 </div>
 <p><span class="t-cap">Screenshot: your project after the ingestion. The files stayed in viralrecon/: the CLI read them there.</span></p>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">25</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">26</span></span></div>
 </div>
 <aside class="notes">
 <p>[1:30] Your project, built from the terminal of the hub. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place, and only the tables reached the server. After the break, you work on this dashboard.</p>
@@ -1182,7 +1237,7 @@ each sample: you work on it in episode 3.</span></span>
 <div class="ask center">
 <p>Break</p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">26</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">27</span></span></div>
 </div>
 <aside class="notes">
 <p>Ten-minute break. Leave your terminal open, in ~/depictio-workshop.</p>
@@ -1221,12 +1276,12 @@ each sample: you work on it in episode 3.</span></span>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-comment-text-multiple-outline"></span>On a figure</span><div class="head"><div class="t-h1">Comment and <span class="acc">annotate</span></div></div>
 <div class="frame"><img src="assets/shots/day2/ep3vr_2_comment.jpg" alt="The bar chart Genome covered per sample, with its note on SAMPLE2_PE, and the Comments panel with the comment" style="width:100%;height:auto;"></div>
 <div class="pts3">
-<p><span class="pt"><span class="n">1</span><span><span class="t">Comment</span><span class="d">In <strong>view</strong> mode, the <strong>comment icon</strong> of a figure: a thread that keeps your <strong>filters and selection</strong></span></span></span></p>
-<p><span class="pt"><span class="n">2</span><span><span class="t">Annotate</span><span class="d"><strong>Owner or editor of the project</strong>: <strong>Annotate</strong>, then <strong>Note</strong> on a bar</span></span></span></p>
-<p><span class="pt"><span class="n">3</span><span><span class="t">Reply, resolve, show</span><span class="d"><strong>Resolved</strong> threads leave the list; <strong>Visible to viewers</strong> shows notes to readers</span></span></span></p>
+<p><span class="pt"><span class="n">1</span><span><span class="t">Comment</span><span class="d">In <strong>view</strong> mode, click the <strong>comment icon</strong> of a figure. The thread keeps your <strong>filters and selection</strong></span></span></span></p>
+<p><span class="pt"><span class="n">2</span><span><span class="t">Annotate</span><span class="d">As <strong>owner or editor</strong> of the project: click <strong>Annotate</strong>, then <strong>Note</strong>, then a bar</span></span></span></p>
+<p><span class="pt"><span class="n">3</span><span><span class="t">Reply, resolve, show</span><span class="d">A <strong>resolved</strong> thread leaves the list. <strong>Visible to viewers</strong> shows your notes to readers</span></span></span></p>
 </div>
 <p><span class="t-cap">Screenshot: the Sample QC tab of your viralrecon dashboard.</span></p>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">28</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">29</span></span></div>
 </div>
 <aside class="notes">
 <p>[1:30] Talking about a figure, on the figure. Sample QC tab, the bar chart of the genome covered per sample. Hover it, the comment icon: a thread on that figure. The comment keeps the filters and the selection you had, so the reader sees what you saw. Then Annotate: four tools, ranges, lines, notes and groups of points; here a note on the bar of SAMPLE2_PE, the lowest breadth at 10x. Comments and notes work on figures and tables; not on cards or the genome browser. Both are in view mode only: in Edit mode there is no comment icon. Readers can comment; Annotate needs the role of editor or owner on the project, owning the dashboard alone is not enough. That is why on your Day 1 ampliseq copy you can comment but not annotate: the copy is yours, the project is the shared ampliseq-demo, where you are a viewer. On your viralrecon project you are the owner. An editor decides whether the notes are visible to viewers. [Workshop server: DEPICTIO_COMMENTS_VIEWERS_CAN_COMMENT is true.]</p>
@@ -1253,16 +1308,16 @@ each sample: you work on it in episode 3.</span></span>
 <div class="frame small"><img src="assets/shots/collab_history.jpg" alt="The dashboard history: versions, bookmarks, preview in a new tab"></div>
 <div class="pts">
 <span class="pt"><span class="i i-mdi-history"></span><span>Every <strong>save</strong> is a version of the whole dashboard.</span></span>
-<span class="pt"><span class="i i-mdi-select-group"></span><span><strong>History</strong>, in a component’s menu: preview, <strong>compare</strong> two, restore <strong>just that one</strong>.</span></span>
+<span class="pt"><span class="i i-mdi-select-group"></span><span>Open <strong>History</strong> in a component’s menu: preview a version, <strong>compare</strong> two, restore <strong>only that component</strong>.</span></span>
 <span class="pt"><span class="i i-mdi-tag-outline"></span><span><strong>Bookmark</strong> a version to find it again.</span></span>
 </div>
 </div>
 </div>
 <span class="t-cap" style="margin-top:4px;">Screenshots: your viralrecon dashboard (left); Depictio documentation, versioning guide (right).</span>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">29</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">30</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure, save, then open its History and compare it with the previous version; restoring it is possible too.</p>
+<p>[1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure on purpose, in the card (style, title, caption, icon) and in the figure’s code (the bar colours and the threshold line), save, then open its History and compare it with the previous version: both sides must look different at a glance. The figure is a code figure: the two lines to change are in the lesson page. Restoring is possible too.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1282,24 +1337,25 @@ each sample: you work on it in episode 3.</span></span>
 <div class="frame"><img src="assets/shots/day2/ep3vr_4_share.jpg" alt="The Permissions page: Private, the group tea as Editor, everyone with access" style="width:100%;height:auto;"></div>
 <div class="list side col">
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-earth"></span></span><span class="txt"><span class="ttl">Public or Private</span><span class="sub"><strong>Public</strong>: any signed-in user can open it.
-<strong>Private</strong>: only the listed members.</span></span>
+<span class="thumb sm"><span class="i i-mdi-lock-outline"></span></span><span class="txt"><span class="ttl">1 · Check it is Private</span><span class="sub">Your run’s project is Private: only the people you list can open it. If
+it says Public, switch it.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-account-key-outline"></span></span><span class="txt"><span class="ttl">Members, with a role</span><span class="sub"><strong>Owner</strong>, <strong>Editor</strong>,
-<strong>Viewer</strong>: viewers can only look.</span></span>
+<span class="thumb sm"><span class="i i-mdi-account-group-outline"></span></span><span class="txt"><span class="ttl">2 · Add your group</span><span class="sub">Two groups today: <span class="grp tea"><span class="i i-mdi-tea"></span>tea</span> and <span class="grp cof"><span class="i i-mdi-coffee"></span>coffee</span>. You are in one: add
+<strong>yours</strong>.</span></span>
 </div>
 <div class="li">
-<span class="thumb sm"><span class="i i-mdi-account-group-outline"></span></span><span class="txt"><span class="ttl">Groups</span><span class="sub">The same, for a whole group at once.</span></span>
+<span class="thumb sm"><span class="i i-mdi-pencil-outline"></span></span><span class="txt"><span class="ttl">3 · Choose Editor</span><span class="sub">An <strong>Editor</strong> can change the dashboards. A
+<strong>Viewer</strong> can only look.</span></span>
 </div>
 </div>
 </div>
 <p><span class="t-cap">Screenshot: your project, Permissions. The dashboards follow the project.</span></p>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">30</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">31</span></span></div>
 </div>
 <aside class="notes">
 <p>[BEFORE DAY 2: an admin creates the groups tea and coffee and puts every account in one of them.]</p>
-<p>[0:45] A dashboard belongs to a project, and the project decides who sees it. On the project page, Permissions. Public or private. Then members, one by one, each with a role: owner, editor, viewer. Viewers can only look; editors can change the dashboards. Groups work the same way, for a lab or a consortium. In the hands-on, two teams, tea and coffee: make your project private, then give your team the editor role.</p>
+<p>[0:45] Three clicks on the Permissions page, in this order. A dashboard belongs to a project, and the project decides who sees it. On the project page, Permissions. Public or private. Then members, one by one, each with a role: owner, editor, viewer. Viewers can only look; editors can change the dashboards. Groups work the same way, for a lab or a consortium. In the hands-on, two teams, tea and coffee, like two lab groups: your account is in one of them. Check that your project is private (it is by default; if not, switch it), then add your own team, tea or coffee, as editor. Your teammates can then comment on your dashboard, and you on theirs. [TELL EVERYONE IN THE CHAT which team they are in.]</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1312,33 +1368,74 @@ each sample: you work on it in episode 3.</span></span>
           display:block!important;
       }</style></aside>
 </section>
-<section id="without-a-server" class="slide level2 wide p5">
-<h2>Without <span class="acc">a server</span></h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-monitor-share"></span>Live demo</span><div class="head"><div class="t-h1">Without <span class="acc">a server</span></div></div>
-<p><span class="xpath"><span class="k"><span class="i i-mdi-cog-outline"></span>Settings</span><span class="i i-mdi-chevron-right sep"></span><span class="k on">Export</span><span class="also">A report (HTML / PDF), the dashboard, both in one file</span></span></p>
-<div class="cols xsl grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
-<div class="xc">
-<p><span class="xh"><span class="n">1</span>Pick a file</span></p>
-<div class="frame shot"><img src="assets/shots/day2/ep3vr_5_ready.jpg" alt="Settings, Export on showcases: Ready to download, three files, and Your own view below"></div>
-<p><span class="xf"><strong>Public</strong> project: <strong>ready</strong> files. Yours: <strong>your own view</strong></span></p>
+<section id="export-your-dashboard" class="slide level2 wide p5">
+<h2>Export <span class="acc">your dashboard</span></h2>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-monitor-share"></span>Live demo</span><div class="head"><div class="t-h1">Export <span class="acc">your dashboard</span></div></div>
+<p><span class="xpath"><span class="k"><span class="i i-mdi-cog-outline"></span>Settings</span><span class="i i-mdi-chevron-right sep"></span><span class="k on">Export</span><span class="also"></span></span></p>
+<div class="cols out3 grid" style="grid-template-columns:1fr 1fr 1fr;">
+<div class="oc html">
+<p><span class="oi"><span class="i i-mdi-file-document-multiple-outline"></span></span></p>
+<p><span class="on">Report + dashboard</span></p>
+<p><span class="ot"><span class="i i-mdi-language-html5"></span>HTML file</span></p>
+<p><span class="og yes"><span class="i i-mdi-gesture-tap"></span>Interactive</span></p>
 </div>
-<div class="xc fragment">
-<p><span class="xh"><span class="n">2</span>Open it from disk</span></p>
-<div class="frame shot"><img src="assets/shots/day2/ep3vr_5_offline.jpg" alt="The exported file opened from disk: one sample picked in the filter panel, the cards follow"></div>
-<p><span class="xf"><strong>No server, no network</strong>: pick SAMPLE2_PE, the cards follow</span></p>
+<div class="oc pdf">
+<p><span class="oi"><span class="i i-mdi-file-pdf-box"></span></span></p>
+<p><span class="on">Report</span></p>
+<p><span class="ot"><span class="i i-mdi-file-pdf-box"></span>PDF file</span></p>
+<p><span class="og no"><span class="i i-mdi-image-outline"></span>Static</span></p>
+</div>
+<div class="oc html">
+<p><span class="oi"><span class="i i-mdi-view-dashboard-outline"></span></span></p>
+<p><span class="on">Dashboard only</span></p>
+<p><span class="ot"><span class="i i-mdi-language-html5"></span>HTML file</span></p>
+<p><span class="og yes"><span class="i i-mdi-gesture-tap"></span>Interactive</span></p>
 </div>
 </div>
 <div class="message">
 <span class="i i-mdi-alert-circle-outline"></span>
-<p>The file <strong>carries the data</strong>: whoever gets it reads it, with no sign-in. <strong>18 MB</strong> ready-made, <strong>70 MB</strong> built on yours.</p>
+<p>The HTML files are <strong>self-contained</strong>: the data is inside. Anyone you send them to can read it, <strong>with no sign-in</strong>.</p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">31</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">32</span></span></div>
 </div>
 <aside class="notes">
 <p>[BEFORE DAY 2: on 03/12 workshop.depictio.embl.de answers static_export false and notebook_export false: there is no Export section until the Helm release switches both on.]</p>
 <p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]</p>
-<p>[2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The two screens are here as a backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report’s source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in.</p>
-<p>[CLICK] The result is one HTML file with its own Python runtime. Opened from disk with the network blocked: no request, and the tabs, the filter panel and the cards work; here one sample is picked and the cards follow. One thing seen in rehearsal on 1.24.6: on Sample QC, the code figure Median depth against genome covered at 10x shows an error in the file, “importing pyarrow is not allowed”; it draws normally on the server. Show the cards, not that figure.</p>
+<p>[2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The screens here are the backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report’s source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in. Why 70 MB for yours and about 18 MB for the ready dashboard? Both are interactive: the filters, tabs, cards, tables and most figures work offline in both, with no Python. What the extra 50 megabytes of Python buys is only three kinds of component: a code figure that the export cannot translate into table operations, a comparison of groups, and the PCA, PCoA or t-SNE embeddings. Without Python, those are frozen: a picture of the default view. If your dashboard has none of them, the runtime adds nothing. The other difference is not about size: the ready-made files show the default view, and your own file starts on the filters you had when you exported. The export dialog lists each component as live or frozen: that list is the exact answer for this dashboard.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="open-it-from-disk" class="slide level2 wide p5">
+<h2>Open it <span class="acc">from disk</span></h2>
+<div class="canvas"><span class="pill corner"><span class="i i-mdi-monitor-share"></span>Live demo</span><div class="head"><div class="t-h1">Open it <span class="acc">from disk</span></div></div>
+<div class="cols bigside grid" style="grid-template-columns:1.5fr 1fr;">
+<div class="frame"><img src="assets/shots/day2/ep3vr_5_offline.jpg" alt="The exported file opened from disk: one sample picked in the filter panel, the cards follow" style="width:100%;height:auto;"></div>
+<div class="list side col">
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-wifi-off"></span></span><span class="txt"><span class="ttl">1 · Network off</span><span class="sub">Turn the network off: nothing leaves your computer.</span></span>
+</div>
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-language-html5"></span></span><span class="txt"><span class="ttl">2 · Open the file</span><span class="sub">Open the <code>.html</code> file from your disk.</span></span>
+</div>
+<div class="li">
+<span class="thumb sm"><span class="i i-mdi-gesture-tap"></span></span><span class="txt"><span class="ttl">3 · Still interactive</span><span class="sub">Open <strong>Filters</strong> and pick a <strong>Sample ID</strong>: the
+cards follow. Tabs and tables work too.</span></span>
+</div>
+</div>
+</div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">33</span></span></div>
+</div>
+<aside class="notes">
+<p>[CLICK] The result is one HTML file with its own Python runtime. Opened from disk with the network blocked: no request, and the tabs, the filter panel and the cards work; here one sample is picked and the cards follow. A known limit of 1.24.7, tested on a local export: the file built on your own view carries the Python runtime (about 50 MB more, 65 MB against 18 MB in the test). In it, several code figures show “Code execution error: importing pyarrow is not allowed in a code figure” instead of a plot: Median depth against genome covered at 10x, Breadth of coverage per sample, Nextclade QC score, and one on the Gene tab. They draw normally on the server. In the ready-made file, without the runtime, those same figures are frozen at the default view: a real plot, no error, but they do not follow the filters; the cards and filters work in both. So for the demo, show the cards and the filters, not those figures; and note that the figure the learners edited in the exercise, Breadth, is one of them.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1366,13 +1463,13 @@ each sample: you work on it in episode 3.</span></span>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-history"></span></span><span class="cnum">2</span></div><div class="t-h3">Edit, save, compare</div>
 <div class="cbody">
-<p>A new title and caption, <strong>Save</strong>; <strong>History</strong>, <strong>Compare</strong>.</p>
+<p>Change the card (<strong>style</strong>, <strong>title</strong>, <strong>caption</strong>) and the figure (<strong>colours</strong>, <strong>threshold line</strong>). <strong>Save</strong>; <strong>History</strong>, <strong>Compare</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
 <div class="row between"><span class="ct md"><span class="i i-mdi-account-multiple-outline"></span></span><span class="cnum">3</span></div><div class="t-h3">Share</div>
 <div class="cbody">
-<p><strong>Permissions</strong>: <strong>Private</strong>, your team <strong>tea</strong> or <strong>coffee</strong> as <strong>Editor</strong>.</p>
+<p><strong>Permissions</strong>: check <strong>Private</strong>, then <strong>your group</strong>, <span class="grp tea"><span class="i i-mdi-tea"></span>tea</span> or <span class="grp cof"><span class="i i-mdi-coffee"></span>coffee</span>, as <strong>Editor</strong>.</p>
 </div>
 </div>
 <div class="card hstep fragment">
@@ -1390,11 +1487,11 @@ each sample: you work on it in episode 3.</span></span>
 <p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">32</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">34</span></span></div>
 </div>
 <aside class="notes">
 <p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]</p>
-<p>[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, change that chart’s title and add a caption, Save; then History and Compare. Three: Permissions, switch to Private, add your group, tea or coffee, as editor, then open a teammate’s project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.</p>
+<p>[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, and change that chart in a way you can see: a new title and a caption, the style of the card, and in the figure’s code the bar colours and the threshold line; Save; then History and Compare. Three: Permissions, check it is Private (your own run’s project is Private by default; if it says Public, switch it), add your group, tea or coffee, as editor, then open a teammate’s project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1454,7 +1551,7 @@ each sample: you work on it in episode 3.</span></span>
 </div>
 <div class="frame"><img src="assets/shots/day2/pb4_7_dashboard_main.jpg" alt="The dashboard on viralrecon-runs, filtered on one site"></div>
 <div class="pts">
-<span>Three runs, four collections</span><span>Three links from the samplesheet</span><span>A project file, then ingest</span><span>A dashboard, seven components</span>
+<span>Three runs, four collections</span><span>Three links from the samplesheet</span><span>A project file, then ingest</span><span>A dashboard of your own</span>
 </div>
 </div>
 <div class="dd fragment" style="--c:#45B8AC;">
@@ -1476,10 +1573,10 @@ each sample: you work on it in episode 3.</span></span>
 </div>
 </div>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">35</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">37</span></span></div>
 </div>
 <aside class="notes">
-<p>[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of seven components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component’s history, the project shared with your neighbour, and one HTML file that opens without a server.</p>
+<p>[1:30] [CLICK] Episode 1: a project without a template. Three weekly runs of viralrecon, four data collections, three links from the samplesheet, a project file written by the builder, one ingest command, and a dashboard of your own, from suggested components. [CLICK] Episode 2: an nf-core viralrecon run, from the terminal: the CLI recognised it, picked the template, the dry run said what would come, and the dashboard opened in the browser. No project file to write. [CLICK] Episode 3: back in the browser, on the dashboard of that run: a comment, an annotation, a component’s history, the project shared with your neighbour, and one HTML file that opens without a server.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1497,29 +1594,29 @@ each sample: you work on it in episode 3.</span></span>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-clipboard-check-outline"></span>Wrap-up</span><div class="head"><div class="t-h1">Browser or <span class="acc">command line?</span></div></div>
 <div class="bvr">
 <div class="r web">
-<p><span class="ic"><span class="i i-mdi-database-import-outline"></span></span><span class="s">A <strong>one-off</strong> set of files</span><span class="how">The <strong>Project Builder</strong>: drop them, preview, create</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
+<p><span class="ic"><span class="i i-mdi-database-import-outline"></span></span><span class="s"><strong>Files</strong> to add once</span><span class="how"><strong>Project Builder</strong>: add the files, create</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
 </div>
 <div class="r web">
-<p><span class="ic"><span class="i i-mdi-pencil-outline"></span></span><span class="s">A dashboard to shape <strong>by eye</strong></span><span class="how"><strong>Edit</strong>: add, move and resize components</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
+<p><span class="ic"><span class="i i-mdi-pencil-outline"></span></span><span class="s">A dashboard to <strong>adjust by hand</strong></span><span class="how"><strong>Edit</strong>: add, move, resize</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
 </div>
 <div class="r web">
-<p><span class="ic"><span class="i i-mdi-account-multiple-outline"></span></span><span class="s"><strong>Colleagues</strong> to bring in</span><span class="how">Project <strong>Permissions</strong>, then comments on figures</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
+<p><span class="ic"><span class="i i-mdi-account-multiple-outline"></span></span><span class="s"><strong>Colleagues</strong> to invite</span><span class="how"><strong>Permissions</strong>, then comments</span><span class="p"><span class="i i-mdi-web"></span>Browser</span></p>
 </div>
 <div class="r cli">
-<p><span class="ic"><span class="i i-mdi-folder-outline"></span></span><span class="s">Files that <strong>stay where they are</strong></span><span class="how"><code>depictio ingest viralrecon/ --project …</code></span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
+<p><span class="ic"><span class="i i-mdi-folder-outline"></span></span><span class="s">Files that <strong>stay in their folder</strong></span><span class="how"><code>depictio ingest &lt;folder&gt; --project …</code></span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
 </div>
 <div class="r cli">
-<p><span class="ic"><span class="i i-mdi-update"></span></span><span class="s">A <strong>new run</strong> every week</span><span class="how">From <strong>Nextflow</strong>, when a run ends</span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
+<p><span class="ic"><span class="i i-mdi-update"></span></span><span class="s">A <strong>new run</strong> every week</span><span class="how"><strong>Nextflow</strong> sends it when the run ends</span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
 </div>
 <div class="r cli">
-<p><span class="ic"><span class="i i-mdi-source-branch"></span></span><span class="s">A set-up to <strong>keep in git</strong></span><span class="how">Project files and templates, reviewed like code</span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
+<p><span class="ic"><span class="i i-mdi-source-branch"></span></span><span class="s">A set-up to <strong>keep in git</strong></span><span class="how">Project files and templates, versioned</span><span class="p"><span class="i i-mdi-console"></span>Terminal</span></p>
 </div>
 </div>
 <div class="message">
 <span class="i i-mdi-server-outline"></span>
-<p>Both reach the <strong>same server and the same projects</strong>. Most of you will use both.</p>
+<p>Same server, same projects. Most of you will use <strong>both</strong>.</p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">36</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">38</span></span></div>
 </div>
 <aside class="notes">
 <p>[1:30] When to use which. Both sides reach the same server and the same projects: a project made with the CLI opens in the browser, as you saw today. The browser, when you have a one-off upload and want to drop the files yourself, when you edit a dashboard visually, and when you share one with a group. The command line, when the files stay where they are — a laptop, a lab server, a cluster — because it reads them in place; when a new run arrives, on a schedule or at the end of a Nextflow run, and one command brings it in; and when your project definitions and templates live in git, reviewed and versioned like code. Most of you will use both.</p>
@@ -1559,21 +1656,21 @@ each sample: you work on it in episode 3.</span></span>
 <div class="st">
 <span class="thumb sm" style="--c:var(--nextflow);"><span class="i i-mdi-shield-check"></span></span>
 <div>
-<span class="ttl">Failed? Skipped.</span>
-<span class="sub">Exit status never touched</span>
+<span class="ttl">A failed run is skipped</span>
+<span class="sub">Nextflow’s exit status is unchanged</span>
 </div>
 </div>
 <div class="st">
 <span class="thumb sm" style="--c:var(--nextflow);"><span class="i i-mdi-layers-triple-outline"></span></span>
 <div>
-<span class="ttl">Template picked</span>
-<span class="sub">From pipeline and version</span>
+<span class="ttl">The template is chosen</span>
+<span class="sub">From the pipeline name and version</span>
 </div>
 </div>
 <div class="st">
 <span class="thumb sm" style="--c:var(--nextflow);"><img data-src="assets/brand/rose.svg" style="width:30px;height:30px;"></span>
 <div>
-<span class="ttl">Dashboard ready</span>
+<span class="ttl">Your dashboard is ready</span>
 <span class="sub">In the project you named</span>
 </div>
 </div>
@@ -1581,43 +1678,10 @@ each sample: you work on it in episode 3.</span></span>
 </div>
 </div>
 <!-- From the Summit 26 deck, slide 10. -->
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">37</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">39</span></span></div>
 </div>
 <aside class="notes">
 <p>[3:00] [LIVE DEMO, 3 min: depictio config nextflow <code>--install</code> <code>--default-disabled</code>, then a short nextflow run with <code>--depictio_enabled true</code> and <code>--depictio_project</code>; show the project appear. The screen above is the backup.] The same thing, except you never open the interface. One setup command, once. It installs silent: nothing changes for any pipeline until you add one flag to one run. When the run ends, the onComplete handler calls the Depictio command line from the machine that runs Nextflow; a failed run is skipped and its exit status is untouched; the template comes from the pipeline name and version; the dashboard lands in the project you named. Available since version 1.10. What you did by hand in episode 2, Nextflow does for you at the end of every run you opt in.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="going-further" class="slide level2 wide p6">
-<h2>Going <span class="acc">further</span></h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-clipboard-check-outline"></span>Wrap-up</span><div class="head"><div class="t-h1">Going <span class="acc">further</span></div></div>
-<div class="gfr">
-<div class="r nf">
-<p><span class="ic"><span class="i i-simple-icons-nextflow"></span></span><span class="s"><span class="t">From Nextflow</span><span class="d">Sends the results when the run ends</span></span><span class="cmd"><span class="pr">$</span><code>nextflow run … -c $(depictio config nextflow)</code></span></p>
-</div>
-<div class="r p5">
-<p><span class="ic"><span class="i i-mdi-server-outline"></span></span><span class="s"><span class="t">Your own server</span><span class="d">On your machine, no Docker</span></span><span class="cmd"><span class="pr">$</span><code>depictio local up</code></span></p>
-</div>
-<div class="r p6">
-<p><span class="ic"><span class="i i-mdi-puzzle-outline"></span></span><span class="s"><span class="t">No template yet</span><span class="d">Built from what the catalog recognises</span></span><span class="cmd"><span class="pr">$</span><code>depictio ingest viralrecon/ --compose --project … --dry-run</code></span></p>
-</div>
-</div>
-<div class="message">
-<p>Details and options: the lesson’s <strong>Going further</strong>.</p>
-</div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">38</span></span></div>
-</div>
-<aside class="notes">
-<p>[1:00] Three directions after the workshop, all in the lesson’s Going further; read the details there, I only name them. The Nextflow trigger: a command you add to a run so that the output folder is ingested when the pipeline finishes. Local up starts a complete server on your own machine, without Docker; local down stops it and your data stays. And when there is no template, compose: depictio ingest viralrecon/ <code>--compose</code> <code>--project</code> yourname-composed <code>--dry-run</code> builds a project and a dashboard from what the tools catalog, 136 tools, recognises in a folder; read the dry run before you ingest.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1662,10 +1726,10 @@ each sample: you work on it in episode 3.</span></span>
 <div class="message">
 <p>The workshop server is <strong>deleted after today</strong>, with everything on it. Please fill in the <strong>feedback form</strong>: Zoom opens it when the meeting ends.</p>
 </div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">39</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">40</span></span></div>
 </div>
 <aside class="notes">
-<p>[2:00] Before your questions, two things to take with you. If today was useful, a star on GitHub helps us show funders and the community that the tool is used, and the issue tracker is the best place to tell us what is missing for your pipeline. The lesson pages stay online — every episode of today step by step, with its solutions, and the Going further pages we just saw; the QR code opens the documentation. And remember: the workshop server and everything you sent to it are deleted after today, so take out anything you want to keep. When the meeting ends, Zoom opens a short feedback form: please fill it in.</p>
+<p>[2:00] Before your questions, two things to take with you. If today was useful, a star on GitHub helps us show funders and the community that the tool is used, and the issue tracker is the best place to tell us what is missing for your pipeline. The lesson pages stay online — every episode of today step by step, with its solutions; the QR code opens the documentation. And remember: the workshop server and everything you sent to it are deleted after today, so take out anything you want to keep. When the meeting ends, Zoom opens a short feedback form: please fill it in.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1678,24 +1742,13 @@ each sample: you work on it in episode 3.</span></span>
           display:block!important;
       }</style></aside>
 </section>
-<section id="your-questions" class="slide level2 p6">
-<h2>Your <span class="acc">questions</span></h2>
-<div class="canvas"><span class="pill corner"><span class="i i-mdi-clipboard-check-outline"></span>Wrap-up</span><div class="head"><div class="t-h1">Your <span class="acc">questions</span></div></div>
-<div class="cols grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
-<div class="card big">
-<div class="row between"><span class="ct md"><span class="i i-mdi-message-question-outline"></span></span></div><div class="t-h3">Ask now</div>
-<div class="cbody">
-<p>In the <strong>Zoom chat</strong> or <strong>unmute</strong>: your pipeline, your own tables, your server.</p>
+<section id="questions" class="slide level2 no-head p6">
+<h2>Questions</h2>
+<div class="canvas">
+<div class="ask center">
+<p>Questions</p>
 </div>
-</div>
-<div class="card big">
-<div class="row between"><span class="ct md"><span class="i i-mdi-school-outline"></span></span></div><div class="t-h3">Later</div>
-<div class="cbody">
-<p>The <strong>lesson pages</strong> stay online, with <strong>bonus</strong> sections; issues on <strong>GitHub</strong>.</p>
-</div>
-</div>
-</div>
-<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">40</span></span></div>
+<div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">6 · Wrap-up</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">41</span></span></div>
 </div>
 <aside class="notes">
 <p>[15:00] Fifteen minutes for your questions, until noon. Francesco brings up those from the chat. If the room is quiet: which of your pipelines has no template yet? What would you need to send your own runs from Nextflow? Close on the Thank you slide at 12:00.</p>
@@ -1718,7 +1771,6 @@ each sample: you work on it in episode 3.</span></span>
 <div class="l">
 <p><img data-src="assets/brand/depictio_wordmark.svg" class="mk"></p>
 <p><span class="big">Thank <span class="acc">you!</span></span></p>
-<p><span class="lead">Questions after today: an issue on GitHub, or the documentation.</span></p>
 </div>
 <div class="r">
 <div class="lk">
@@ -2148,18 +2200,21 @@ each sample: you work on it in episode 3.</span></span>
         ov = document.createElement('div');
         ov.className = 'wso';
         ov.innerHTML =
+          '<div class="wso-bar">' +
+            '<span class="wso-nav"><button type="button" data-w="prev" title="Previous slide">' + icon('mdi-chevron-left') + '</button>' +
+            '<button type="button" data-w="next" title="Next slide">' + icon('mdi-chevron-right') + '</button></span>' +
+            '<span class="wso-seg" role="group" aria-label="Layout">' +
+              '<button type="button" data-w="mode" data-v="1" title="Training material only (key 1)">' + icon('mdi-book-open-page-variant-outline') + '<span>Docs</span></button>' +
+              '<button type="button" data-w="mode" data-v="0.5" title="Half and half (key 2)">' + icon('mdi-view-split-vertical') + '<span>Half</span></button>' +
+              '<button type="button" data-w="mode" data-v="0" title="Depictio only (key 3)">' + icon('mdi-monitor-dashboard') + '<span>Depictio</span></button>' +
+            '</span><span class="wso-sp"></span>' +
+            '<button type="button" data-w="follow" title="Both sides follow the slides">' + icon('mdi-link-variant') + '<span>Follow</span></button>' +
+            '<button type="button" data-w="full"></button>' +
+          '</div>' +
           '<div class="wso-panes">' +
-            pane('docs', 'Docs', 'mdi-book-open-page-variant-outline',
-              '<button type="button" data-w="prev" title="Previous slide">' + icon('mdi-chevron-left') + '</button>' +
-              '<button type="button" data-w="next" title="Next slide">' + icon('mdi-chevron-right') + '</button>') +
-            '<div class="wso-div" title="Drag to resize, or use the arrows">' +
-              '<button type="button" data-w="wider" data-k="app" title="Move the divider left: more room for Depictio">' + icon('mdi-chevron-left') + '</button>' +
-              '<button type="button" data-w="half" class="wso-ratio" title="Back to half and half"></button>' +
-              '<button type="button" data-w="wider" data-k="docs" title="Move the divider right: more room for the docs">' + icon('mdi-chevron-right') + '</button>' +
-            '</div>' +
-            pane('app', 'Depictio', 'mdi-monitor-dashboard', '',
-              '<button type="button" data-w="follow" title="Both sides follow the slides">' + icon('mdi-link-variant') + '<span>Follow</span></button>' +
-              '<button type="button" data-w="full"></button>') +
+            pane('docs', 'Docs', 'mdi-book-open-page-variant-outline') +
+            '<div class="wso-div" title="Drag to resize"><span class="wso-grip"></span></div>' +
+            pane('app', 'Depictio', 'mdi-monitor-dashboard') +
           '</div>';
         ['docs', 'app'].forEach(function (k) {
           var f = document.createElement('iframe');
@@ -2229,10 +2284,7 @@ each sample: you work on it in episode 3.</span></span>
           ov.querySelector('.wso-pane[data-k=' + k + ']').style.setProperty('--z', z);
           ov.querySelector('.wso-pane[data-k=' + k + '] .wso-pct').textContent = Math.round(z * 100) + '%';
         });
-        var pd = Math.round(st.split * 100);
-        ov.querySelector('.wso-ratio').innerHTML = '<span>' + pd + '</span><span>' + (100 - pd) + '</span>';
-        ov.querySelector('[data-w=wider][data-k=app]').disabled = st.split <= 0;
-        ov.querySelector('[data-w=wider][data-k=docs]').disabled = st.split >= 1;
+        ov.querySelectorAll('[data-w=mode]').forEach(function (b) { b.classList.toggle('on', Math.abs(st.split - +b.dataset.v) < 0.02); });
         ov.classList.toggle('wso-nodocs', st.split <= 0);
         ov.classList.toggle('wso-noapp', st.split >= 1);
         ov.classList.toggle('wso-asking', !frames.app.dataset.url);
@@ -2270,7 +2322,7 @@ each sample: you work on it in episode 3.</span></span>
         else if (w === 'next') Reveal.next();
         else if (w === 'follow') { st.follow = !st.follow; save(); follow(); }
         else if (w === 'full') setFull(!full);
-        else if (w === 'half') { st.split = 0.5; save(); paint(); }
+        else if (w === 'mode') { st.split = +b.dataset.v; save(); paint(); }
         else if (w === 'zoom') {
           var mode = full ? 'full' : 'slot', k = b.dataset.k, z = st.zoom[mode][k], d = +b.dataset.d;
           st.zoom[mode][k] = d === 0 ? (mode === 'full' ? 1 : (k === 'app' ? 0.75 : 0.9))
@@ -2278,7 +2330,6 @@ each sample: you work on it in episode 3.</span></span>
             : (ZOOMS.filter(function (x) { return x < z - 0.001; }).pop() || z);
           save(); paint();
         }
-        else if (w === 'wider') nudge(b.dataset.k === 'docs' ? 1 : -1);
       }
       function nudge(dir) {
         var s = st.split;
@@ -2326,6 +2377,13 @@ each sample: you work on it in episode 3.</span></span>
           if (!e.shiftKey || !root.classList.contains('wso-on') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
           e.preventDefault(); e.stopImmediatePropagation(); nudge(e.key === 'ArrowRight' ? 1 : -1);
         }, true);
+        /* 1, 2, 3: docs only, half and half, Depictio only (while the deck has the keyboard) */
+        document.addEventListener('keydown', function (e) {
+          if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || !root.classList.contains('wso-on')) return;
+          var m = { '1': 1, '2': 0.5, '3': 0 }[e.key];
+          if (m === undefined || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+          e.preventDefault(); st.split = m; save(); paint();
+        });
         Reveal.on('slidechanged', function () { requestAnimationFrame(place); });
         Reveal.on('resize', function () { requestAnimationFrame(place); });
         Reveal.on('overviewshown', function () { root.classList.add('wso-overview'); place(); });
@@ -2353,6 +2411,19 @@ each sample: you work on it in episode 3.</span></span>
         playIn(Reveal.getCurrentSlide());
       }
       init();
+    })();
+    </script>
+
+    <script>
+    // A clip inside a fragment (.fragment video, e.g. the AI Construction scroll) starts from its first frame when the fragment appears.
+    (function () {
+      function wait() {
+        if (!(window.Reveal && Reveal.on)) return setTimeout(wait, 100);
+        Reveal.on('fragmentshown', e => {
+          (e.fragments || []).forEach(f => f.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }));
+        });
+      }
+      wait();
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">

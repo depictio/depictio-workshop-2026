@@ -1,10 +1,10 @@
-# 2. An nf-core run, with its template {short="2 · nf-core" icon="mdi-folder-play-outline"}
+# 2. An ![](assets/brand/nf-core_icon.svg){.nfc-inline} nf-core run, with its template {short="2 · nf-core" icon="mdi-folder-play-outline"}
 
 ::: notes
 [0:10] Episode 2: an nf-core run, sent from the terminal with its template. In episode 1 you wrote the project file; here the template does it.
 :::
 
-## [Hands-on 2:]{.acc} as a creator, from a run folder {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline"}
+## [Hands-on 2:]{.acc} as a creator, from a run folder {.port pill="Hands-on · 10 min" pill-icon="mdi-database-import-outline" mark="assets/brand/nf-core_icon.svg"}
 
 ::: role3
 
@@ -46,13 +46,13 @@
 
 ::: s2
 
-[1]{.no}[[]{.i .i-mdi-book-search-outline}]{.si}[[Ask the catalog]{.a}[what Depictio reads of one tool]{.w}]{.tx}
+[1]{.no}[[]{.i .i-mdi-book-search-outline}]{.si}[[Ask the catalog]{.a}[what Depictio reads in one tool's outputs]{.w}]{.tx}
 
 :::
 
 ::: s2
 
-[2]{.no}[[]{.i .i-mdi-clipboard-check-outline}]{.si}[[Dry run]{.a}[the template found from the run]{.w}]{.tx}
+[2]{.no}[[]{.i .i-mdi-clipboard-check-outline}]{.si}[[Dry run]{.a}[the CLI finds the template]{.w}]{.tx}
 
 :::
 
@@ -68,6 +68,62 @@
 
 ::: notes
 [1:00] Episode 2, still the creator, now with a pipeline run, from the terminal. In episode 1 you described a folder yourself, in the builder, and got a project file. For a pipeline Depictio knows, a template does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboards with it. The run is nf-core/viralrecon 3.0.0, the same pipeline as episode 1: SARS-CoV-2 genomes from amplicon reads, here a complete run of three samples. The question: must you write a project file again? [CLICK] No: for this pipeline the template is the project file, already written; a project file of your own is for folders no template fits. First you ask the catalog what Depictio reads of one tool, then you dry-run, then you ingest.
+:::
+
+## The tools catalog: [ready-made components, tool by tool]{.acc} {.port .acc-cat pill="Tools catalog" pill-icon="mdi-hammer-wrench" mark="assets/catalog/tools_catalog_icon.webp"}
+
+::: kpi3
+
+::: {.kt .fragment fragment-index=1 style="--c:#9870FF;"}
+
+[[136]{.num}[tools · **471** outputs]{.sub}]{.fig}
+
+[with ready-made components]{.lb}
+
+[[![](assets/brand/multiqc_light.svg)MultiQC]{.ch}[STAR]{.ch}[Salmon]{.ch}[![](assets/catalog/deseq2.webp)DESeq2]{.ch}[Cell Ranger]{.ch}[Bismark]{.ch}[MACS2]{.ch}[BUSCO]{.ch}[Prokka]{.ch}[SnpEff]{.ch}[![](assets/catalog/nextclade.svg)Nextclade]{.ch}[![](assets/catalog/pangolin.webp)Pangolin]{.ch}[+ 113 more]{.ch .more}]{.chips}
+
+:::
+
+::: {.kt .fragment fragment-index=2 style="--c:#20c997;"}
+
+[[2217]{.num}]{.fig}
+
+[ready-made renders]{.lb}
+
+[[]{style="width:43.1%;background:#20c997;"}[]{style="width:18.9%;background:#d6336c;"}[]{style="width:18.0%;background:#4dabf7;"}[]{style="width:11.3%;background:#9775fa;"}[]{style="width:6.0%;background:#94d82d;"}[]{style="width:2.8%;background:#1a1b3a;"}]{.bar}
+
+[[[]{.dot style="background:#20c997;"}[Card]{.nm}[956]{.n}]{.lg}[[]{.dot style="background:#d6336c;"}[Advanced viz]{.nm}[418]{.n}]{.lg}[[]{.dot style="background:#4dabf7;"}[Table]{.nm}[398]{.n}]{.lg}[[]{.dot style="background:#9775fa;"}[Figure]{.nm}[251]{.n}]{.lg}[[]{.dot style="background:#94d82d;"}[Interactive]{.nm}[133]{.n}]{.lg}[[]{.dot style="background:#1a1b3a;"}[MultiQC]{.nm}[61]{.n}]{.lg}]{.legend}
+
+:::
+
+::: {.kt .fragment fragment-index=3 style="--c:#d6336c;"}
+
+[[54]{.num}]{.fig}
+
+[kinds of advanced visualization, each with its own controls]{.lb}
+
+[![](assets/catalog/volcano_light.webp)![](assets/catalog/sunburst_light.webp)![](assets/catalog/manhattan_light.webp)![](assets/catalog/complex_heatmap_light.webp)![](assets/catalog/sankey_light.webp)![](assets/catalog/oncoplot_light.webp)]{.thumbs}
+
+:::
+
+:::
+
+::: {.chain .fragment fragment-index=4}
+
+[Example]{.k}[![](assets/catalog/qiime2.webp)qiime2/ancombc]{.st .tool}[]{.i .i-mdi-chevron-right}[lfc_slice.csv]{.st .file}[]{.i .i-mdi-chevron-right}[3 plots · 4 cards · 1 table]{.st}[]{.i .i-mdi-chevron-right}[![](assets/brand/nf-core_icon.svg)**Differential Abundance** tab]{.st .tab}
+
+:::
+
+::: {.studio .fragment fragment-index=5}
+
+[[]{.i .i-mdi-hammer-wrench}]{.ic}[[Tool Studio: contribute a tool]{.t}[Drop an output file in the browser, bind its columns, preview: it opens the pull request for you.]{.d}]{.tx}[depictio.github.io/depictio-tool-studio]{.mono}
+
+:::
+
+[Counts: the Depictio Tools Catalog front page, build of 20 November 2026. Tool Studio v0.2.0.]{.t-cap style="margin-top:6px;"}
+
+::: notes
+[1:00] [CLICKS: tools, renders, advanced viz; optional: example, Tool Studio] [LIVE DEMO optional: the catalog site.] A reminder from yesterday, before you query it yourself. Under every template sits the tools catalog: one entry per tool, built on the nf-core modules; 136 tools and 471 outputs, each with ready-made components. [CLICK] 2,217 ready-made renders: cards, advanced visualisations, tables, figures, interactive controls and MultiQC. [CLICK] 54 kinds of advanced visualisation. [CLICK] The example from yesterday: ANCOM-BC writes lfc_slice.csv files, a recipe reshapes them, the entry renders plots, cards and a table. For viralrecon, Pangolin, Nextclade and mosdepth are entries of that catalog; in the next slide you ask the CLI about one of them.
 :::
 
 ## Ask the [catalog]{.acc} {.wide}
@@ -133,7 +189,7 @@ $ depictio ingest viralrecon/ ~~--project~~ yourname-viralrecon ==--dry-run==
 [2:00] The dry run, read from the top; the output is shortened here, the lesson page shows all of it. [CLICK] Band 1: the CLI read pipeline_info, detected nf-core/viralrecon 3.0.0, and picked the template of that version: that is the template: a project file and its dashboards, written once for every run of the version. [CLICK] Band 2: the template variables, blanks the run fills in. This run has no groups of samples to compare, so GROUP_COL reads no_group, and there is nothing to set. [CLICK] Band 3: one line per table of the template, with the number of files it found. A scan reads a file as it is; a recipe computes a table from files of the run. pangolin_lineages is the Pangolin output you just asked the catalog about: three files, one per sample. [CLICK] Band 4: 15 tables will be written, none empty, none missing. [CLICK] Band 5: nothing was sent. The dry run checks the same eight steps as the ingestion and writes nothing.
 :::
 
-## [Hands-on 2:]{.acc} an nf-core run with its template {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+## [Hands-on 2:]{.acc} an nf-core run with its template {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline" mark="assets/brand/nf-core_icon.svg"}
 
 ::: {.cols .hands widths="0.9fr 1.4fr"}
 ::: {.stack .steps}
@@ -142,11 +198,11 @@ $ depictio ingest viralrecon/ ~~--project~~ yourname-viralrecon ==--dry-run==
 :::
 
 ::: {.card .hstep num="2" icon="mdi-folder-outline" title="Get the run"}
-**viralrecon.zip** onto the VS Code **Explorer**, in `~/depictio-workshop`.
+**viralrecon.zip**: the `curl` line of the lesson page, then `unzip`, in `~/depictio-workshop`.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-check-circle" title="Dry run"}
-Template found from the run. **Nothing sent.** Always pass `--project`.
+The CLI finds the template. **Nothing is sent.** Always add `--project`.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-database-import-outline" title="Ingest"}
@@ -185,7 +241,7 @@ $ depictio ingest viralrecon/ \
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]
 
-[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip from the lesson page, 1.3 megabytes, drag it onto the Explorer of VS Code, into ~/depictio-workshop, and unzip it there. Then the dry run, with a project name of your own: always pass `--project`, without it the template's default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without `--dry-run`, with `--rich-tables`: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.
+[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip with the curl line of the lesson page, 1.3 megabytes, into ~/depictio-workshop, and unzip it there. It is not the zip of episode 1: this one is a complete nf-core run, with its pipeline_info folder, which is what lets the CLI find the template; the episode 1 one had none. Then the dry run, with a project name of your own: always pass `--project`, without it the template's default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without `--dry-run`, with `--rich-tables`: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.
 :::
 
 ## Hands-on 2: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

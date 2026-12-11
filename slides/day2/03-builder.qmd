@@ -56,7 +56,7 @@
 
 ::: s2
 
-[3]{.no}[[]{.i .i-mdi-view-dashboard-outline}]{.si}[[Ingest, then a dashboard]{.a}[seven components]{.w}]{.tx}
+[3]{.no}[[]{.i .i-mdi-view-dashboard-outline}]{.si}[[Ingest, then a dashboard]{.a}[with suggested components]{.w}]{.tx}
 
 :::
 
@@ -65,14 +65,14 @@
 :::
 
 ::: notes
-[1:00] Yesterday the run had a template: Depictio knew what each file was. Most of the folders you will meet have none. This is the data of episode 1: viralrecon-runs, three weekly runs of the same pipeline, 16 samples each, 48 in all, and a samplesheet with the site, the collection date and the Ct value of each sample. They come from the public full test of viralrecon, split into runs: test data, not a real surveillance series, and four samples failed Nextclade in it. There is no project file and no template. The Project Builder reads the folders, you say what each file is, and it writes the project file for you. Then one ingest command, and a dashboard of your own.
+[1:00] Yesterday the run had a template: Depictio knew what each file was. Most of the folders you will meet have none. This is the data of episode 1: viralrecon-runs, three weekly runs of the same pipeline, 16 samples each, 48 in all, and a samplesheet with the site, the collection date and the Ct value of each sample. They come from the public full test of viralrecon, split into runs: test data, not a real surveillance series, and four samples (22, 23, 26 and 39) were sequenced too poorly in it: almost no reads map to the virus, so there is no consensus and no Nextclade result. There is no project file and no template. The Project Builder reads the folders, you say what each file is, and it writes the project file for you. Then one ingest command, and a dashboard of your own.
 :::
 
 ## No template? [The Project Builder]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
 
 ::: {.cols .bigside widths="1.5fr 1fr"}
 
-::: {.r-stack .pbstk}
+::: {.r-stack .pbstk .pbs2}
 
 ::: {.fragment .fade-out fragment-index=1}
 ![](assets/shots/day2/pb4_1_workflow.jpg){.frame .nobar label="Project Builder, step Workflow: viralrecon, Nextflow, Sequencing runs, 3 runs taken in, the repository"}
@@ -93,26 +93,34 @@
 :::
 
 ::: {.list .side}
-- [1 · Workflow]{icon=mdi-folder-multiple-outline} **Sequencing runs**: 3 runs taken in. Name **viralrecon**, **Nextflow**, its repository.
-- [2 · Collections]{icon=mdi-table} **Add all as collections**, rename `variants_long_table` **variants**; add **samplesheet.csv**.
-- [3 · Links]{icon=mdi-link-variant} Click the **three suggested links**, all from **`samplesheet.sample`**.
-- [4 · Project file]{icon=mdi-file-code-outline} **Preview the ingestion**, then **Write project file**.
+- [1 · Workflow]{icon=mdi-folder-multiple-outline} Your **3 runs** are listed. Name the workflow **viralrecon**, choose **Nextflow**, add its repository.
+- [2 · Collections]{icon=mdi-table} Click **Add all as collections**. Rename `variants_long_table` to `variants`. Add `samplesheet.csv`.
+- [3 · Links]{icon=mdi-link-variant} Click the **3 suggested links**. Each one starts from `samplesheet.sample`.
+- [4 · Project file]{icon=mdi-file-code-outline} Click **Preview the ingestion**, then **Write project file**.
 :::
 
 :::
 
-[The builder opens in a browser tab of the hub. The screen changes with each click.]{.t-cap}
+::: {.cols .bside n=2}
+::: {.bway .cliw}
+[[]{.i .i-mdi-console}In the terminal]{.bk}[`depictio project-builder <folder>`]{.bc}[writes a project file]{.bd}
+:::
+
+::: {.bway .srvw}
+[![](assets/brand/rose.svg){.fav}In the Depictio server]{.bk}[**Projects** › **Add data** › **Custom workflows**]{.bc}[creates the project directly]{.bd}
+:::
+:::
 
 ::: notes
 [5:00] [LIVE DEMO: in the VS Code terminal of the hub, depictio project-builder viralrecon-runs; the builder opens in a browser tab. The four screens here are the backup.]
 
-The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet. First, a project name of your own.
+You can open the Project Builder in two ways. From the terminal: depictio project-builder and a folder; it writes a project file. Or from the Depictio server, in the browser: Projects, Add data, Custom workflows; it creates the project directly. Today we use the terminal. The builder opens in a browser tab of the hub, and the screen changes with each click. The command is depictio project-builder, then the folder. It opens the Project Builder in a browser tab of the hub; nothing is created on the server yet. First, a project name of your own.
 
 Step Workflow: the structure is Sequencing runs: run_2026-11-03, -10 and -17 are three runs, one per week. Then you describe the workflow: viralrecon, run with Nextflow (the builder proposes main and Python), and its repository address, so that the project says where the results come from. Fetch fills in the description and the logo, but also takes the repository's name and latest version: set the name back to viralrecon and empty the version.
 
 [CLICK 1] Step Data collections. Add all as collections: the builder proposes one collection per kind of file: multiqc, nextclade and variants_long_table, which I rename variants with the pencil. For nextclade the sample name comes from the file name, so each file brings its own sample. Then the samplesheet, one file at the root: the builder types it as Metadata, one row per sample, with the site, the collection date and the Ct value. A data collection is not necessarily a table: the MultiQC one holds the three reports. Nextclade reads 44 files: four samples failed in the test and have none.
 
-[CLICK 2] Step Review and create. The builder suggests three links from samplesheet.sample: click each. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections. The counts under a link are a first check: nextclade shows 20 of 48 here because the builder reads only a sample of its 44 files; after the ingestion all 44 match.
+[CLICK 2] Step Review and create. The builder suggests three links from samplesheet.sample: click each. A link matches identifiers; nothing is merged. A filter on the site then reaches the three other collections. The counts under a link are a first check, not an error: variants shows 44 of 48 because four samples failed Nextclade and have no file; nextclade shows 20 of 48 here because the builder reads only a sample of its 44 files; after the ingestion all 44 match. [CHECK BEFORE THE DAY: this lesson is written for a builder newer than the 1.24.7 release: 'Add all as collections' (commit 530a946d5), the suggested links with their match counts (commit b649f357d), both of 3 December and in no tag. The hub image and the CLI of the learners must carry them; on the released 1.24.7 builder there is no such button, collections are added one by one from the file tree and links are added by hand. Open the builder on the hub image before the day and check that the button and the suggested links are there.]
 
 [CLICK 3] Preview the ingestion: 4 of 4 collections ready. Write project file: viralrecon-runs/project.yaml, in the folder. That file is the result of episode 1.
 :::
@@ -123,28 +131,32 @@ Step Workflow: the structure is Sequencing runs: run_2026-11-03, -10 and -17 are
 
 ::: {.cols .hands widths="1fr 1.05fr"}
 ::: {.stack .steps}
-::: {.card .hstep num="1" icon="mdi-folder-outline" title="The data"}
-**viralrecon-runs.zip**: the `curl` line of the lesson page, then `unzip`.
+::: {.card .hstep num="1" icon="mdi-folder-outline" title="The data" color="fold"}
+Download **viralrecon-runs.zip** (`curl`), then `unzip` it.
 :::
 
-::: {.card .hstep num="2" icon="mdi-folder-search-outline" title="Open the builder"}
-A **project name of your own**, the workflow, **Add all as collections**, the sample sheet, three links.
+::: {.card .hstep num="2" icon="mdi-folder-search-outline" title="Open the builder" color="prj"}
+Run `depictio project-builder`: a **new tab** opens (**port 8129**). **Leave the terminal running.**
 :::
 
-::: {.card .hstep num="3" icon="mdi-file-code-outline" title="Project file"}
-**Preview the ingestion**, **Write project file**. Then **ingest**.
+::: {.card .hstep num="3" icon="mdi-file-code-outline" title="Project file" color="prj"}
+Name it, add the collections and the sheet, click the 3 links, **Write project file**. Then run **ingest**.
 :::
 
-::: {.card .hstep num="4" icon="mdi-view-dashboard-outline" title="A dashboard"}
-Two **filters** (site, Ct), two **cards**, the full-width **nextclade** table, the **variants** figure, **MultiQC**.
+::: {.card .hstep num="4" icon="mdi-view-dashboard-outline" title="A dashboard" color="dsh"}
+Suggested: two **filters**, two **cards**, the **nextclade** table, the **variants** figure, **MultiQC**.
 :::
 :::
 
-```{.term .console .framed style="font-size:13.5px;line-height:1.55;padding:14px 16px;"}
-# in the folder that holds viralrecon-runs/
+```{.term .console .framed style="font-size:12.5px;line-height:1.5;padding:12px 14px;"}
+$ cd ~/depictio-workshop
 $ depictio project-builder viralrecon-runs
+  Depictio Project Builder on …/viralrecon-runs
+  Open https://…/proxy/8129/projects/build
+  (Ctrl-C to stop)        # busy: leave it running
+                          # no tab? Cmd/Ctrl + click the address
 
-# after Write project file
+# another terminal, after Write project file
 $ depictio ingest \
     ~~--project-config-path~~ viralrecon-runs/project.yaml
 ```
@@ -163,7 +175,7 @@ $ depictio ingest \
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]
 
-[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the builder opens in a browser tab of the hub. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with `--project-config-path` and the path of the project file. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.
+[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the terminal prints where the builder listens, port 8129 by default (--port changes it if it is taken), and stays busy: leave it running. The builder opens in a new browser tab of the hub, through the hub's proxy; if no tab opens, a pop-up blocker is the usual cause: Cmd or Ctrl click the address the terminal printed. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with `--project-config-path` and the path of the project file; the builder terminal is still busy, so open a second terminal for it (plus button of the terminal panel), or stop the builder with Ctrl-C. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.
 :::
 
 ## Hands-on 1: [lesson and projects]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
@@ -184,20 +196,20 @@ $ depictio ingest \
 ::: {.list .side}
 - [1 · A project file]{icon=mdi-file-code-outline} Written by the builder: three runs, four collections, three links. In **`viralrecon-runs/project.yaml`**.
 - [2 · One command]{icon=mdi-console} **`depictio ingest`** reads that file: the project is on the server, the files stayed in the folder.
-- [3 · A dashboard]{icon=mdi-view-dashboard-outline} **Seven components**: pick a site in the filter, and the others follow the links.
+- [3 · A dashboard]{icon=mdi-view-dashboard-outline} Here, **suggested components**: pick a site in the filter, and the others follow the links.
 :::
 
 :::
 
 ::: notes
-[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard of seven components: two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.
+[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard, built from suggested components, not a fixed list: here two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.
 :::
 
 ## A project file [or a template?]{.acc} {.wide}
 
-::: {.cols .pvt widths="1fr 36px 1fr 36px 1fr"}
+::: {.cols .pvt3 widths="1fr 36px 1fr 36px 1fr"}
 
-::: {.card .big icon="mdi-file-code-outline" color="p2" title="A project file"}
+::: {.card .big icon="mdi-file-code-outline" color="prj" title="A project file"}
 Points at **this folder**: its runs, its collections, its links.
 
 [Episode 1 · `project.yaml`]{.d}
@@ -205,7 +217,7 @@ Points at **this folder**: its runs, its collections, its links.
 
 [+]{.op}
 
-::: {.card .big icon="mdi-view-dashboard-outline" color="p5" title="Dashboards"}
+::: {.card .big icon="mdi-view-dashboard-outline" color="dsh" title="Dashboards"}
 The dashboards that go with it.
 
 [Made in the browser]{.d}
@@ -213,7 +225,7 @@ The dashboards that go with it.
 
 [=]{.op}
 
-::: {.card .big icon="mdi-layers-triple-outline" color="p3" title="A template"}
+::: {.card .big icon="mdi-layers-triple-outline" color="tpl" title="A template"}
 Reusable on **any run** of the pipeline: no project file to write.
 
 [Episode 2 · nf-core]{.d}
@@ -222,9 +234,9 @@ Reusable on **any run** of the pipeline: no project file to write.
 :::
 
 ::: {.message icon="mdi-arrow-right"}
-Next: for an **nf-core run**, the template **already exists**.
+Next: an ![](assets/brand/nf-core_icon.svg){.nfc-inline} **nf-core run**. Its template **already exists**.
 :::
 
 ::: notes
-[1:30] The key difference. What you wrote with the builder is a project file: it points at this folder, its runs, its collections, its links. It works for viralrecon-runs and for nothing else. A template is a project plus its dashboards, written so that it fits any run of the same pipeline: you do not write a project file, the CLI picks the template of the pipeline and its version. That is episode 2: the same viralrecon, an nf-core run with its template, and no builder.
+[1:30] The key difference. What you wrote with the builder is a project file: it points at this folder, its runs, its collections, its links. It works for viralrecon-runs and for nothing else. A template is a project plus its dashboards, written so that it fits any run of the same pipeline: you do not write a project file, the CLI picks the template of the pipeline and its version. That is episode 2: the same viralrecon, an nf-core run with its template, and no builder. Why two different zips? A template is found from the pipeline_info folder of a results folder: viralrecon-runs, the 48 samples split into three runs with a samplesheet, has none, since it is an extract of test data made for the builder; viralrecon, three samples from a complete nf-core/viralrecon 3.0.0 run, keeps its pipeline_info, so the CLI recognises it. Same pipeline, same virus, two situations: a folder no template fits, and a run one does.
 :::

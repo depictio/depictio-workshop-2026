@@ -10,11 +10,11 @@
 
 ::: pts3
 
-[[1]{.n}[[Comment]{.t}[In **view** mode, the **comment icon** of a figure: a thread that keeps your **filters and selection**]{.d}]{}]{.pt}
+[[1]{.n}[[Comment]{.t}[In **view** mode, click the **comment icon** of a figure. The thread keeps your **filters and selection**]{.d}]{}]{.pt}
 
-[[2]{.n}[[Annotate]{.t}[**Owner or editor of the project**: **Annotate**, then **Note** on a bar]{.d}]{}]{.pt}
+[[2]{.n}[[Annotate]{.t}[As **owner or editor** of the project: click **Annotate**, then **Note**, then a bar]{.d}]{}]{.pt}
 
-[[3]{.n}[[Reply, resolve, show]{.t}[**Resolved** threads leave the list; **Visible to viewers** shows notes to readers]{.d}]{}]{.pt}
+[[3]{.n}[[Reply, resolve, show]{.t}[A **resolved** thread leaves the list. **Visible to viewers** shows your notes to readers]{.d}]{}]{.pt}
 
 :::
 
@@ -37,7 +37,7 @@
 ::: pts
 [[]{.i .i-mdi-history}[Every **save** is a version of the whole dashboard.]{}]{.pt}
 
-[[]{.i .i-mdi-select-group}[**History**, in a component's menu: preview, **compare** two, restore **just that one**.]{}]{.pt}
+[[]{.i .i-mdi-select-group}[Open **History** in a component's menu: preview a version, **compare** two, restore **only that component**.]{}]{.pt}
 
 [[]{.i .i-mdi-tag-outline}[**Bookmark** a version to find it again.]{}]{.pt}
 :::
@@ -47,7 +47,7 @@
 [Screenshots: your viralrecon dashboard (left); Depictio documentation, versioning guide (right).]{.t-cap style="margin-top:4px;"}
 
 ::: notes
-[1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure, save, then open its History and compare it with the previous version; restoring it is possible too.
+[1:00] And you cannot break anything for good. Every save records a version of the whole dashboard. Each component has its own history, in its menu: you preview an earlier version, compare it with the current one side by side, as here, and restore just that component, the rest of the dashboard stays as it is. You can bookmark a version, for example the one you shared with your team. In the exercise: change your figure on purpose, in the card (style, title, caption, icon) and in the figure's code (the bar colours and the threshold line), save, then open its History and compare it with the previous version: both sides must look different at a glance. The figure is a code figure: the two lines to change are in the lesson page. Restoring is possible too.
 :::
 
 ## Share [the project]{.acc} {.wide pill="Owners" pill-icon="mdi-account-multiple-outline"}
@@ -57,9 +57,9 @@
 ![](assets/shots/day2/ep3vr_4_share.jpg){.frame .nobar style="width:100%;height:auto;" label="The Permissions page: Private, the group tea as Editor, everyone with access"}
 
 ::: {.list .side}
-- [Public or Private]{icon=mdi-earth} **Public**: any signed-in user can open it. **Private**: only the listed members.
-- [Members, with a role]{icon=mdi-account-key-outline} **Owner**, **Editor**, **Viewer**: viewers can only look.
-- [Groups]{icon=mdi-account-group-outline} The same, for a whole group at once.
+- [1 · Check it is Private]{icon=mdi-lock-outline} Your run's project is Private: only the people you list can open it. If it says Public, switch it.
+- [2 · Add your group]{icon=mdi-account-group-outline} Two groups today: [[]{.i .i-mdi-tea}tea]{.grp .tea} and [[]{.i .i-mdi-coffee}coffee]{.grp .cof}. You are in one: add **yours**.
+- [3 · Choose Editor]{icon=mdi-pencil-outline} An **Editor** can change the dashboards. A **Viewer** can only look.
 :::
 
 :::
@@ -69,33 +69,50 @@
 ::: notes
 [BEFORE DAY 2: an admin creates the groups tea and coffee and puts every account in one of them.]
 
-[0:45] A dashboard belongs to a project, and the project decides who sees it. On the project page, Permissions. Public or private. Then members, one by one, each with a role: owner, editor, viewer. Viewers can only look; editors can change the dashboards. Groups work the same way, for a lab or a consortium. In the hands-on, two teams, tea and coffee: make your project private, then give your team the editor role.
+[0:45] Three clicks on the Permissions page, in this order. A dashboard belongs to a project, and the project decides who sees it. On the project page, Permissions. Public or private. Then members, one by one, each with a role: owner, editor, viewer. Viewers can only look; editors can change the dashboards. Groups work the same way, for a lab or a consortium. In the hands-on, two teams, tea and coffee, like two lab groups: your account is in one of them. Check that your project is private (it is by default; if not, switch it), then add your own team, tea or coffee, as editor. Your teammates can then comment on your dashboard, and you on theirs. [TELL EVERYONE IN THE CHAT which team they are in.]
 :::
 
-## Without [a server]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
+## Export [your dashboard]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
 
-[[[]{.i .i-mdi-cog-outline}Settings]{.k}[]{.i .i-mdi-chevron-right .sep}[Export]{.k .on}[A report (HTML / PDF), the dashboard, both in one file]{.also}]{.xpath}
+[[[]{.i .i-mdi-cog-outline}Settings]{.k}[]{.i .i-mdi-chevron-right .sep}[Export]{.k .on}[]{.also}]{.xpath}
 
-::: {.cols .xsl n=2}
-::: {.xc}
-[[1]{.n}Pick a file]{.xh}
+::: {.cols .out3 widths="1fr 1fr 1fr"}
+::: {.oc .html}
+[[]{.i .i-mdi-file-document-multiple-outline}]{.oi}
 
-![](assets/shots/day2/ep3vr_5_ready.jpg){.frame .shot .nobar label="Settings, Export on showcases: Ready to download, three files, and Your own view below"}
+[Report + dashboard]{.on}
 
-[**Public** project: **ready** files. Yours: **your own view**]{.xf}
+[[]{.i .i-mdi-language-html5}HTML file]{.ot}
+
+[[]{.i .i-mdi-gesture-tap}Interactive]{.og .yes}
+
 :::
 
-::: {.xc .fragment}
-[[2]{.n}Open it from disk]{.xh}
+::: {.oc .pdf}
+[[]{.i .i-mdi-file-pdf-box}]{.oi}
 
-![](assets/shots/day2/ep3vr_5_offline.jpg){.frame .shot .nobar label="The exported file opened from disk: one sample picked in the filter panel, the cards follow"}
+[Report]{.on}
 
-[**No server, no network**: pick SAMPLE2_PE, the cards follow]{.xf}
+[[]{.i .i-mdi-file-pdf-box}PDF file]{.ot}
+
+[[]{.i .i-mdi-image-outline}Static]{.og .no}
+
+:::
+
+::: {.oc .html}
+[[]{.i .i-mdi-view-dashboard-outline}]{.oi}
+
+[Dashboard only]{.on}
+
+[[]{.i .i-mdi-language-html5}HTML file]{.ot}
+
+[[]{.i .i-mdi-gesture-tap}Interactive]{.og .yes}
+
 :::
 :::
 
 ::: {.message icon="mdi-alert-circle-outline"}
-The file **carries the data**: whoever gets it reads it, with no sign-in. **18 MB** ready-made, **70 MB** built on yours.
+The HTML files are **self-contained**: the data is inside. Anyone you send them to can read it, **with no sign-in**.
 :::
 
 ::: notes
@@ -103,9 +120,26 @@ The file **carries the data**: whoever gets it reads it, with no sign-in. **18 M
 
 [PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]
 
-[2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The two screens are here as a backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report's source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in.
+[2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The screens here are the backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report's source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in. Why 70 MB for yours and about 18 MB for the ready dashboard? Both are interactive: the filters, tabs, cards, tables and most figures work offline in both, with no Python. What the extra 50 megabytes of Python buys is only three kinds of component: a code figure that the export cannot translate into table operations, a comparison of groups, and the PCA, PCoA or t-SNE embeddings. Without Python, those are frozen: a picture of the default view. If your dashboard has none of them, the runtime adds nothing. The other difference is not about size: the ready-made files show the default view, and your own file starts on the filters you had when you exported. The export dialog lists each component as live or frozen: that list is the exact answer for this dashboard.
+:::
 
-[CLICK] The result is one HTML file with its own Python runtime. Opened from disk with the network blocked: no request, and the tabs, the filter panel and the cards work; here one sample is picked and the cards follow. One thing seen in rehearsal on 1.24.6: on Sample QC, the code figure Median depth against genome covered at 10x shows an error in the file, "importing pyarrow is not allowed"; it draws normally on the server. Show the cards, not that figure.
+## Open it [from disk]{.acc} {.wide pill="Live demo" pill-icon="mdi-monitor-share"}
+
+::: {.cols .bigside widths="1.5fr 1fr"}
+
+![](assets/shots/day2/ep3vr_5_offline.jpg){.frame .nobar style="width:100%;height:auto;" label="The exported file opened from disk: one sample picked in the filter panel, the cards follow"}
+
+::: {.list .side}
+- [1 · Network off]{icon=mdi-wifi-off} Turn the network off: nothing leaves your computer.
+- [2 · Open the file]{icon=mdi-language-html5} Open the `.html` file from your disk.
+- [3 · Still interactive]{icon=mdi-gesture-tap} Open **Filters** and pick a **Sample ID**: the cards follow. Tabs and tables work too.
+:::
+
+:::
+
+::: notes
+[CLICK] The result is one HTML file with its own Python runtime. Opened from disk with the network blocked: no request, and the tabs, the filter panel and the cards work; here one sample is picked and the cards follow. A known limit of 1.24.7, tested on a local export: the file built on your own view carries the Python runtime (about 50 MB more, 65 MB against 18 MB in the test). In it, several code figures show "Code execution error: importing pyarrow is not allowed in a code figure" instead of a plot: Median depth against genome covered at 10x, Breadth of coverage per sample, Nextclade QC score, and one on the Gene tab. They draw normally on the server. In the ready-made file, without the runtime, those same figures are frozen at the default view: a real plot, no error, but they do not follow the filters; the cards and filters work in both. So for the demo, show the cards and the filters, not those figures; and note that the figure the learners edited in the exercise, Breadth, is one of them.
+
 :::
 
 ## [Hands-on 3:]{.acc} work on your viralrecon dashboard {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -119,11 +153,11 @@ The file **carries the data**: whoever gets it reads it, with no sign-in. **18 M
 :::
 
 ::: {.card .hstep num="2" icon="mdi-history" title="Edit, save, compare"}
-A new title and caption, **Save**; **History**, **Compare**.
+Change the card (**style**, **title**, **caption**) and the figure (**colours**, **threshold line**). **Save**; **History**, **Compare**.
 :::
 
 ::: {.card .hstep num="3" icon="mdi-account-multiple-outline" title="Share"}
-**Permissions**: **Private**, your team **tea** or **coffee** as **Editor**.
+**Permissions**: check **Private**, then **your group**, [[]{.i .i-mdi-tea}tea]{.grp .tea} or [[]{.i .i-mdi-coffee}coffee]{.grp .cof}, as **Editor**.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-tray-arrow-down" title="Export (optional)"}
@@ -147,7 +181,7 @@ Gear, **Export**, **Dashboard only**.
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]
 
-[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, change that chart's title and add a caption, Save; then History and Compare. Three: Permissions, switch to Private, add your group, tea or coffee, as editor, then open a teammate's project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.
+[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, and change that chart in a way you can see: a new title and a caption, the style of the card, and in the figure's code the bar colours and the threshold line; Save; then History and Compare. Three: Permissions, check it is Private (your own run's project is Private by default; if it says Public, switch it), add your group, tea or coffee, as editor, then open a teammate's project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.
 :::
 
 ## Hands-on 3: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

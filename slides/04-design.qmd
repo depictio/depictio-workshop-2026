@@ -4,29 +4,13 @@
 [0:15] You have used a dashboard as a reader. Now you design one: you make your own copy and change it.
 :::
 
-## Copy first, [then edit]{.acc} {.port pill="Your copy" pill-icon="mdi-content-copy"}
-
-::: {.anim}
-![](assets/diagrams/your-copy.png)
-
-[]{.cv .fragment .fade-out fragment-index=1 style="left:2.4%;top:12%;width:49.8%;height:19.5%;"}[]{.cv .fragment .fade-out fragment-index=2 style="left:51.6%;top:0%;width:48.4%;height:100%;"}
-:::
-
-::: facts
-[[]{.i .i-mdi-pencil-outline}[Only **you**, and the project's editors, can change your copy.]{}]{.fact .fragment fragment-index=1}
-[[]{.i .i-mdi-eye-outline}[Everyone who opens the project **sees** it: rename it with your name.]{}]{.fact .fragment fragment-index=2}
-:::
-
-::: notes
-[1:00] A shared dashboard is read-only for you, so you start from a copy, rather than from an empty dashboard. On Dashboards, open the menu of nf-core/ampliseq and click Duplicate. The copy lands in the same project, and it is yours: only you, and the editors of the project, can change it; the original stays as it is. It is not hidden, though: everyone who can open the project sees your copy in the list, read-only. With thirty of us, rename it with your first name, so you find yours. Then open it, and the pencil in the bottom toolbar switches to Edit.
-:::
-
 ## [Edit]{.acc} mode {.wide}
 
 ::: {.cols .bigside widths="1.75fr 1fr"}
 ![](assets/video/edit.mp4){.frame}
 
 ::: {.list .side}
+- [Copy first]{icon=mdi-content-copy} Duplicate: yours to change, seen by all
 - [Edit]{icon=mdi-pencil-outline} In the bottom bar
 - [Add a component]{icon=mdi-puzzle-outline} **+**, then **Component**
 - [Three steps]{icon=mdi-tune-variant} Type, data, design
@@ -35,6 +19,8 @@
 :::
 
 ::: notes
+[0:45] FIRST THE COPY. A shared dashboard is read-only for you, so you start from a copy, rather than from an empty dashboard. On Dashboards, open the menu of nf-core/ampliseq and click Duplicate. The copy lands in the same project, and it is yours: only you, and the editors of the project, can change it; the original stays as it is. It is not hidden, though: everyone who can open the project sees your copy in the list, read-only. With thirty of us, rename it with your first name, so you find yours. Then open it, and the pencil in the bottom toolbar switches to Edit.
+
 [2:15] The Edit button in the bottom toolbar switches the dashboard to editing. The plus button then offers a component or a section, and a component opens a chooser: you can start a new component, or pick a ready-made one from the catalogue of what Depictio recognised in your data. A new component takes three steps: the type, the data collection, and the design, with a live preview. In this clip I add a scatter plot from the differential abundance table: log fold change against significance, coloured by contrast. It appears in the tab, and you can drag it where you want it and resize it.
 :::
 
@@ -74,7 +60,7 @@
 
 [[[]{.i .i-mdi-language-python}Code Mode]{.hd}[editors of the project, if the server allows it]{.sb}]{.hh}
 
-::: {.ex .fragment fragment-index=1}
+::: {.ex}
 
 [[Same figure, in one call]{.t}]{.exh}
 
@@ -85,7 +71,7 @@ fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
 
 :::
 
-::: {.ex .th .fragment fragment-index=2}
+::: {.ex .th}
 
 [[Group by two columns]{.t}[UI cannot]{.tg}]{.exh}
 
@@ -100,7 +86,7 @@ fig = px.bar(df_modified, x="Phylum", y="count",
 
 :::
 
-::: {.ex .th .fragment fragment-index=3}
+::: {.ex .th}
 
 [[A chart the builder lacks]{.t}[UI cannot]{.tg}]{.exh}
 
@@ -124,11 +110,118 @@ fig = px.pie(df_modified, names="Phylum",
 ::: notes
 [1:30] A figure can be made two ways. In UI Mode you pick the data collection, the type and the columns, with a live preview: that is what everyone does in the exercise.
 
-[CLICK 1] Code Mode gives the same figure in one line of Python with Plotly Express: df is the data collection.
+Code Mode gives the same figure in one line of Python with Plotly Express: df is the data collection.
 
-[CLICK 2] And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters.
+And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters. Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are available; the code runs restricted, on the server.
+:::
 
-[CLICK 3] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are there; the code is restricted and runs on the server. Code Mode runs only for editors of the project, and a server can switch it off: today you are viewers of the project, so you can read the code of your figure but not run it.
+## Advanced viz: [what is available]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+
+```{=html}
+<style>
+.avg { position: relative; width: 948px; margin: 8px auto 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.avg .rowm { display: flex; width: max-content; margin-bottom: 14px; animation: avgL 80s linear infinite; }
+.avg .rowm.r { animation-name: avgR; animation-duration: 95s; }
+@keyframes avgL { to { transform: translateX(-50%); } }
+@keyframes avgR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.reveal .slides section:not(.present) .avg .rowm { animation-play-state: paused; }
+.avg .tile { flex: none; width: 200px; margin-right: 14px; border: 1.5px solid #e9ecef; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.avg .tile img { display: block !important; width: 100% !important; height: 150px !important; max-height: none !important; object-fit: cover; margin: 0 !important; border: 0 !important; box-shadow: none !important; }
+.avg .tile span { display: block; padding: 5px 9px; font-size: 14px; font-weight: 600; line-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1c1c2e; }
+</style>
+<div class="avg"><div class="rowm"><div class="tile"><img src="assets/advviz/volcano.webp" alt=""><span>Volcano plot</span></div><div class="tile"><img src="assets/advviz/complex_heatmap.webp" alt=""><span>ComplexHeatmap (clustered)</span></div><div class="tile"><img src="assets/advviz/oncoplot.webp" alt=""><span>Oncoplot</span></div><div class="tile"><img src="assets/advviz/sankey.webp" alt=""><span>Sankey (categorical flow)</span></div><div class="tile"><img src="assets/advviz/da_barplot.webp" alt=""><span>Differential-abundance bars (tool)</span></div><div class="tile"><img src="assets/advviz/coverage_track.webp" alt=""><span>Coverage track</span></div><div class="tile"><img src="assets/advviz/cnv_profile.webp" alt=""><span>Copy-number profile</span></div><div class="tile"><img src="assets/advviz/dot_plot.webp" alt=""><span>Dot plot</span></div><div class="tile"><img src="assets/advviz/genome_chord.webp" alt=""><span>Genome chord</span></div><div class="tile"><img src="assets/advviz/molecule_3d.webp" alt=""><span>3D structure</span></div><div class="tile"><img src="assets/advviz/knee_plot.webp" alt=""><span>Knee plot</span></div><div class="tile"><img src="assets/advviz/hmm_logo.webp" alt=""><span>HMM logo</span></div><div class="tile"><img src="assets/advviz/stacked_taxonomy.webp" alt=""><span>Stacked taxonomy</span></div><div class="tile"><img src="assets/advviz/confusion_matrix.webp" alt=""><span>Confusion matrix</span></div><div class="tile"><img src="assets/advviz/damage_profile.webp" alt=""><span>Damage profile</span></div><div class="tile"><img src="assets/advviz/fusion_structure.webp" alt=""><span>Fusion structure</span></div><div class="tile"><img src="assets/advviz/group_compare.webp" alt=""><span>Group comparison</span></div><div class="tile"><img src="assets/advviz/ideogram.webp" alt=""><span>Ideogram</span></div><div class="tile"><img src="assets/advviz/pae_matrix.webp" alt=""><span>Predicted aligned error</span></div><div class="tile"><img src="assets/advviz/profile.webp" alt=""><span>Signal profile</span></div><div class="tile"><img src="assets/advviz/ranked_distribution.webp" alt=""><span>Ranked distribution</span></div><div class="tile"><img src="assets/advviz/record_card.webp" alt=""><span>Record card</span></div><div class="tile"><img src="assets/advviz/scatter_xy.webp" alt=""><span>Scatter (X/Y)</span></div><div class="tile"><img src="assets/advviz/sequence_track.webp" alt=""><span>Sequence track</span></div><div class="tile"><img src="assets/advviz/transcript_structure.webp" alt=""><span>Transcript structure</span></div><div class="tile"><img src="assets/advviz/volcano.webp" alt=""><span>Volcano plot</span></div><div class="tile"><img src="assets/advviz/complex_heatmap.webp" alt=""><span>ComplexHeatmap (clustered)</span></div><div class="tile"><img src="assets/advviz/oncoplot.webp" alt=""><span>Oncoplot</span></div><div class="tile"><img src="assets/advviz/sankey.webp" alt=""><span>Sankey (categorical flow)</span></div><div class="tile"><img src="assets/advviz/da_barplot.webp" alt=""><span>Differential-abundance bars (tool)</span></div><div class="tile"><img src="assets/advviz/coverage_track.webp" alt=""><span>Coverage track</span></div><div class="tile"><img src="assets/advviz/cnv_profile.webp" alt=""><span>Copy-number profile</span></div><div class="tile"><img src="assets/advviz/dot_plot.webp" alt=""><span>Dot plot</span></div><div class="tile"><img src="assets/advviz/genome_chord.webp" alt=""><span>Genome chord</span></div><div class="tile"><img src="assets/advviz/molecule_3d.webp" alt=""><span>3D structure</span></div><div class="tile"><img src="assets/advviz/knee_plot.webp" alt=""><span>Knee plot</span></div><div class="tile"><img src="assets/advviz/hmm_logo.webp" alt=""><span>HMM logo</span></div><div class="tile"><img src="assets/advviz/stacked_taxonomy.webp" alt=""><span>Stacked taxonomy</span></div><div class="tile"><img src="assets/advviz/confusion_matrix.webp" alt=""><span>Confusion matrix</span></div><div class="tile"><img src="assets/advviz/damage_profile.webp" alt=""><span>Damage profile</span></div><div class="tile"><img src="assets/advviz/fusion_structure.webp" alt=""><span>Fusion structure</span></div><div class="tile"><img src="assets/advviz/group_compare.webp" alt=""><span>Group comparison</span></div><div class="tile"><img src="assets/advviz/ideogram.webp" alt=""><span>Ideogram</span></div><div class="tile"><img src="assets/advviz/pae_matrix.webp" alt=""><span>Predicted aligned error</span></div><div class="tile"><img src="assets/advviz/profile.webp" alt=""><span>Signal profile</span></div><div class="tile"><img src="assets/advviz/ranked_distribution.webp" alt=""><span>Ranked distribution</span></div><div class="tile"><img src="assets/advviz/record_card.webp" alt=""><span>Record card</span></div><div class="tile"><img src="assets/advviz/scatter_xy.webp" alt=""><span>Scatter (X/Y)</span></div><div class="tile"><img src="assets/advviz/sequence_track.webp" alt=""><span>Sequence track</span></div><div class="tile"><img src="assets/advviz/transcript_structure.webp" alt=""><span>Transcript structure</span></div></div><div class="rowm r"><div class="tile"><img src="assets/advviz/manhattan.webp" alt=""><span>Manhattan plot</span></div><div class="tile"><img src="assets/advviz/embedding.webp" alt=""><span>Embedding / clustering</span></div><div class="tile"><img src="assets/advviz/sunburst.webp" alt=""><span>Sunburst</span></div><div class="tile"><img src="assets/advviz/upset_plot.webp" alt=""><span>UpSet plot</span></div><div class="tile"><img src="assets/advviz/rarefaction.webp" alt=""><span>Rarefaction curves</span></div><div class="tile"><img src="assets/advviz/genome_view.webp" alt=""><span>Genome view</span></div><div class="tile"><img src="assets/advviz/phylogenetic.webp" alt=""><span>Phylogenetic tree</span></div><div class="tile"><img src="assets/advviz/lollipop.webp" alt=""><span>Lollipop / needle plot</span></div><div class="tile"><img src="assets/advviz/parallel_coordinates.webp" alt=""><span>Parallel coordinates</span></div><div class="tile"><img src="assets/advviz/msa.webp" alt=""><span>Sequence alignment</span></div><div class="tile"><img src="assets/advviz/spatial_cells.webp" alt=""><span>Spatial cells</span></div><div class="tile"><img src="assets/advviz/pedigree.webp" alt=""><span>Pedigree</span></div><div class="tile"><img src="assets/advviz/allele_grid.webp" alt=""><span>Allele grid</span></div><div class="tile"><img src="assets/advviz/contact_map.webp" alt=""><span>Contact map</span></div><div class="tile"><img src="assets/advviz/domain_architecture.webp" alt=""><span>Domain architecture</span></div><div class="tile"><img src="assets/advviz/gene_arrow_track.webp" alt=""><span>Gene arrow track</span></div><div class="tile"><img src="assets/advviz/gsea_running_score.webp" alt=""><span>GSEA running score</span></div><div class="tile"><img src="assets/advviz/metric_ci_bars.webp" alt=""><span>Metric bars with CI</span></div><div class="tile"><img src="assets/advviz/pr_benchmark.webp" alt=""><span>Precision-recall benchmark</span></div><div class="tile"><img src="assets/advviz/ramachandran.webp" alt=""><span>Ramachandran plot</span></div><div class="tile"><img src="assets/advviz/ranked_table.webp" alt=""><span>Ranked table</span></div><div class="tile"><img src="assets/advviz/sashimi.webp" alt=""><span>Splice junctions</span></div><div class="tile"><img src="assets/advviz/secondary_structure.webp" alt=""><span>Secondary structure</span></div><div class="tile"><img src="assets/advviz/signal_matrix.webp" alt=""><span>Signal matrix</span></div><div class="tile"><img src="assets/advviz/manhattan.webp" alt=""><span>Manhattan plot</span></div><div class="tile"><img src="assets/advviz/embedding.webp" alt=""><span>Embedding / clustering</span></div><div class="tile"><img src="assets/advviz/sunburst.webp" alt=""><span>Sunburst</span></div><div class="tile"><img src="assets/advviz/upset_plot.webp" alt=""><span>UpSet plot</span></div><div class="tile"><img src="assets/advviz/rarefaction.webp" alt=""><span>Rarefaction curves</span></div><div class="tile"><img src="assets/advviz/genome_view.webp" alt=""><span>Genome view</span></div><div class="tile"><img src="assets/advviz/phylogenetic.webp" alt=""><span>Phylogenetic tree</span></div><div class="tile"><img src="assets/advviz/lollipop.webp" alt=""><span>Lollipop / needle plot</span></div><div class="tile"><img src="assets/advviz/parallel_coordinates.webp" alt=""><span>Parallel coordinates</span></div><div class="tile"><img src="assets/advviz/msa.webp" alt=""><span>Sequence alignment</span></div><div class="tile"><img src="assets/advviz/spatial_cells.webp" alt=""><span>Spatial cells</span></div><div class="tile"><img src="assets/advviz/pedigree.webp" alt=""><span>Pedigree</span></div><div class="tile"><img src="assets/advviz/allele_grid.webp" alt=""><span>Allele grid</span></div><div class="tile"><img src="assets/advviz/contact_map.webp" alt=""><span>Contact map</span></div><div class="tile"><img src="assets/advviz/domain_architecture.webp" alt=""><span>Domain architecture</span></div><div class="tile"><img src="assets/advviz/gene_arrow_track.webp" alt=""><span>Gene arrow track</span></div><div class="tile"><img src="assets/advviz/gsea_running_score.webp" alt=""><span>GSEA running score</span></div><div class="tile"><img src="assets/advviz/metric_ci_bars.webp" alt=""><span>Metric bars with CI</span></div><div class="tile"><img src="assets/advviz/pr_benchmark.webp" alt=""><span>Precision-recall benchmark</span></div><div class="tile"><img src="assets/advviz/ramachandran.webp" alt=""><span>Ramachandran plot</span></div><div class="tile"><img src="assets/advviz/ranked_table.webp" alt=""><span>Ranked table</span></div><div class="tile"><img src="assets/advviz/sashimi.webp" alt=""><span>Splice junctions</span></div><div class="tile"><img src="assets/advviz/secondary_structure.webp" alt=""><span>Secondary structure</span></div><div class="tile"><img src="assets/advviz/signal_matrix.webp" alt=""><span>Signal matrix</span></div></div></div>
+```
+
+[49 kinds in the builder today, from microbiome and RNA-seq to genomics and protein structure. Each one reads a data collection that has the right columns.]{.t-cap style="margin-top:2px;"}
+
+::: notes
+[0:30] Before how Depictio picks one, here is what exists. Advanced visualisations are ready-made analysis plots, and there are 49 kinds in the builder today: the volcano, the Manhattan plot, clustered heatmaps, embeddings, oncoplots, sunburst and Sankey for taxonomy and flows, UpSet, rarefaction curves, coverage tracks and a genome view, phylogenetic trees, and even protein structure and sequence alignments. You do not need to know them all: the builder shows the ones that fit your table first. This is the same gallery as in the documentation and on the catalog site, where you can browse them at your own pace.
+:::
+
+## Advanced viz: [a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+
+```{=html}
+<style>
+.avi { position: relative; width: 948px; height: 322px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; --dc: #12b886; --act: #228be6; }
+.avi * { box-sizing: border-box; }
+.avi .mono { font-family: "JetBrains Mono", Menlo, monospace; }
+.avi .ty { font-family: Inter, sans-serif; font-style: normal; font-weight: 600; font-size: 12.5px; border-radius: 5px; padding: 0 6px; line-height: 19px; white-space: nowrap; }
+.avi .ty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
+.avi .ty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
+.avi svg.ar { position: absolute; top: 0; left: 0; width: 948px; height: 322px; pointer-events: none; overflow: visible; }
+.avi .ar path.lk { fill: none; stroke: var(--dc); stroke-width: 2.2; }
+.avi .ar circle { fill: var(--dc); }
+.avi .ar path.hd2 { fill: none; stroke: #adb5bd; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.avi .icol { position: absolute; border: 1.5px solid #96e0c8; background: #e6faf3; border-radius: 6px; padding: 0 8px; font-size: 15px; color: #0b8a66; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.avi .icol.off { border-color: #dee2e6; background: #f8f9fa; color: #868e96; }
+.avi .rl { position: absolute; border: 1.5px solid #f3b6cc; background: #fdf0f5; border-radius: 8px; padding: 6px 12px; }
+.avi .rl b { font-size: 16px; color: #a61e4d; line-height: 22px; }
+.avi .rl small { display: block; font-size: 13px; color: #495057; line-height: 19px; margin-top: 3px; font-family: Inter, sans-serif; }
+.avi .sc { font-size: 15px; font-weight: 700; color: var(--adv); background: #fff; border: 1.5px solid var(--adv); border-radius: 8px; padding: 1px 9px; }
+
+.avi .cd { position: absolute; top: 6px; height: 300px; background: #fff; border: 2px solid var(--bc); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.avi .n { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.avi .hd { height: 40px; padding: 0 14px 0 20px; display: flex; align-items: center; font-weight: 700; font-size: 17px; background: color-mix(in srgb, var(--bc) 12%, #fff); border-radius: 10px 10px 0 0; border-bottom: 1px solid color-mix(in srgb, var(--bc) 35%, #fff); }
+.avi .hd .sc { margin-left: auto; }
+.avi .tn { position: absolute; left: 18px; top: 52px; font-size: 15px; font-weight: 600; color: #0b8a66; }
+.avi .oy { position: absolute; left: 14px; right: 14px; height: 28px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.avi .oy .ax { width: 44px; color: #868e96; font-size: 13px; }
+.avi .oy .arrow { color: #adb5bd; }
+.avi .out { position: absolute; left: 30px; top: 48px; width: 168px; height: 118px; }
+.avi .out .th { stroke: #868e96; stroke-width: 1.2; stroke-dasharray: 4 3; } .avi .out .ns { fill: #ced4da; } .avi .out .up { fill: #e03131; } .avi .out .dn { fill: #5c7cfa; }
+
+</style>
+<div class="avi">
+<div class="cd" style="left:0;width:216px;--bc:var(--dc);"><span class="n">1</span>
+<div class="hd">Your table (in)</div>
+<div class="tn mono">ancombc_results</div>
+<div class="icol mono" style="left:12px;width:190px;height:30px;top:88px;">id<i class="ty s">String</i></div>
+<div class="icol mono" style="left:12px;width:190px;height:30px;top:124px;">contrast<i class="ty s">String</i></div>
+<div class="icol mono" style="left:12px;width:190px;height:30px;top:160px;">lfc<i class="ty f">Float64</i></div>
+<div class="icol mono" style="left:12px;width:190px;height:30px;top:196px;">q_val<i class="ty f">Float64</i></div>
+<div class="icol mono off" style="left:12px;width:190px;height:30px;top:232px;">&hellip;</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<svg class="ar" viewBox="0 0 948 322"><path class="lk" d="M204 109 C262 109 262 93 312 93"/><circle cx="204" cy="109" r="4"/><path class="lk" d="M204 181 C262 181 262 153 312 153"/><circle cx="204" cy="181" r="4"/><path class="lk" d="M204 217 C262 217 262 213 312 213"/><circle cx="204" cy="217" r="4"/></svg>
+<div class="cd" style="left:308px;width:372px;--bc:var(--adv);"><span class="n">2</span>
+<div class="hd">Volcano plot expects<span class="fragment sc" data-fragment-index="2">fit score 1.00</span></div>
+<div class="rl mono" style="left:14px;right:14px;top:54px;height:58px;"><b>feature_id</b> <i class="ty s" style="margin-left:6px;">String</i><small>known names: id, gene, symbol&hellip;</small></div>
+<div class="rl mono" style="left:14px;right:14px;top:116px;height:58px;"><b>effect_size</b> <i class="ty f" style="margin-left:6px;">Float</i><small>known names: lfc, log2fc, fc&hellip;</small></div>
+<div class="rl mono" style="left:14px;right:14px;top:178px;height:58px;"><b>significance</b> <i class="ty f" style="margin-left:6px;">Float</i><small>known names: q_val, padj, fdr&hellip;</small></div>
+<div style="position:absolute;left:16px;right:14px;top:250px;font-size:13.5px;color:#868e96;">Each kind declares the types and names it needs.</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<svg class="ar" viewBox="0 0 948 322"><path class="hd2" d="M688 156 H706 M698 147 L707 156 L698 165"/></svg>
+<div class="cd" style="left:712px;width:236px;--bc:var(--adv);"><span class="n">3</span>
+<div class="hd">Plot (out)</div>
+<svg class="out" viewBox="0 0 168 118"><line class="th" x1="56" y1="4" x2="56" y2="104"/><line class="th" x1="112" y1="4" x2="112" y2="104"/><line class="th" x1="2" y1="92" x2="166" y2="92"/><g class="ns"><circle cx="76" cy="96" r="3"/><circle cx="84" cy="98" r="3"/><circle cx="92" cy="95" r="3"/></g><g class="dn"><circle cx="26" cy="66" r="3.5"/><circle cx="20" cy="40" r="3.5"/><circle cx="40" cy="76" r="3.5"/><circle cx="12" cy="20" r="3.5"/></g><g class="up"><circle cx="126" cy="70" r="3.5"/><circle cx="140" cy="44" r="3.5"/><circle cx="154" cy="24" r="3.5"/><circle cx="132" cy="84" r="3.5"/></g></svg>
+<div class="oy mono" style="top:172px;"><span class="ax">x</span>lfc<i class="ty f">Float64</i></div>
+<div class="oy mono" style="top:204px;"><span class="ax">y</span>q_val<i class="ty f">Float64</i></div>
+<div class="oy mono" style="top:236px;"><span class="ax">label</span>id<i class="ty s">String</i></div>
+</div>
+</div>
+</div>
+```
+
+[A kind declares the types and names it needs for each role. Fit score = how well your table covers them, the best column per role, averaged: 1 if type and name fit, 0.5 if only the type fits, 0 if the type is wrong.]{.t-cap style="margin-top:2px;"}
+
+::: notes
+[0:45] Think of an advanced viz as a function: a schema in, a plot out. Each kind declares the columns it needs, with a type and the names it knows. The volcano plot needs three roles: a feature, text, with names such as id or gene; an effect size, a number named lfc, log2fc or fc; and a significance, a number named q_val, padj or fdr. Depictio compares the schema of your table with these roles: the type of each column, and its name. Here id, lfc and q_val each fit a role, so the volcano plot scores 1. A column with the right type but an unknown name gives 0.5, a wrong type gives 0, and the score is the average over the roles. From 0.8 a kind is recommended; the others stay pickable. The columns found are filled in for you, and the output is the plot, with its own controls.
+:::
+
+## Beyond the figure: [advanced viz]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+
+::: {.cols widths="1fr 1fr"}
+![](assets/shots/advviz_kinds.webp){.frame}
+
+![](assets/shots/advviz_volcano.webp){.frame}
+:::
+
+[Left: Depictio ranks the kinds by how well they fit the data collection. Right: columns bound to roles, and the Controls on the dashboard.]{.t-cap}
+
+::: notes
+[1:00] A figure is yours to draw: type, columns, colour. An advanced visualisation is a ready-made analysis plot for a type of result: a volcano, a clustering heatmap, a Manhattan plot, a taxonomy bar. The builder is the same three steps, but the design step is different. On the left, you pick the data collection, here the differential abundance table, and Depictio ranks the kinds by how well they fit it: the volcano plot is one of the named matches, with the differential abundance bars. Then, instead of choosing x and y, you bind columns to roles: the feature, the effect size and the significance, already filled here from the column names. On the right, the result on the dashboard: the taxa that go up, down or do not change, and a Controls panel with the thresholds, which you move and the counts follow. You have already read some of these yesterday's way, in the Ordination and Differential Abundance tabs. In a moment you build one yourself.
 :::
 
 ## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
@@ -169,7 +262,7 @@ fig = px.pie(df_modified, names="Phylum",
 
 ::: s2
 
-[2]{.no}[[]{.i .i-mdi-puzzle-outline}]{.si}[[Add a figure]{.a}[Edit mode, UI or Code]{.w}]{.tx}
+[2]{.no}[[]{.i .i-mdi-puzzle-outline}]{.si}[[Add a figure, then an advanced viz]{.a}[a scatter, then a volcano plot]{.w}]{.tx}
 
 :::
 
@@ -193,16 +286,16 @@ fig = px.pie(df_modified, names="Phylum",
 
 ::: {.cols .hands .ho34 widths="1.1fr 1.2fr"}
 ::: {.stack .steps}
-::: {.card .hstep num="1" icon="mdi-content-copy" title="Make your copy"}
-**Dashboards** › **⋮** › **Duplicate**, then rename it.
+::: {.card .hstep num="1" icon="mdi-content-copy" title="Copy, then Edit"}
+**Dashboards** › **⋮** › **Duplicate**, rename it, open it › **Edit** › tab **Alpha Diversity**.
 :::
 
-::: {.card .hstep num="2" icon="mdi-pencil" title="Edit mode"}
-Open it › **Edit** › tab **Alpha Diversity**.
+::: {.card .hstep num="2" icon="mdi-graph-box" color="figure" title="Add a figure"}
+**+** › Figure › `alpha_diversity_multi_canonical`: X observed_features, Y shannon, Color habitat, Hover sample_id.
 :::
 
-::: {.card .hstep num="3" icon="mdi-graph-box" color="figure" title="Add a figure"}
-**+** › Component › New component › Figure › `alpha_diversity_multi_canonical`: X observed_features, Y shannon, Color by habitat, Hover title sample_id, Marginal X box.
+::: {.card .hstep num="3" icon="mdi-chart-scatter-plot-hexbin" color="advviz" title="Add an advanced viz"}
+Tab **Differential Abundance** › **+** › **Advanced viz** › `ancombc_results` › **Volcano plot**.
 :::
 
 ::: {.card .hstep num="4" icon="mdi-check-circle" title="Save"}
@@ -226,34 +319,34 @@ Open it › **Edit** › tab **Alpha Diversity**.
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/edit-your-copy/#make-your-copy]
 
+[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
+
 [SCREEN → app for step 1 only: Duplicate, rename, Edit; then back to this slide.]
 
-[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Then save. Sediment is highest on both, Groundwater lowest. Time left: the Bonus adds axis labels, your own colours and dot size. If you finish early, the lesson has bonus steps: a table, a MultiQC plot, a card, a filter.
+[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Marginal X box, one small box per habitat above the plot, is for those with time left. Sediment is highest on both, Groundwater lowest. Then the second component, an advanced visualisation: open the Differential Abundance tab, plus, Component, New component, Advanced viz, the data collection ancombc_results. Pick Volcano plot, the roles are already filled, Create component. Move the thresholds in the Controls panel: 54 taxa up, 43 down, 80 unchanged with the defaults. Then save. Time left: the Bonus adds axis labels, your own colours and dot size, a table, a MultiQC plot, a card.
 :::
 
 ## Hands-on 2: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
 ::: {.workspace doc="tutorials/workshop/edit-your-copy/#make-your-copy"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [0:45] [LIVE DEMO] Hands-on 2: the steps on the left, Dashboards on the right. I duplicate the ampliseq dashboard, rename my copy, and open Edit, then you do the same with yours.
 :::
 
-## Questions [before the break]{.acc}
+## Questions {.no-head}
 
-::: {.cols n=2}
-::: {.card .big icon="mdi-message-question-outline" title="In the chat"}
-Francesco brings up the questions that concern **everyone**.
-:::
-
-::: {.card .big icon="mdi-eye-outline" title="Done so far"}
-You read a dashboard, then made **your own copy**. After the break: a dashboard **from an nf-core run**.
-:::
+::: {.ask .center}
+Questions?
 :::
 
 ::: notes
-[2:30] Francesco, which questions should we take?
+[2:30] Francesco brings up the questions from the chat that concern everyone. You read a dashboard, then made your own copy; after the break, a dashboard from an nf-core run.
 :::
 
 ## Break {.no-head}

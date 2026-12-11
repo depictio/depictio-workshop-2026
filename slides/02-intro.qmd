@@ -212,6 +212,103 @@ $ nextflow run ==nf-core/ampliseq==
 [2:00] Left to right, one column per stage. You bring the data: the reads, a samplesheet, the metadata of your samples. The pipeline, here nf-core/ampliseq, turns them into a results folder. Because it is an nf-core pipeline, the same version always writes the same files at the same paths: the MultiQC data as a parquet file, tables, some JSON. That is what makes the next step possible. A Depictio template is written once per pipeline version: it already knows those files and how they link together. So the same template turns any run of that pipeline into the same dashboard, with every output filterable and MultiQC inside it. On the right: three of them, ampliseq, viralrecon and scrnaseq.
 :::
 
+## Four words: [project, data collections, links, dashboard]{.acc} {.port .acc-why pill="How it works" pill-icon="mdi-cog-outline"}
+
+::: dm2
+
+::: prj
+
+[[1]{.no}[]{.i .i-mdi-jira}[Project]{.t}[one study: its runs or uploaded files, its tables, its links and its dashboards]{.s}]{.ph}
+
+::: meta
+
+[[]{.i .i-mdi-table}metadata]{.mh}
+
+[[sample]{}[condition]{}]{.mr .hd}
+
+[[S01]{}[control]{}]{.mr}
+
+[[S02]{}[treated]{}]{.mr}
+
+[[S03]{}[treated]{}]{.mr}
+
+[one row per sample]{.cap}
+
+:::
+
+::: {.lk .fragment fragment-index=2}
+
+[[3]{.no}Links]{.lh}
+
+[[]{.i .i-mdi-link-variant}]{.lki}
+
+[match the sample IDs, whatever the column is called]{.cap}
+
+:::
+
+::: {.dcs .fragment fragment-index=1}
+
+[[2]{.no}Data collections]{.dh}
+
+[[]{.i .i-mdi-table}[counts]{.n}[table]{.ty}]{.dc}
+
+[![](assets/brand/multiqc_light.svg)[multiqc_data]{.n}[MultiQC report]{.ty}]{.dc}
+
+[[]{.i .i-mdi-image-outline}[microscopy]{.n}[images]{.ty}]{.dc}
+
+[[]{.i .i-mdi-file-tree-outline}[tree]{.n}[phylogeny]{.ty}]{.dc}
+
+[[]{.i .i-mdi-dna}[variants]{.n}[genomic tracks]{.ty}]{.dc}
+
+[[]{.i .i-mdi-map-marker-radius-outline}[sites]{.n}[GeoJSON]{.ty}]{.dc}
+
+:::
+
+::: {.ar .fragment fragment-index=3}
+
+[]{.i .i-mdi-arrow-right}
+
+[read by]{.cap}
+
+:::
+
+::: {.dsh .fragment fragment-index=3}
+
+[[4]{.no}[]{.i .i-mdi-view-dashboard}Dashboards]{.ph}
+
+[[Overview]{}[QC]{.on}[…]{}]{.tabs}
+
+::: mini
+
+[[Samples]{.k}[3]{.n}]{.cd}
+
+::: cbars
+
+[]{style="--h:55%"}[]{style="--h:90%"}[]{style="--h:38%"}[]{style="--h:70%"}
+
+:::
+
+:::
+
+[tabs of components, each reading one data collection]{.cap}
+
+:::
+
+:::
+
+:::
+
+::: {.c4legend .fragment fragment-index=3}
+[[1]{.no style="--nc:#12b886;"}[Project]{.k}[one study, all below]{.s}]{.it}
+[[2]{.no style="--nc:#12b886;"}[Data collection]{.k}[one kind of output]{.s}]{.it}
+[[3]{.no style="--nc:#868e96;"}[Link]{.k}[matching sample IDs]{.s}]{.it}
+[[4]{.no style="--nc:#fd7e14;"}[Dashboard]{.k}[tabs of components]{.s}]{.it}
+:::
+
+::: notes
+[1:30] [CLICKS: collections and links, the dashboard] Four words you will hear all day, here on today's run: the same four as in the training material, Get started. One, the project: today one ampliseq run; a project can also gather several runs, or files you upload. Two, data collections: one per kind of output, read from one file or several. Most of today's are tables, the metadata sheet, the diversity, the taxonomy; the MultiQC data is its own type. Three, links: the metadata sheet is linked to the other collections. A link says which identifiers match, here the sample IDs, whatever the column is called, and for MultiQC the sample names inside the report. So a filter on the metadata narrows every collection. Four, the dashboard: seven tabs of components, each reading one data collection, and the filters drive them all.
+:::
+
 ## Component [types]{.acc} {.port pill="10 component types" pill-icon="mdi-puzzle-outline"}
 
 ::: {.blocks .app}
@@ -230,7 +327,7 @@ $ nextflow run ==nf-core/ampliseq==
 
 [Card]{.nm}
 
-[Statistical summary cards]{.ds}
+[KPI cards: a summary value, such as a count or a median]{.ds}
 
 [Today]{.tg}
 :::
@@ -301,12 +398,14 @@ $ nextflow run ==nf-core/ampliseq==
 [Today]{.tg}
 :::
 
-::: {.bk .c-advviz}
+::: {.bk .c-advviz .today}
 [[]{.i .i-mdi-chart-scatter-plot-hexbin}]{.tile}
 
 [Advanced viz]{.nm}
 
 [Composite analysis viz: volcano, clustering, Manhattan, taxonomy bar]{.ds}
+
+[Today]{.tg}
 :::
 
 ::: {.bk .c-soon}
@@ -314,20 +413,17 @@ $ nextflow run ==nf-core/ampliseq==
 
 [Bioimage]{.nm}
 
-[OME-TIFF, OME-Zarr and SpatialData images, in a viewer]{.ds}
+[OME-Zarr images, in a viewer]{.ds}
 
 [Next]{.tg .soon}
 :::
 
-::: {.bk .leg}
-[Every component reads **one data collection**, and follows the filters.]{.ds}
+:::
 
-[The chooser of the app, in its order and colours.]{.ds style="font-size:12px;color:var(--gray-5);"}
-:::
-:::
+[Every component reads **one data collection** and follows the filters. The chooser of the app, in its order and colours.]{.t-cap}
 
 ::: notes
-[2:00] These are the building blocks, as the app shows them when you add a component: ten types, same order, same colours. Seven are marked "Today": in the exercise you add a figure, a table and a MultiQC plot first, then a card, a filter, a map of the sampling sites and a text if you have time. Cards show a summary value. Interactive components are the filters. Images come as a grid, a map places the samples, the genome browser is JBrowse 2, text adds notes and headings, and advanced visualisations cover composite plots such as volcano, clustering, Manhattan or taxonomy bars. The dashed one is next: a bioimage viewer for OME-TIFF, OME-Zarr and SpatialData, in review. Each component reads one data collection, and follows the filters.
+[2:00] These are the building blocks, as the app shows them when you add a component: ten types, same order, same colours. Eight are marked "Today": in the exercise you add a figure and an advanced visualisation, a volcano plot; with time left, a table, a MultiQC plot, a card, a filter, a map of the sampling sites and a text. Cards show a KPI, a summary value. Interactive components are the filters. Images come as a grid, a map places the samples, the genome browser is JBrowse 2, text adds notes and headings, and advanced visualisations are ready-made analysis plots, such as volcano, clustering, Manhattan or taxonomy bars: you build a volcano yourself in the second exercise. The dashed one is next: a bioimage viewer for OME-Zarr images, in review. Each component reads one data collection, and follows the filters.
 :::
 
 ## Today, [three roles]{.acc} {.port .acc-why pill="Three episodes" pill-icon="mdi-account-multiple-outline"}
@@ -386,95 +482,4 @@ $ nextflow run ==nf-core/ampliseq==
 
 ::: notes
 [0:45] [CLICKS: designer, creator] Three roles today, and each adds to the one before: a designer also reads, a creator also reads and designs. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters and groups stay with them, and the dashboard stays read only. Episode 1. The designer is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
-:::
-
-## Today's dataset: [an nf-core test run]{.acc} {mark="assets/brand/nf-core_icon.svg"}
-
-::: ds3
-
-::: tcard
-
-![](assets/brand/nf-core-ampliseq_logo.png){.lg}
-
-[Test dataset]{.tg}
-
-[The full-size test that nf-core runs on AWS for every ampliseq release; here **2.18.0**.]{.ds}
-
-[[]{.i .i-mdi-dna}16S amplicon sequencing, public reads]{.fx}
-[[]{.i .i-mdi-test-tube}12 samples, 4 habitats, 3 each]{.fx}
-[[]{.i .i-mdi-folder-play-outline}One run: the results folder Depictio reads]{.fx}
-
-[[nf-core/test-datasets, ampliseq branch](https://github.com/nf-core/test-datasets/tree/ampliseq) · pipeline: Straub *et al.*, *Front. Microbiol.* 2020]{.cite}
-
-:::
-
-::: {.dsr}
-
-::: {.habs .h22}
-
-::: {.hab2 style="--c:#4C9BE8;"}
-
-[[]{.i .i-mdi-water-outline}]{.hi} [Groundwater]{.nm}
-
-[[]{.i .i-mdi-test-tube}SRR10070132]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070133]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070141]{.sm}
-
-
-:::
-
-::: {.hab2 style="--c:#2BA3B5;"}
-
-[[]{.i .i-mdi-waves}]{.hi} [Riverwater]{.nm}
-
-[[]{.i .i-mdi-test-tube}SRR10070130]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070131]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070134]{.sm}
-
-
-:::
-
-::: {.hab2 style="--c:#A9784A;"}
-
-[[]{.i .i-mdi-layers-outline}]{.hi} [Sediment]{.nm}
-
-[[]{.i .i-mdi-test-tube}SRR10070149]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070150]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10070151]{.sm}
-
-
-:::
-
-::: {.hab2 style="--c:#5DA83A;"}
-
-[[]{.i .i-mdi-sprout-outline}]{.hi} [Soil]{.nm}
-
-[[]{.i .i-mdi-test-tube}SRR10102392]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10102393]{.sm}
-[[]{.i .i-mdi-test-tube}SRR10102394]{.sm}
-
-
-:::
-
-:::
-
-::: {.demo-note}
-[]{.i .i-mdi-information-outline}[Sampling date, location and physico-chemical columns were **added for this demo**: they are not measurements.]{}
-:::
-
-:::
-
-:::
-
-::: notes
-[1:00] Our example for the whole morning is nf-core/ampliseq, which analyses amplicon sequencing data such as 16S. It is a test dataset: the full-size run nf-core itself launches on AWS to test each release, here version 2.18.0, on public data. Twelve samples from four habitats, three each: groundwater, river water, sediment and soil. On the right, the dashboard Depictio builds from it, the one you open in a moment. One warning: the sampling date, the location and the physico-chemical columns were added for this demo; they are not measurements.
-:::
-
-## A template dashboard, [live]{.acc} {.wide pill="Live · showcases" pill-icon="mdi-monitor-dashboard"}
-
-::: {.apppage src="https://showcases.depictio.embl.org/dashboard/646b0f3c1e4a2d7f8e5b8ca2" title="showcases.depictio.embl.org › nf-core/ampliseq"}
-:::
-
-::: notes
-[1:30] [LIVE DEMO in the slide] The ampliseq template on the public showcases server, live in the slide: no sign-in, it is public. The Overview tab answers the first questions about the run: how many samples, how diverse, what differs. I pick a habitat in the filters, and every component follows. I open the Guide for a second: every template dashboard explains itself. Full screen shows it alone; Back to the slide returns here. This is the dashboard you will read in episode 1, on another run.
 :::

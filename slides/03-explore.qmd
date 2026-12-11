@@ -178,6 +178,97 @@
 [2:15] The bottom bar has two modes, each with its own colour in the app: Analysis in purple, Metadata in green. Analysis first. A selection normally disappears as soon as you draw the next one. In this clip I open Analysis from the bottom toolbar, box-select soil and sediment, name the group Solid and save it, then do the same for Water. The panel then lets you colour figures by a column or by your groups, and Compare groups in cards splits each card into your groups, as you see on the Alpha Diversity tab. Note that the two are alternatives: colouring by a column suspends the comparison in the cards. Groups are stored in your browser, so they are yours alone: they change nothing for anybody else.
 :::
 
+## A template dashboard, [live]{.acc} {.wide pill="Live · showcases" pill-icon="mdi-monitor-dashboard"}
+
+::: {.apppage src="https://showcases.depictio.embl.org/dashboard/646b0f3c1e4a2d7f8e5b8ca2" title="showcases.depictio.embl.org › nf-core/ampliseq"}
+:::
+
+::: notes
+[1:30] [LIVE DEMO in the slide] The ampliseq template on the public showcases server, live in the slide: no sign-in, it is public. The Overview tab answers the first questions about the run: how many samples, how diverse, what differs. I pick a habitat in the filters, and every component follows. I open the Guide for a second: every template dashboard explains itself. Full screen shows it alone; Back to the slide returns here. Now the whole dashboard, live: this is what you just saw taken apart, and what you read in the hands-on, on another run.
+:::
+
+## Today's dataset: [an nf-core test run]{.acc} {mark="assets/brand/nf-core_icon.svg"}
+
+::: ds3
+
+::: tcard
+
+![](assets/brand/nf-core-ampliseq_logo.png){.lg}
+
+[Test dataset]{.tg}
+
+[The full-size test that nf-core runs on AWS for every ampliseq release; here **2.18.0**.]{.ds}
+
+[[]{.i .i-mdi-dna}16S amplicon sequencing, public reads]{.fx}
+[[]{.i .i-mdi-test-tube}12 samples, 4 habitats, 3 each]{.fx}
+[[]{.i .i-mdi-folder-play-outline}One run: the results folder Depictio reads]{.fx}
+
+[[nf-core/test-datasets, ampliseq branch](https://github.com/nf-core/test-datasets/tree/ampliseq) · pipeline: Straub *et al.*, *Front. Microbiol.* 2020]{.cite}
+
+:::
+
+::: {.dsr}
+
+::: {.habs .h22}
+
+::: {.hab2 style="--c:#4C9BE8;"}
+
+[[]{.i .i-mdi-water-outline}]{.hi} [Groundwater]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070132]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070133]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070141]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#2BA3B5;"}
+
+[[]{.i .i-mdi-waves}]{.hi} [Riverwater]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070130]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070131]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070134]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#A9784A;"}
+
+[[]{.i .i-mdi-layers-outline}]{.hi} [Sediment]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10070149]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070150]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10070151]{.sm}
+
+
+:::
+
+::: {.hab2 style="--c:#5DA83A;"}
+
+[[]{.i .i-mdi-sprout-outline}]{.hi} [Soil]{.nm}
+
+[[]{.i .i-mdi-test-tube}SRR10102392]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10102393]{.sm}
+[[]{.i .i-mdi-test-tube}SRR10102394]{.sm}
+
+
+:::
+
+:::
+
+::: {.demo-note}
+[]{.i .i-mdi-information-outline}[Sampling date, location and physico-chemical columns were **added for this demo**: they are not measurements.]{}
+:::
+
+:::
+
+:::
+
+::: notes
+[1:00] Our example for the whole morning is nf-core/ampliseq, which analyses amplicon sequencing data such as 16S. It is a test dataset: the full-size run nf-core itself launches on AWS to test each release, here version 2.18.0, on public data. Twelve samples from four habitats, three each: groundwater, river water, sediment and soil. On the right, the dashboard Depictio builds from it, the one you open in a moment. One warning: the sampling date, the location and the physico-chemical columns were added for this demo; they are not measurements.
+:::
+
 ## [Hands-on 1:]{.acc} as a reader {.port pill="Hands-on · 10 min" pill-icon="mdi-eye-outline"}
 
 ::: role3
@@ -226,19 +317,19 @@
 
 ::: s2
 
-[2]{.no}[![](assets/brand/multiqc.svg)]{.si .lg}[[Check the run]{.a}[MultiQC: reads per sample]{.w}]{.tx}
+[2]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter]{.a}[by habitat]{.w}]{.tx}
 
 :::
 
 ::: s2
 
-[3]{.no}[[]{.i .i-mdi-filter-variant}]{.si}[[Filter the samples]{.a}[habitat, then temperature]{.w}]{.tx}
+[3]{.no}[[]{.i .i-mdi-help-circle-outline}]{.si}[[Ask the values]{.a}[samples, phyla]{.w}]{.tx}
 
 :::
 
 ::: s2
 
-[4]{.no}[[]{.i .i-mdi-tag-multiple}]{.si}[[Optional: your own groups]{.a}[Analysis mode, if time allows]{.w}]{.tx}
+[4]{.no}[[]{.i .i-mdi-tag-multiple}]{.si}[[Groups]{.a}[optional]{.w}]{.tx}
 
 :::
 
@@ -247,10 +338,10 @@
 :::
 
 ::: notes
-[0:30] Episode 1, you are the reader: anyone the dashboard is shared with. A facility ran nf-core/ampliseq on twelve samples from four habitats, and you simply want to know what is in them. We open the Guide together; then on your own, you check the reads per sample in MultiQC and filter by habitat. If you have time left, draw two groups of your own in Analysis mode and compare them. Ten minutes.
+[0:30] Episode 1, you are the reader: anyone the dashboard is shared with. A facility ran nf-core/ampliseq on twelve samples from four habitats, and you simply want to know what is in them. We open the Guide together; then on your own, you filter by habitat, read the values that follow, and check the reads per sample in MultiQC. If you have time left, draw two groups of your own in Analysis mode and compare them. Ten minutes.
 :::
 
-## [Hands-on 1:]{.acc} check, filter, compare {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+## [Hands-on 1:]{.acc} filter, ask, compare {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
 
 [[]{.i .i-mdi-monitor-share}Step 1 together, live; then your turn]{.live}
 
@@ -260,12 +351,12 @@
 Sidebar › **Guide**, then **Show me**.
 :::
 
-::: {.card .hstep num="2" logo="assets/brand/multiqc.svg" title="Check quality"}
-**Ctrl+K**, **Filtered Reads**: which sample loses the most pairs?
+::: {.card .hstep num="2" icon="mdi-filter-variant" title="Filter"}
+**Filters** › **Habitat** = Soil, then **Temperature** ≤ 6 °C.
 :::
 
-::: {.card .hstep num="3" icon="mdi-filter-variant" title="Filter"}
-**Habitat** = Soil: **Samples** 12 → 3, **Phyla** 57 → 26. Then **Temperature** ≤ 6 °C.
+::: {.card .hstep num="3" icon="mdi-help-circle-outline" title="Ask the values"}
+How many **Samples**, **Phyla**? **Ctrl+K**, **Filtered Reads**: which sample loses the most pairs?
 :::
 
 ::: {.card .hstep num="4" icon="mdi-tag-multiple" title="Optional: your groups"}
@@ -289,16 +380,22 @@ Sidebar › **Guide**, then **Show me**.
 ::: notes
 [PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/view/#guide]
 
+[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]
+
 [SCREEN → app for step 1 only, everyone follows: sidebar, Guide, the Filter the data example, Show me the filter, Back to Overview. Then back to this slide while they work.]
 
-[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Quality first: press Control K, or Command K on a Mac, and type General Stats: in the column Seqs, one sample has half the reads of the others, SRR10070132, at 0.05 million against 0.08 to 0.13; its reads are also the shortest after trimming. Then, on the Overview tab, set Habitat to Soil: the Samples card goes from 12 to 3 and the Phyla card from 57 to 26; move to another tab, the filter comes with you. Clear it, then drag the Temperature in the Environment section to 6 degrees at most: five samples are left, two river and three soil. If you have time left, open Analysis in the bottom bar, box-select the six water samples on the PCoA, name the group Water and Save group; then the six others, named Solid. Turn on Compare groups in cards and open Alpha Diversity: which group is more diverse, and by how much? Solid, about nine against six for the Shannon median. The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
+[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Step 2, filter: open Filters and set Habitat to Soil; move to another tab, the filter comes with you. Step 3, ask the values. On the Overview tab, in Key figures: how many Samples, how many Phyla? 12 samples become 3, and the Phyla card goes from 57 to 26. Clear it, then drag the Temperature in the Environment section to 6 degrees at most: five samples are left, two river and three soil. Then the quality of the run: clear the filters, press Control K, or Command K on a Mac, and type Filtered Reads: one sample loses a fifth of its read pairs, SRR10070132, against 2 to 7 percent for the others; in General Stats it also has half the reads of the others, 0.05 million against 0.08 to 0.13. If you have time left, open Analysis in the bottom bar, box-select the six water samples on the PCoA, name the group Water and Save group; then the six others, named Solid. Turn on Compare groups in cards and open Alpha Diversity: which group is more diverse, and by how much? Solid, about nine against six for the Shannon median. The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.
 :::
 
 ## Hands-on 1: [lesson and dashboard]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}
+
+[[]{.i .i-mdi-book-open-variant}Now: follow the lesson]{.live}
 
 ::: {.workspace doc="tutorials/workshop/view/#guide"}
 :::
 
 ::: notes
+[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]
+
 [0:45] [LIVE DEMO] Hands-on 1 as you will have it: the steps on the left, the dashboard on the right, on its MultiQC tab. I do challenge 1.1 once on the right, then you work on your own.
 :::

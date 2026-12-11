@@ -355,23 +355,28 @@ Everything runs **in your browser**. There is nothing to install.
 ::: wq
 [[2]{.n}Where you work]{.qh}
 
-::: wopts
-[[A]{.let}[]{.i .i-mdi-map-marker-outline}EMBL Heidelberg]{.wo}
+::: wopen
 
-[[B]{.let}[]{.i .i-mdi-map-marker-outline}Another EMBL site]{.wo}
+[[]{.i .i-mdi-form-textbox}Your institute, city or country]{.wfree}
 
-[[C]{.let}[]{.i .i-ph-globe-bold}Outside EMBL]{.wo}
+::: wcloud
+[institute]{.g1}[city]{.g2}[country]{.g3}[lab]{.g4}[campus]{.g5}
 :::
+
+[Open answers: the room appears as a word cloud]{.wnote}
+
+:::
+
 :::
 
 :::
 
 ::: pollbar
-[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**: the code is in the Zoom chat.]{.q}
+[]{.i .i-mdi-message-question-outline}[Answer on **menti.com**: [the code is in the Zoom chat]{.mcode}.]{.q}
 :::
 
 ::: notes
-[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 2 questions, both multiple choice, one answer: 1 Your role, A to E; 2 Where you work, A to C. In Mentimeter, Settings: Audience pace, so people answer both without waiting for you.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Two questions: your role, and where you work. Thirty seconds. The results come on the next slide.
+[0:40] [MENTIMETER "Who are you?": paste the menti.com link and code in the Zoom chat, then share the Mentimeter tab. 2 questions: 1 Your role, multiple choice, one answer, A to E; 2 Where you work, OPEN-ENDED (free text, no sites to pick from). In Mentimeter, Settings: Audience pace, so people answer both without waiting for you.] Now you: a short poll. Open the link in the chat, or go to menti.com and type the code. Two questions: your role, and where you work, which you type in your own words. Thirty seconds. The results come on the next slide.
 :::
 
 ## Poll 1: [who is in the room]{.acc} {.port .acc-why pill="Poll 1 · live results" pill-icon="mdi-chart-box-outline"}
@@ -385,7 +390,7 @@ Everything runs **in your browser**. There is nothing to install.
 :::
 
 ::: notes
-[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common roles and sites]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
+[0:20] [Results of poll 1, live from Mentimeter. To set up: Mentimeter, Share, Results, Embed live results; copy the address inside src="…" of the iframe code and paste it into src="" of this slide's menti block, then render. Close voting in Mentimeter once the results are read.] Here is the room: [read the most common roles, and the places typed]. Keep your answer in mind: in a few minutes I'll show three roles, and you will see where you fit.
 :::
 
 ## Which nf-core pipelines have you [run at least once?]{.acc} {.port .acc-why pill="Poll 2 · Mentimeter" pill-icon="mdi-message-question-outline"}

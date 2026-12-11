@@ -198,18 +198,21 @@
     ov = document.createElement('div');
     ov.className = 'wso';
     ov.innerHTML =
+      '<div class="wso-bar">' +
+        '<span class="wso-nav"><button type="button" data-w="prev" title="Previous slide">' + icon('mdi-chevron-left') + '</button>' +
+        '<button type="button" data-w="next" title="Next slide">' + icon('mdi-chevron-right') + '</button></span>' +
+        '<span class="wso-seg" role="group" aria-label="Layout">' +
+          '<button type="button" data-w="mode" data-v="1" title="Training material only (key 1)">' + icon('mdi-book-open-page-variant-outline') + '<span>Docs</span></button>' +
+          '<button type="button" data-w="mode" data-v="0.5" title="Half and half (key 2)">' + icon('mdi-view-split-vertical') + '<span>Half</span></button>' +
+          '<button type="button" data-w="mode" data-v="0" title="Depictio only (key 3)">' + icon('mdi-monitor-dashboard') + '<span>Depictio</span></button>' +
+        '</span><span class="wso-sp"></span>' +
+        '<button type="button" data-w="follow" title="Both sides follow the slides">' + icon('mdi-link-variant') + '<span>Follow</span></button>' +
+        '<button type="button" data-w="full"></button>' +
+      '</div>' +
       '<div class="wso-panes">' +
-        pane('docs', 'Docs', 'mdi-book-open-page-variant-outline',
-          '<button type="button" data-w="prev" title="Previous slide">' + icon('mdi-chevron-left') + '</button>' +
-          '<button type="button" data-w="next" title="Next slide">' + icon('mdi-chevron-right') + '</button>') +
-        '<div class="wso-div" title="Drag to resize, or use the arrows">' +
-          '<button type="button" data-w="wider" data-k="app" title="Move the divider left: more room for Depictio">' + icon('mdi-chevron-left') + '</button>' +
-          '<button type="button" data-w="half" class="wso-ratio" title="Back to half and half"></button>' +
-          '<button type="button" data-w="wider" data-k="docs" title="Move the divider right: more room for the docs">' + icon('mdi-chevron-right') + '</button>' +
-        '</div>' +
-        pane('app', 'Depictio', 'mdi-monitor-dashboard', '',
-          '<button type="button" data-w="follow" title="Both sides follow the slides">' + icon('mdi-link-variant') + '<span>Follow</span></button>' +
-          '<button type="button" data-w="full"></button>') +
+        pane('docs', 'Docs', 'mdi-book-open-page-variant-outline') +
+        '<div class="wso-div" title="Drag to resize"><span class="wso-grip"></span></div>' +
+        pane('app', 'Depictio', 'mdi-monitor-dashboard') +
       '</div>';
     ['docs', 'app'].forEach(function (k) {
       var f = document.createElement('iframe');
@@ -279,10 +282,7 @@
       ov.querySelector('.wso-pane[data-k=' + k + ']').style.setProperty('--z', z);
       ov.querySelector('.wso-pane[data-k=' + k + '] .wso-pct').textContent = Math.round(z * 100) + '%';
     });
-    var pd = Math.round(st.split * 100);
-    ov.querySelector('.wso-ratio').innerHTML = '<span>' + pd + '</span><span>' + (100 - pd) + '</span>';
-    ov.querySelector('[data-w=wider][data-k=app]').disabled = st.split <= 0;
-    ov.querySelector('[data-w=wider][data-k=docs]').disabled = st.split >= 1;
+    ov.querySelectorAll('[data-w=mode]').forEach(function (b) { b.classList.toggle('on', Math.abs(st.split - +b.dataset.v) < 0.02); });
     ov.classList.toggle('wso-nodocs', st.split <= 0);
     ov.classList.toggle('wso-noapp', st.split >= 1);
     ov.classList.toggle('wso-asking', !frames.app.dataset.url);
@@ -320,7 +320,7 @@
     else if (w === 'next') Reveal.next();
     else if (w === 'follow') { st.follow = !st.follow; save(); follow(); }
     else if (w === 'full') setFull(!full);
-    else if (w === 'half') { st.split = 0.5; save(); paint(); }
+    else if (w === 'mode') { st.split = +b.dataset.v; save(); paint(); }
     else if (w === 'zoom') {
       var mode = full ? 'full' : 'slot', k = b.dataset.k, z = st.zoom[mode][k], d = +b.dataset.d;
       st.zoom[mode][k] = d === 0 ? (mode === 'full' ? 1 : (k === 'app' ? 0.75 : 0.9))
@@ -328,7 +328,6 @@
         : (ZOOMS.filter(function (x) { return x < z - 0.001; }).pop() || z);
       save(); paint();
     }
-    else if (w === 'wider') nudge(b.dataset.k === 'docs' ? 1 : -1);
   }
   function nudge(dir) {
     var s = st.split;
@@ -376,6 +375,13 @@
       if (!e.shiftKey || !root.classList.contains('wso-on') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       e.preventDefault(); e.stopImmediatePropagation(); nudge(e.key === 'ArrowRight' ? 1 : -1);
     }, true);
+    /* 1, 2, 3: docs only, half and half, Depictio only (while the deck has the keyboard) */
+    document.addEventListener('keydown', function (e) {
+      if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || !root.classList.contains('wso-on')) return;
+      var m = { '1': 1, '2': 0.5, '3': 0 }[e.key];
+      if (m === undefined || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+      e.preventDefault(); st.split = m; save(); paint();
+    });
     Reveal.on('slidechanged', function () { requestAnimationFrame(place); });
     Reveal.on('resize', function () { requestAnimationFrame(place); });
     Reveal.on('overviewshown', function () { root.classList.add('wso-overview'); place(); });
@@ -403,5 +409,18 @@
     playIn(Reveal.getCurrentSlide());
   }
   init();
+})();
+</script>
+
+<script>
+// A clip inside a fragment (.fragment video, e.g. the AI Construction scroll) starts from its first frame when the fragment appears.
+(function () {
+  function wait() {
+    if (!(window.Reveal && Reveal.on)) return setTimeout(wait, 100);
+    Reveal.on('fragmentshown', e => {
+      (e.fragments || []).forEach(f => f.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }));
+    });
+  }
+  wait();
 })();
 </script>
