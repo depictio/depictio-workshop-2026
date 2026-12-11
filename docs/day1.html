@@ -190,6 +190,7 @@
       margin-right: 0; 
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/rose.svg">
   <style>
   @font-face{font-family:"Inter";src:url("assets/fonts/InterVariable.woff2") format("woff2-variations");font-weight:100 650;font-style:normal;font-display:block}
   @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2-variations");font-weight:100 800;font-style:normal;font-display:block}
@@ -1492,13 +1493,13 @@ versions</span></span>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 10 min</span></p>
 <p><span class="yt-where">Training material › 1. Read a shared dashboard › Hands-on 1</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/tutorials/workshop/view</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/view</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Read</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">27</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/view/#guide]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/view/#guide]</p>
 <p>[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]</p>
 <p>[SCREEN → app for step 1 only, everyone follows: sidebar, Guide, the Filter the data example, Show me the filter, Back to Overview. Then back to this slide while they work.]</p>
 <p>[10:00] Step 1 together: open the Guide from the sidebar, as I do; pick a value in the filter example, then Show me the filter, and Back to Overview. Whenever you forget how something works, this is the first place to look. Now your turn, until about 10:37. Step 2, filter: open Filters and set Habitat to Soil; move to another tab, the filter comes with you. Step 3, ask the values. On the Overview tab, in Key figures: how many Samples, how many Phyla? 12 samples become 3, and the Phyla card goes from 57 to 26. Clear it, then drag the Temperature in the Environment section to 6 degrees at most: five samples are left, two river and three soil. Then the quality of the run: clear the filters, press Control K, or Command K on a Mac, and type Filtered Reads: one sample loses a fifth of its read pairs, SRR10070132, against 2 to 7 percent for the others; in General Stats it also has half the reads of the others, 0.05 million against 0.08 to 0.13. If you have time left, open Analysis in the bottom bar, box-select the six water samples on the PCoA, name the group Water and Save group; then the six others, named Solid. Turn on Compare groups in cards and open Alpha Diversity: which group is more diverse, and by how much? Solid, about nine against six for the Shannon median. The detailed steps, and bonus challenges for those who finish early, are in the lesson linked in the chat.</p>
@@ -1518,7 +1519,7 @@ versions</span></span>
 <h2>Hands-on 1: <span class="acc">lesson and dashboard</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 1: <span class="acc">lesson and dashboard</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/view/#guide"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/view/#guide"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -1862,59 +1863,45 @@ versions</span></span>
 <h2>Advanced viz: <span class="acc">which kind fits your table?</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-chart-scatter-plot-hexbin"></span>Edit mode</span><div class="head"><div class="t-h1">Advanced viz: <span class="acc">which kind fits your table?</span></div></div>
 <style>
-.avk { position: relative; width: 948px; height: 322px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; --dc: #12b886; --act: #228be6; }
+.avk { position: relative; width: 948px; height: 322px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; }
 .avk * { box-sizing: border-box; }
-.avk .kcd { position: absolute; top: 6px; height: 300px; background: #fff; border: 2px solid var(--bc); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
-.avk .kn { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-.avk .khd { height: 40px; padding: 0 14px 0 20px; display: flex; align-items: center; font-weight: 700; font-size: 17px; background: color-mix(in srgb, var(--bc) 12%, #fff); border-radius: 10px 10px 0 0; border-bottom: 1px solid color-mix(in srgb, var(--bc) 35%, #fff); }
+.avk .ktab { position: absolute; left: 0; top: 0; width: 948px; height: 40px; border: 2px solid #12b886; border-radius: 10px; background: #e6faf3; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; }
+.avk .ktab b { font-size: 15px; color: #0b8a66; margin-right: 6px; }
+.avk .kc { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 7px; border-radius: 7px; border: 1.5px solid; font-size: 12.5px; white-space: nowrap; }
+.avk .kc i { font-style: normal; font-size: 12px; font-weight: 600; opacity: .8; font-family: Inter, sans-serif; }
+.avk .kc.ok { background: #e6faf3; border-color: #12b886; color: #0b6e53; }
+.avk .kc.half { background: #fff4e0; border-color: #f59f00; border-style: dashed; color: #b25e00; }
+.avk .kc.shape { background: #edf2ff; border-color: #748ffc; border-style: dashed; color: #3b5bdb; }
+.avk .kc.dt { background: #fff; border-color: #ced4da; color: #495057; }
 .avk .kmono { font-family: "JetBrains Mono", Menlo, monospace; }
-.avk .ktn { position: absolute; left: 18px; top: 52px; font-size: 15px; font-weight: 600; color: #0b8a66; }
-.avk .kcol { position: absolute; left: 12px; width: 190px; height: 30px; border: 1.5px solid #96e0c8; background: #e6faf3; border-radius: 6px; padding: 0 8px; font-size: 15px; color: #0b8a66; display: flex; align-items: center; justify-content: space-between; }
-.avk .kcol.off { border-color: #dee2e6; background: #f8f9fa; color: #868e96; }
-.avk .kty { font-family: Inter, sans-serif; font-style: normal; font-weight: 600; font-size: 12.5px; border-radius: 5px; padding: 0 6px; line-height: 19px; }
-.avk .kty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
-.avk .kty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
-.avk .krow { position: absolute; left: 12px; right: 12px; height: 42px; border: 2px solid transparent; border-radius: 8px; }
-.avk .krow b { position: absolute; left: 8px; top: 10px; font-size: 16px; line-height: 20px; white-space: nowrap; }
-.avk .kbar { position: absolute; left: 244px; top: 11px; height: 20px; border-radius: 0 5px 5px 0; background: #adb5bd; }
+.avk .kh { position: absolute; top: 50px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #868e96; }
+.avk .kname { position: absolute; left: 8px; width: 122px; height: 46px; display: flex; align-items: center; font-size: 15px; font-weight: 700; line-height: 17px; }
+.avk .kchips { position: absolute; left: 134px; height: 46px; display: flex; align-items: center; gap: 6px; }
+.avk .kbar { position: absolute; left: 700px; height: 22px; border-radius: 0 5px 5px 0; background: #adb5bd; }
 .avk .kbar.on { background: var(--adv); }
-.avk .kval { position: absolute; top: 9px; font-size: 16px; font-weight: 700; }
-.avk .kval.g { color: #868e96; }
-.avk .krow.hl { border-color: var(--adv); background: rgba(214,51,108,.06); }
-.avk .kdl { position: absolute; left: 504px; top: 48px; height: 240px; border-left: 2px dashed var(--adv); }
-.avk .krec { z-index: 2; position: absolute; left: 412px; top: 46px; width: 180px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); background: #fff; }
-.avk svg.kar { position: absolute; top: 0; left: 0; width: 948px; height: 322px; pointer-events: none; }
-.avk .kar path { fill: none; stroke: #adb5bd; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.avk .kval { position: absolute; width: 56px; text-align: right; padding-right: 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: #fff; }
+.avk .kaxis { position: absolute; left: 700px; top: 64px; height: 236px; border-left: 2px solid #adb5bd; }
+.avk .kdl { position: absolute; left: 860px; top: 62px; height: 238px; border-left: 2px dashed var(--adv); }
+.avk .krec { position: absolute; left: 785px; top: 46px; width: 150px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); }
+.avk .kmore { position: absolute; left: 8px; top: 288px; font-size: 14px; color: #868e96; }
+.avk-l { width: 948px; margin: 12px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 16.5px; line-height: 1.4; }
+.avk-l .t { font-weight: 600; color: #1c1c2e; }
+.avk-l .r { display: flex; align-items: center; gap: 22px; margin-top: 8px; flex-wrap: wrap; }
+.avk-l .r > span { display: flex; align-items: center; gap: 8px; }
 </style>
-<div class="avk">
-<div class="kcd" style="left:0;width:236px;--bc:var(--dc);"><span class="kn">1</span>
-<div class="khd">Your table</div>
-<div class="ktn kmono">ancombc_results</div>
-<div class="kcol kmono" style="top:88px;">id<i class="kty s">String</i></div>
-<div class="kcol kmono" style="top:124px;">contrast<i class="kty s">String</i></div>
-<div class="kcol kmono" style="top:160px;">lfc<i class="kty f">Float64</i></div>
-<div class="kcol kmono" style="top:196px;">q_val<i class="kty f">Float64</i></div>
-<div class="kcol kmono off" style="top:232px;">…</div>
+<div class="avk"><div class="ktab"><b>Your table: ancombc_results</b><span class="kc dt kmono">id<i>String</i></span><span class="kc dt kmono">contrast<i>String</i></span><span class="kc dt kmono">lfc<i>Float64</i></span><span class="kc dt kmono">q_val<i>Float64</i></span><span class="kc dt kmono">…</span></div>
+<div class="kh" style="left:134px;">Columns each kind needs, filled by your table</div><div class="kh" style="left:700px;">Score</div>
+<div class="fragment" data-fragment-index="1"><div class="kname" style="top:76px;">Volcano plot</div><div class="kchips" style="top:76px;"><span class="kc ok kmono">✓ feature_id<i>String</i></span><span class="kc ok kmono">✓ effect_size<i>Float</i></span><span class="kc ok kmono">✓ significance<i>Float</i></span></div><div class="kname" style="top:128px;">Differential-abundance bars</div><div class="kchips" style="top:128px;"><span class="kc ok kmono">✓ feature_id<i>String</i></span><span class="kc ok kmono">✓ contrast<i>String</i></span><span class="kc ok kmono">✓ lfc<i>Float</i></span></div><div class="kname" style="top:180px;">Scatter (X/Y)</div><div class="kchips" style="top:180px;"><span class="kc shape kmono">≈ x<i>number</i></span><span class="kc shape kmono">≈ y<i>number</i></span><span class="kc shape kmono">≈ label<i>text</i></span></div><div class="kname" style="top:232px;">MA plot</div><div class="kchips" style="top:232px;"><span class="kc ok kmono">✓ feature_id<i>String</i></span><span class="kc ok kmono">✓ log2_fold_change<i>Float</i></span><span class="kc half kmono">~ avg_log_intensity<i>Float</i></span></div><div class="kmore">… 45 more kinds</div></div>
+<div class="fragment" data-fragment-index="2"><div class="kaxis"></div><div class="kdl"></div><div class="krec">Recommended ≥ 0.8</div><div class="kbar on" style="top:89px;width:200px;"></div><div class="kval" style="top:89px;left:844px;">1.00</div><div class="kbar on" style="top:141px;width:200px;"></div><div class="kval" style="top:141px;left:844px;">1.00</div><div class="kbar on" style="top:193px;width:160px;"></div><div class="kval" style="top:193px;left:804px;">0.80</div><div class="kbar " style="top:245px;width:150px;"></div><div class="kval" style="top:245px;left:794px;">0.75</div></div>
 </div>
-<svg class="kar" viewbox="0 0 948 322"><path d="M242 156 H260 M252 147 L261 156 L252 165"></path></svg>
-<div class="kcd" style="left:266px;width:682px;--bc:#868e96;"><span class="kn">2</span>
-<div class="khd">Score of each kind, 0 to 1</div>
-<div class="fragment" data-fragment-index="1">
-<div class="krec" style="left:412px;">Recommended ≥ 0.8</div><div class="kdl"></div>
-<div class="krow" style="top:66px;"><b>Volcano plot</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
-<div class="krow" style="top:110px;"><b>Differential-abundance bars</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
-<div class="krow" style="top:154px;"><b>Scatter (X/Y)</b><span class="kbar on" style="width:211px"></span><span class="kval" style="left:467px;">0.80</span></div>
-<div class="krow" style="top:198px;"><b>MA plot</b><span class="kbar" style="width:198px"></span><span class="kval g" style="left:454px;">0.75</span></div>
-<div class="krow" style="top:246px;height:34px;"><b style="font-weight:400;color:#868e96;top:6px;">… 45 more kinds, lower</b></div>
+<div class="avk-l">
+<div><span class="t">Score of a kind = its columns, filled by the best column of your table, averaged.</span> From 0.8 a kind is recommended; the others stay pickable.</div>
+<div class="r"><span><i class="kc ok kmono">✓</i>type and a known name: 1</span><span><i class="kc half kmono">~</i>only the type fits: 0.5</span><span><i class="kc shape kmono">≈</i>no named columns: scored on the shape of the table</span></div>
 </div>
-<div class="fragment" data-fragment-index="2"><div class="krow" style="top:66px;border-color:var(--adv);background:rgba(214,51,108,.06);"></div></div>
-</div>
-</div>
-<p><span class="t-cap" style="margin-top:2px;">Score: how well the columns of your table, their names and types, fit each kind. A kind scoring 0.8 or more is recommended; the others stay pickable.</span></p>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · Edit</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">36</span></span></div>
 </div>
 <aside class="notes">
-<p>[0:30] [CLICKS: scores, the volcano] You pick a data collection, and Depictio compares its columns, their names and their types, with every kind of advanced viz.&nbsp;Each kind gets a score from 0 to 1. [CLICK] Here the volcano plot and the differential-abundance bars score 1, the scatter 0.8. The MA plot only 0.75: it needs an average-intensity column this table does not have. From 0.8 a kind is recommended, the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.</p>
+<p>[0:40] [CLICKS: what each kind needs, the scores] You pick a data collection, and Depictio compares its columns, names and types, with every kind of advanced viz.&nbsp;Each kind needs a few columns: the volcano plot a feature, an effect size and a significance; the differential-abundance bars a feature, a contrast and a log fold change; the scatter just two numbers and a label; the MA plot an average intensity as well. A column fills a role with a score of 1 if its type and a known name fit, 0.5 if only the type fits; the score of the kind is the average. [CLICK] Here the volcano plot and the bars score 1, the scatter 0.8 on the shape of the table, and the MA plot only 0.75: no column is named like an average intensity. From 0.8 a kind is recommended; the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2102,13 +2089,13 @@ plot out</span></div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 10 min</span></p>
 <p><span class="yt-where">Training material › 2. Make your own copy and edit it › Hands-on 2</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/tutorials/workshop/edit-your-copy</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/edit-your-copy</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · Edit</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">39</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/edit-your-copy/#make-your-copy]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/edit-your-copy/#make-your-copy]</p>
 <p>[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]</p>
 <p>[SCREEN → app for step 1 only: Duplicate, rename, Edit; then back to this slide.]</p>
 <p>[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Marginal X box, one small box per habitat above the plot, is for those with time left. Sediment is highest on both, Groundwater lowest. Then the second component, an advanced visualisation: open the Differential Abundance tab, plus, Component, New component, Advanced viz, the data collection ancombc_results. Pick Volcano plot, the roles are already filled, Create component. Move the thresholds in the Controls panel: 54 taxa up, 43 down, 80 unchanged with the defaults. Then save. Time left: the Bonus adds axis labels, your own colours and dot size, a table, a MultiQC plot, a card.</p>
@@ -2128,7 +2115,7 @@ plot out</span></div></div>
 <h2>Hands-on 2: <span class="acc">lesson and dashboards</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 2: <span class="acc">lesson and dashboards</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/edit-your-copy/#make-your-copy"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/edit-your-copy/#make-your-copy"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -2216,12 +2203,12 @@ plot out</span></div></div>
 <span class="av"><span class="i i-mdi-database-import-outline"></span></span>
 <span class="nm">Creator</span>
 <span class="rl">Loads the data, shares the project, adds new runs</span>
-<span class="v">You have the results folder of an nf-core/ampliseq run.</span>
+<span class="v">You have the results folder of an <img data-src="assets/brand/nf-core_icon.svg" class="nfc-inline"> nf-core/ampliseq run.</span>
 </div>
 <div class="rcol want">
 <span class="k">You want to know</span>
 <span class="q">“Can it become a dashboard without me building one?”</span>
-<span class="ans fragment">Yes, if there is a template. For nf-core pipelines, templates are available.</span>
+<span class="ans fragment">Yes, if there is a template. For <img data-src="assets/brand/nf-core_icon.svg" class="nfc-inline"> nf-core pipelines, templates are available.</span>
 </div>
 <div class="rcol will">
 <span class="k">You will</span>
@@ -2542,13 +2529,13 @@ run</div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 10 min</span></p>
 <p><span class="yt-where">Training material › 3. Create a project from an nf-core run › Hands-on 3</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/tutorials/workshop/from-nf-core-run</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-nf-core-run</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Create</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">50</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-nf-core-run/#name-the-project]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-nf-core-run/#name-the-project]</p>
 <p>[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]</p>
 <p>[SCREEN → app for step 1 only: New project, a name, Add data, Read in place; then back to this slide.]</p>
 <p>[10:00] Ten minutes, until about 11:28. On the Projects page, click New project and give it your own name first, because Depictio refuses a name that already exists. Then Add data. Under Read in place, paste the run location from the instructions. Before Next, open More pipeline settings and paste the address of the richer sample table in Metadata file: habitat, sampling date and place, CTD measurements. Without it, the Group column must be set to habitat, or you get 22 collections instead of 23. Take the time to read the checks: what is the verdict, and how many collections were found? Then Create Project. Ingestion takes about 30 seconds, longer when the whole room starts at once. Then open the dashboard: seven tabs, the dashboard you explored without its two sampling-campaign tabs, Sampling Campaign and Environment, and this one is yours. Finished early? The lesson has two bonus steps: add your own sample table and link it, and one table by its URL.</p>
@@ -2568,7 +2555,7 @@ run</div></div>
 <h2>Hands-on 3: <span class="acc">lesson and projects</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 3: <span class="acc">lesson and projects</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/from-nf-core-run/#name-the-project"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/from-nf-core-run/#name-the-project"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -3151,7 +3138,7 @@ run</span></div></div>
 <p><span class="av"><span class="i i-mdi-school-outline"></span></span></p>
 </div>
 <p><span class="nm">Training material</span></p>
-<p><span class="rl"><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop/">Hands-on course, Day 1 and Day 2</a></span></p>
+<p><span class="rl"><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/">Hands-on course, Day 1 and Day 2</a></span></p>
 <p><img data-src="assets/img/qr-training-round.svg" class="qr"></p>
 </div>
 </div>
@@ -3208,7 +3195,7 @@ run</span></div></div>
 </div>
 <div class="r">
 <div class="lk">
-<p><span class="ln"><span class="i i-mdi-star"></span><span class="tt"><span class="t1">Star us on GitHub</span><a href="https://github.com/depictio/depictio" class="t2">github.com/depictio/depictio</a></span></span> <span class="ln"><span class="i i-mdi-school-outline"></span><span class="tt"><span class="t1">Training material</span><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop/" class="t2">Learn › Hands-on courses</a></span></span> <span class="ln"><span class="i i-mdi-book-open-variant"></span><span class="tt"><span class="t1">Documentation</span><a href="https://depictio.github.io/depictio-docs/latest/" class="t2">depictio.github.io/depictio-docs</a></span></span> <span class="ln"><span class="i i-mdi-web"></span><span class="tt"><span class="t1">Public dashboards</span><a href="https://showcases.depictio.embl.org/" class="t2">showcases.depictio.embl.org</a></span></span></p>
+<p><span class="ln"><span class="i i-mdi-star"></span><span class="tt"><span class="t1">Star us on GitHub</span><a href="https://github.com/depictio/depictio" class="t2">github.com/depictio/depictio</a></span></span> <span class="ln"><span class="i i-mdi-school-outline"></span><span class="tt"><span class="t1">Training material</span><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/" class="t2">Learn › Hands-on courses</a></span></span> <span class="ln"><span class="i i-mdi-book-open-variant"></span><span class="tt"><span class="t1">Documentation</span><a href="https://depictio.github.io/depictio-docs/latest/" class="t2">depictio.github.io/depictio-docs</a></span></span> <span class="ln"><span class="i i-mdi-web"></span><span class="tt"><span class="t1">Public dashboards</span><a href="https://showcases.depictio.embl.org/" class="t2">showcases.depictio.embl.org</a></span></span></p>
 </div>
 <div class="qr">
 <p><img data-src="assets/img/qr-training-round.svg"></p>
@@ -3410,7 +3397,7 @@ run</span></div></div>
 <h2>From sign-in <span class="acc">to the dashboard</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">From sign-in <span class="acc">to the dashboard</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/view/#guide" data-app="dashboards"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/view/#guide" data-app="dashboards"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -3693,7 +3680,7 @@ run</span></div></div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">8 · Backup</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">78</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]</p>
+<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/#export]</p>
 <p>[2:00] [LIVE DEMO: dashboard, gear, Dashboard settings, Export, on your own copy, then Dashboard only. The three screens are here as a backup. Only Dashboard only was run and checked; the report formats are shown as offered.] You have edited your copy; now, how do you hand it to someone who has no account, or no server? Dashboard settings, Export. Every format uses the filters you have right now. Four formats. Report, as HTML or PDF: the dashboard written up as a document, with a cover and text around the figures. Report plus dashboard: one HTML file to send, with the rendered report and the whole interactive dashboard one click away. Dashboard only, serverless: the interactive dashboard alone, as one HTML file that opens without a server. And a Quarto notebook, a .qmd: the report’s source, to render and keep working in yourself. The workshop server has the static export and the notebook export switched on; both are off by default in 1.24.0.</p>
 <p>[CLICK 1] Dashboard only first lists what it can keep. Live: 81 components are redrawn in the browser. Frozen: 6 are computed at the filters you have now, and keep that view if a reader changes the filters. Omitted: 1 is left out. For some figures, group comparisons and the PCA, PCoA and t-SNE plots, an optional in-browser Python add-on keeps them interactive; without it they keep their export-time snapshot.</p>
 <p>[CLICK 2] The result is one HTML file, 16 megabytes for the ampliseq dashboard. We opened it from disk with every network request blocked: 0 requests, 0 errors. The tabs, the filter panel, the cards and the figures work; a frozen figure carries a Frozen badge. It is offered to whoever may export the dashboard.</p>
@@ -4014,13 +4001,13 @@ interface</div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn</span></p>
 <p><span class="yt-where">Training material › 4. Create a project from files › Hands-on 4a</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/tutorials/workshop/from-a-file</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">8 · Backup</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">84</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#create-the-project]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file/#create-the-project]</p>
 <p>[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]</p>
 <p>[SCREEN → app: step 1 quickly, then [LIVE DEMO: join] on the project page, Cross-DC links, Add join, name penguins, Create join. Watch, then do it. Then back to this slide.]</p>
 <p>[8:00] Download the two files from the link in the chat, demographic_data.csv and physical_features.csv: the 2007 and 2008 seasons, 223 penguins. Projects, New project, your own name, Add data, and drop both files. Create the project with two tables; the dialog then offers links: you do not need them, open the project. On the project page, Cross-DC links, Add join. Name it penguins: the new table will be joined_penguins. Depictio has already chosen demographic_data on the left, physical_features on the right, individual_id and a left join: every penguin of the census, with its measurements. The preview reads 223 rows and 9 columns. Create join. Then Create a dashboard on joined_penguins: an Interactive on species, and a Figure, bill length against flipper length, coloured by species. Save. In the filter, pick Gentoo: 80 points, one per Gentoo penguin of these two seasons. Keep this project and its dashboard: you need them in episode 5.</p>
@@ -4040,7 +4027,7 @@ interface</div></div>
 <h2>Hands-on 4a: <span class="acc">lesson and projects</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 4a: <span class="acc">lesson and projects</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/from-a-file/#create-the-project"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/from-a-file/#create-the-project"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -4173,13 +4160,13 @@ everyone</div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn</span></p>
 <p><span class="yt-where">Training material › 4. Create a project from files › Hands-on 4b</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/tutorials/workshop/from-a-file</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">8 · Backup</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">88</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/from-a-file/#share-it-your-group-then-everyone]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/from-a-file/#share-it-your-group-then-everyone]</p>
 <p>[NEXT SLIDE = the lesson side by side: switch to it as soon as the link is in the chat.]</p>
 <p>[4:00] Until now, what you created was yours alone. You are in one of two groups, Tea lovers or Coffee lovers: the list is in the chat. Open the penguin project you created in Hands-on 4a, then Permissions. Under Groups, type your group’s name and add it: it joins as Viewer, and Everyone with access lists the people it adds. Sharing is per project: everyone you share it with sees all of its dashboards. Then go to Dashboards: you now see the projects of everyone in your group, and only theirs. Open one and leave a comment on a figure. Last, one volunteer per group switches their project from Private to Public: every signed-in account sees it, including the other group. Only the owner of a project can share it.</p>
 <style type="text/css">
@@ -4198,7 +4185,7 @@ everyone</div></div>
 <h2>Hands-on 4b: <span class="acc">lesson and project</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 4b: <span class="acc">lesson and project</span></div></div>
 <p><span class="live"><span class="i i-mdi-book-open-variant"></span>Now: follow the lesson</span></p>
-<div class="ws-slot" data-doc="tutorials/workshop/from-a-file/#share-it-your-group-then-everyone"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day1/from-a-file/#share-it-your-group-then-everyone"></div>
 </div>
 <aside class="notes">
 <p>[SWITCH → this slide: the lesson on the left, the app on the right. From here everyone follows the lesson, not the deck; the next slide of the deck comes after.]</p>
@@ -4574,7 +4561,7 @@ into one</span></span>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">8 · Backup</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">96</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/new-run-and-versions/#append-the-2009-season]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/new-run-and-versions/#append-the-2009-season]</p>
 <p>[6:00] [FLAG: What’s new needs DEPICTIO_DASHBOARD_VERSIONS_CHANGES_SINCE_ENABLED, on in values-embl-workshop.yaml.] Download the two 2009 files from the chat. In your project, the database icon on the physical_features row is Manage data: drop physical_features_2009.csv and click Append folders, once. Then the same on demographic_data with demographic_data_2009.csv. Measurements first: the join keeps every penguin of the census, so after the measurements nothing changes yet, and after the census the 119 new penguins arrive in joined_penguins with their measurements. You did not touch joined_penguins: Depictio rebuilds it after each append. Split stays greyed: an append adds rows, not a new run, so Before | Now is the view that shows them. Reload your dashboard and open What’s new, the clock icon with a number left of the gear: joined_penguins went from 223 to 342 rows. Your dashboard comes back with Gentoo still selected from your last visit: do not click Gentoo again, that clears the filter. On the Gentoo figure, the blue dot, then Before | Now: 80 points before, 123 now, 43 new. Mark as seen only after that: it removes the blue dot. Appended twice by mistake? Unlock the table, Version history, and restore the version from before the second append: the join follows.</p>
 <p>[DEMO, 2:00] [SCREEN → app] An append adds rows; it does not make a new run. A project fed by a pipeline gets one run per season: Penguin Field Survey, prepared before the session, shows them in its Runs tab, and Compare shows what a run changed. Back to the slides.</p>
 <style type="text/css">
@@ -4634,7 +4621,7 @@ into one</span></span>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">8 · Backup</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">97</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop/reference/#where-data-can-come-from]</p>
+<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/reference/#where-data-can-come-from]</p>
 <p>[1:15] Backup, optional in episode 3 of the training material: where data can come from. Three sources. An S3 bucket: a public one, a private one with credentials, another S3-compatible storage; Google Cloud Storage is in progress. Today you read the public bucket of the test run. A URL: one file by its https address, which is the optional exercise at the end of episode 3. Your computer: upload files or whole folders, which is what you did with sampling_sites.tsv. Each source can be reached from the browser, as today, or from the command line; that second interface, and the end of a Nextflow run, are for tomorrow, on Day 2. One limit: a folder on the server’s own disk only works when Depictio runs on that machine, so local, Docker with mounted disks, or the Python bundle. It does not work on today’s server.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -5182,7 +5169,7 @@ into one</span></span>
           var t = targets(cur());
           load('docs', t.docs); load('app', t.app);
         }
-        if (!frames.docs.dataset.url) load('docs', docsBase() + 'tutorials/workshop/');
+        if (!frames.docs.dataset.url) load('docs', docsBase() + 'tutorials/workshop-2026-12/day1/');
         if (!frames.app.dataset.url && appBase()) load('app', appBase() + 'dashboards');
         paint();
       }

@@ -360,60 +360,45 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 
 ```{=html}
 <style>
-.avk { position: relative; width: 948px; height: 322px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; --dc: #12b886; --act: #228be6; }
+.avk { position: relative; width: 948px; height: 322px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; }
 .avk * { box-sizing: border-box; }
-.avk .kcd { position: absolute; top: 6px; height: 300px; background: #fff; border: 2px solid var(--bc); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
-.avk .kn { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-.avk .khd { height: 40px; padding: 0 14px 0 20px; display: flex; align-items: center; font-weight: 700; font-size: 17px; background: color-mix(in srgb, var(--bc) 12%, #fff); border-radius: 10px 10px 0 0; border-bottom: 1px solid color-mix(in srgb, var(--bc) 35%, #fff); }
+.avk .ktab { position: absolute; left: 0; top: 0; width: 948px; height: 40px; border: 2px solid #12b886; border-radius: 10px; background: #e6faf3; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14px; }
+.avk .ktab b { font-size: 15px; color: #0b8a66; margin-right: 6px; }
+.avk .kc { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 7px; border-radius: 7px; border: 1.5px solid; font-size: 12.5px; white-space: nowrap; }
+.avk .kc i { font-style: normal; font-size: 12px; font-weight: 600; opacity: .8; font-family: Inter, sans-serif; }
+.avk .kc.ok { background: #e6faf3; border-color: #12b886; color: #0b6e53; }
+.avk .kc.half { background: #fff4e0; border-color: #f59f00; border-style: dashed; color: #b25e00; }
+.avk .kc.shape { background: #edf2ff; border-color: #748ffc; border-style: dashed; color: #3b5bdb; }
+.avk .kc.dt { background: #fff; border-color: #ced4da; color: #495057; }
 .avk .kmono { font-family: "JetBrains Mono", Menlo, monospace; }
-.avk .ktn { position: absolute; left: 18px; top: 52px; font-size: 15px; font-weight: 600; color: #0b8a66; }
-.avk .kcol { position: absolute; left: 12px; width: 190px; height: 30px; border: 1.5px solid #96e0c8; background: #e6faf3; border-radius: 6px; padding: 0 8px; font-size: 15px; color: #0b8a66; display: flex; align-items: center; justify-content: space-between; }
-.avk .kcol.off { border-color: #dee2e6; background: #f8f9fa; color: #868e96; }
-.avk .kty { font-family: Inter, sans-serif; font-style: normal; font-weight: 600; font-size: 12.5px; border-radius: 5px; padding: 0 6px; line-height: 19px; }
-.avk .kty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
-.avk .kty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
-.avk .krow { position: absolute; left: 12px; right: 12px; height: 42px; border: 2px solid transparent; border-radius: 8px; }
-.avk .krow b { position: absolute; left: 8px; top: 10px; font-size: 16px; line-height: 20px; white-space: nowrap; }
-.avk .kbar { position: absolute; left: 244px; top: 11px; height: 20px; border-radius: 0 5px 5px 0; background: #adb5bd; }
+.avk .kh { position: absolute; top: 50px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #868e96; }
+.avk .kname { position: absolute; left: 8px; width: 122px; height: 46px; display: flex; align-items: center; font-size: 15px; font-weight: 700; line-height: 17px; }
+.avk .kchips { position: absolute; left: 134px; height: 46px; display: flex; align-items: center; gap: 6px; }
+.avk .kbar { position: absolute; left: 700px; height: 22px; border-radius: 0 5px 5px 0; background: #adb5bd; }
 .avk .kbar.on { background: var(--adv); }
-.avk .kval { position: absolute; top: 9px; font-size: 16px; font-weight: 700; }
-.avk .kval.g { color: #868e96; }
-.avk .krow.hl { border-color: var(--adv); background: rgba(214,51,108,.06); }
-.avk .kdl { position: absolute; left: 504px; top: 48px; height: 240px; border-left: 2px dashed var(--adv); }
-.avk .krec { z-index: 2; position: absolute; left: 412px; top: 46px; width: 180px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); background: #fff; }
-.avk svg.kar { position: absolute; top: 0; left: 0; width: 948px; height: 322px; pointer-events: none; }
-.avk .kar path { fill: none; stroke: #adb5bd; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.avk .kval { position: absolute; width: 56px; text-align: right; padding-right: 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: #fff; }
+.avk .kaxis { position: absolute; left: 700px; top: 64px; height: 236px; border-left: 2px solid #adb5bd; }
+.avk .kdl { position: absolute; left: 860px; top: 62px; height: 238px; border-left: 2px dashed var(--adv); }
+.avk .krec { position: absolute; left: 785px; top: 46px; width: 150px; text-align: center; font-size: 13px; font-weight: 700; color: var(--adv); }
+.avk .kmore { position: absolute; left: 8px; top: 288px; font-size: 14px; color: #868e96; }
+.avk-l { width: 948px; margin: 12px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 16.5px; line-height: 1.4; }
+.avk-l .t { font-weight: 600; color: #1c1c2e; }
+.avk-l .r { display: flex; align-items: center; gap: 22px; margin-top: 8px; flex-wrap: wrap; }
+.avk-l .r > span { display: flex; align-items: center; gap: 8px; }
 </style>
-<div class="avk">
-<div class="kcd" style="left:0;width:236px;--bc:var(--dc);"><span class="kn">1</span>
-<div class="khd">Your table</div>
-<div class="ktn kmono">ancombc_results</div>
-<div class="kcol kmono" style="top:88px;">id<i class="kty s">String</i></div>
-<div class="kcol kmono" style="top:124px;">contrast<i class="kty s">String</i></div>
-<div class="kcol kmono" style="top:160px;">lfc<i class="kty f">Float64</i></div>
-<div class="kcol kmono" style="top:196px;">q_val<i class="kty f">Float64</i></div>
-<div class="kcol kmono off" style="top:232px;">&hellip;</div>
+<div class="avk"><div class="ktab"><b>Your table: ancombc_results</b><span class="kc dt kmono">id<i>String</i></span><span class="kc dt kmono">contrast<i>String</i></span><span class="kc dt kmono">lfc<i>Float64</i></span><span class="kc dt kmono">q_val<i>Float64</i></span><span class="kc dt kmono">&hellip;</span></div>
+<div class="kh" style="left:134px;">Columns each kind needs, filled by your table</div><div class="kh" style="left:700px;">Score</div>
+<div class="fragment" data-fragment-index="1"><div class="kname" style="top:76px;">Volcano plot</div><div class="kchips" style="top:76px;"><span class="kc ok kmono">&#10003; feature_id<i>String</i></span><span class="kc ok kmono">&#10003; effect_size<i>Float</i></span><span class="kc ok kmono">&#10003; significance<i>Float</i></span></div><div class="kname" style="top:128px;">Differential-abundance bars</div><div class="kchips" style="top:128px;"><span class="kc ok kmono">&#10003; feature_id<i>String</i></span><span class="kc ok kmono">&#10003; contrast<i>String</i></span><span class="kc ok kmono">&#10003; lfc<i>Float</i></span></div><div class="kname" style="top:180px;">Scatter (X/Y)</div><div class="kchips" style="top:180px;"><span class="kc shape kmono">&#8776; x<i>number</i></span><span class="kc shape kmono">&#8776; y<i>number</i></span><span class="kc shape kmono">&#8776; label<i>text</i></span></div><div class="kname" style="top:232px;">MA plot</div><div class="kchips" style="top:232px;"><span class="kc ok kmono">&#10003; feature_id<i>String</i></span><span class="kc ok kmono">&#10003; log2_fold_change<i>Float</i></span><span class="kc half kmono">~ avg_log_intensity<i>Float</i></span></div><div class="kmore">&hellip; 45 more kinds</div></div>
+<div class="fragment" data-fragment-index="2"><div class="kaxis"></div><div class="kdl"></div><div class="krec">Recommended &ge; 0.8</div><div class="kbar on" style="top:89px;width:200px;"></div><div class="kval" style="top:89px;left:844px;">1.00</div><div class="kbar on" style="top:141px;width:200px;"></div><div class="kval" style="top:141px;left:844px;">1.00</div><div class="kbar on" style="top:193px;width:160px;"></div><div class="kval" style="top:193px;left:804px;">0.80</div><div class="kbar " style="top:245px;width:150px;"></div><div class="kval" style="top:245px;left:794px;">0.75</div></div>
 </div>
-<svg class="kar" viewBox="0 0 948 322"><path d="M242 156 H260 M252 147 L261 156 L252 165"/></svg>
-<div class="kcd" style="left:266px;width:682px;--bc:#868e96;"><span class="kn">2</span>
-<div class="khd">Score of each kind, 0 to 1</div>
-<div class="fragment" data-fragment-index="1">
-<div class="krec" style="left:412px;">Recommended &ge; 0.8</div><div class="kdl"></div>
-<div class="krow" style="top:66px;"><b>Volcano plot</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
-<div class="krow" style="top:110px;"><b>Differential-abundance bars</b><span class="kbar on" style="width:264px"></span><span class="kval" style="left:520px;">1.00</span></div>
-<div class="krow" style="top:154px;"><b>Scatter (X/Y)</b><span class="kbar on" style="width:211px"></span><span class="kval" style="left:467px;">0.80</span></div>
-<div class="krow" style="top:198px;"><b>MA plot</b><span class="kbar" style="width:198px"></span><span class="kval g" style="left:454px;">0.75</span></div>
-<div class="krow" style="top:246px;height:34px;"><b style="font-weight:400;color:#868e96;top:6px;">&hellip; 45 more kinds, lower</b></div>
-</div>
-<div class="fragment" data-fragment-index="2"><div class="krow" style="top:66px;border-color:var(--adv);background:rgba(214,51,108,.06);"></div></div>
-</div>
+<div class="avk-l">
+<div><span class="t">Score of a kind = its columns, filled by the best column of your table, averaged.</span> From 0.8 a kind is recommended; the others stay pickable.</div>
+<div class="r"><span><i class="kc ok kmono">&#10003;</i>type and a known name: 1</span><span><i class="kc half kmono">~</i>only the type fits: 0.5</span><span><i class="kc shape kmono">&#8776;</i>no named columns: scored on the shape of the table</span></div>
 </div>
 ```
 
-[Score: how well the columns of your table, their names and types, fit each kind. A kind scoring 0.8 or more is recommended; the others stay pickable.]{.t-cap style="margin-top:2px;"}
-
 ::: notes
-[0:30] [CLICKS: scores, the volcano] You pick a data collection, and Depictio compares its columns, their names and their types, with every kind of advanced viz. Each kind gets a score from 0 to 1. [CLICK] Here the volcano plot and the differential-abundance bars score 1, the scatter 0.8. The MA plot only 0.75: it needs an average-intensity column this table does not have. From 0.8 a kind is recommended, the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
+[0:40] [CLICKS: what each kind needs, the scores] You pick a data collection, and Depictio compares its columns, names and types, with every kind of advanced viz. Each kind needs a few columns: the volcano plot a feature, an effect size and a significance; the differential-abundance bars a feature, a contrast and a log fold change; the scatter just two numbers and a label; the MA plot an average intensity as well. A column fills a role with a score of 1 if its type and a known name fit, 0.5 if only the type fits; the score of the kind is the average. [CLICK] Here the volcano plot and the bars score 1, the scatter 0.8 on the shape of the table, and the MA plot only 0.75: no column is named like an average intensity. From 0.8 a kind is recommended; the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
 :::
 
 ## Advanced viz: [why the volcano fits: a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}

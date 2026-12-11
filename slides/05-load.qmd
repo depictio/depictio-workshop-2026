@@ -18,7 +18,7 @@
 
 [Loads the data, shares the project, adds new runs]{.rl}
 
-[You have the results folder of an nf-core/ampliseq run.]{.v}
+[You have the results folder of an ![](assets/brand/nf-core_icon.svg){.nfc-inline} nf-core/ampliseq run.]{.v}
 
 :::
 
@@ -28,7 +28,7 @@
 
 [“Can it become a dashboard without me building one?”]{.q}
 
-[Yes, if there is a template. For nf-core pipelines, templates are available.]{.ans .fragment}
+[Yes, if there is a template. For ![](assets/brand/nf-core_icon.svg){.nfc-inline} nf-core pipelines, templates are available.]{.ans .fragment}
 
 :::
 

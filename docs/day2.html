@@ -32,7 +32,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-6e60d271b2d35fc23b2c5b98b3f6bd58.css">
+  <link rel="stylesheet" href="day2_files/libs/revealjs/dist/theme/quarto-b177c8823baaccfa48808f09e5aa445a.css">
   <link href="day2_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="day2_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -124,6 +124,7 @@
       margin-right: 0; 
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/rose.svg">
   <style>
   @font-face{font-family:"Inter";src:url("assets/fonts/InterVariable.woff2") format("woff2-variations");font-weight:100 650;font-style:normal;font-display:block}
   @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2-variations");font-weight:100 800;font-style:normal;font-display:block}
@@ -817,13 +818,13 @@ Builder</div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 15 min</span></p>
 <p><span class="yt-where">Training material › Depictio: build and share › 1. A project without a template</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/project-builder</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">1 · Project</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">15</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/project-builder/]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/project-builder/]</p>
 <p>[15:00] Fifteen minutes, until about 10:36. Download viralrecon-runs.zip, 6 megabytes, with the curl line of the lesson page, in your workshop folder, and unzip it. Then depictio project-builder viralrecon-runs: the terminal prints where the builder listens, port 8129 by default (–port changes it if it is taken), and stays busy: leave it running. The builder opens in a new browser tab of the hub, through the hub’s proxy; if no tab opens, a pop-up blocker is the usual cause: Cmd or Ctrl click the address the terminal printed. First a project name of your own: names are unique on the server, and Depictio refuses one that exists. Then the workflow, Add all as collections, rename variants_long_table to variants, add the samplesheet, and click the three suggested links; preview the ingestion; Write project file. Back in the terminal, depictio ingest with <code>--project-config-path</code> and the path of the project file; the builder terminal is still busy, so open a second terminal for it (plus button of the terminal panel), or stop the builder with Ctrl-C. Then open the project in the browser and create a dashboard: two filters, on the site and the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site in the filter: the other components follow, because of the links. Stuck on the nextclade pattern? Ask in the chat.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -840,7 +841,7 @@ Builder</div></div>
 <section id="hands-on-1-lesson-and-projects" class="slide level2 wide no-foot p3">
 <h2>Hands-on 1: <span class="acc">lesson and projects</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 1: <span class="acc">lesson and projects</span></div></div>
-<div class="ws-slot" data-doc="tutorials/workshop-cli/project-builder/#start" data-app="projects"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day2/project-builder/#start" data-app="projects"></div>
 </div>
 <aside class="notes">
 <p>[0:45] [LIVE DEMO] Hands-on 1 as you will have it: the steps on the left, Depictio on the right, where your project appears after the ingest. The builder and the terminal stay in your VS Code tab.</p>
@@ -1155,13 +1156,13 @@ tool</span></div></div></div>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 10 min</span></p>
 <p><span class="yt-where">Training material › Depictio: build and share › 2. An nf-core run from the terminal</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/nf-core-run</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">2 · nf-core</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">24</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/nf-core-run/]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/nf-core-run/]</p>
 <p>[10:00] [LIVE DEMO: the dry run on the projector, then back to this slide] Ten minutes, until about 10:55. First the catalog command. Then download viralrecon.zip with the curl line of the lesson page, 1.3 megabytes, into ~/depictio-workshop, and unzip it there. It is not the zip of episode 1: this one is a complete nf-core run, with its pipeline_info folder, which is what lets the CLI find the template; the episode 1 one had none. Then the dry run, with a project name of your own: always pass <code>--project</code>, without it the template’s default name is used, the same for everyone. Read the output from the top: the detected version, the variables, the tables: 15 will ingest, none missing. Then the same command without <code>--dry-run</code>, with <code>--rich-tables</code>: it prints what each step does, the files scanned, a preview of each table. About thirty seconds. The CLI prints the addresses of the project and of the dashboard. The lesson page shows the full output of both commands.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1178,7 +1179,7 @@ tool</span></div></div></div>
 <section id="hands-on-2-lesson-and-projects" class="slide level2 wide no-foot p4">
 <h2>Hands-on 2: <span class="acc">lesson and projects</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 2: <span class="acc">lesson and projects</span></div></div>
-<div class="ws-slot" data-doc="tutorials/workshop-cli/nf-core-run/#warm-up" data-app="projects"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day2/nf-core-run/#warm-up" data-app="projects"></div>
 </div>
 <aside class="notes">
 <p>[0:45] [LIVE DEMO] Hands-on 2: the steps on the left, Projects on the right. The commands run in your VS Code tab; the project shows up here once the ingest is done.</p>
@@ -1400,7 +1401,7 @@ it says Public, switch it.</span></span>
 </div>
 <aside class="notes">
 <p>[BEFORE DAY 2: on 03/12 workshop.depictio.embl.de answers static_export false and notebook_export false: there is no Export section until the Helm release switches both on.]</p>
-<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/#export]</p>
+<p>[PASTE IN CHAT, optional: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/#export]</p>
 <p>[2:00] [LIVE DEMO: showcases.depictio.embl.org, the nf-core/viralrecon dashboard, gear, Dashboard settings, Export. The screens here are the backup.] You have edited your dashboard; how do you hand it to someone who has no account, or no server? Dashboard settings, Export. On a public project such as this one, three files are already built and download at once: the report with the dashboard, the report as PDF, the dashboard alone. They show the default view. For your own filters, open Your own view: the same formats, plus the report’s source as a Quarto notebook, rendered for you in a few minutes. Your project, private after the hands-on, shows those cards directly: take Dashboard only. Its dialog lists what stays interactive and every table the file carries: anyone you send it to can read that data, with no sign-in. Why 70 MB for yours and about 18 MB for the ready dashboard? Both are interactive: the filters, tabs, cards, tables and most figures work offline in both, with no Python. What the extra 50 megabytes of Python buys is only three kinds of component: a code figure that the export cannot translate into table operations, a comparison of groups, and the PCA, PCoA or t-SNE embeddings. Without Python, those are frozen: a picture of the default view. If your dashboard has none of them, the runtime adds nothing. The other difference is not about size: the ready-made files show the default view, and your own file starts on the filters you had when you exported. The export dialog lists each component as live or frozen: that list is the exact answer for this dashboard.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1484,13 +1485,13 @@ cards follow. Tabs and tables work too.</span></span>
 <div class="yourturn">
 <p><span class="yt-h"><span class="i i-mdi-hand-pointing-right"></span>Your turn · 15 min</span></p>
 <p><span class="yt-where">Training material › Depictio: build and share › 3. Collaborate and export</span></p>
-<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export</span></p>
+<p><span class="yt-url">depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export</span></p>
 <p><span class="yt-chat"><span class="i i-mdi-message-text-outline"></span>Link in chat · stuck? DocBot</span></p>
 </div>
 <div class="dp-foot"><img class="dp" src="assets/brand/depictio_wordmark.svg" alt="Depictio"><span class="lbl">3 · Together</span><span class="rt"><img class="embl" src="assets/img/EMBL_logo_colour_DIGITAL.png" alt="EMBL"><img class="dsc" src="assets/img/EMBL_DSC_logo.svg" alt="EMBL Data Science Centre"><span class="no">34</span></span></div>
 </div>
 <aside class="notes">
-<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/collaborate-and-export/]</p>
+<p>[PASTE IN CHAT: https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/collaborate-and-export/]</p>
 <p>[15:00] Fifteen minutes, until about 11:32, on your own viralrecon project from episode 2. Three steps, in order, and an optional fourth. One: on Sample QC, a comment and a note on the bar chart Genome covered per sample. Two: Edit, and change that chart in a way you can see: a new title and a caption, the style of the card, and in the figure’s code the bar colours and the threshold line; Save; then History and Compare. Three: Permissions, check it is Private (your own run’s project is Private by default; if it says Public, switch it), add your group, tea or coffee, as editor, then open a teammate’s project and leave a comment and a note there. Optional, if you have time: Export, Dashboard only, and read the dialog.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1507,7 +1508,7 @@ cards follow. Tabs and tables work too.</span></span>
 <section id="hands-on-3-lesson-and-dashboards" class="slide level2 wide no-foot p5">
 <h2>Hands-on 3: <span class="acc">lesson and dashboards</span></h2>
 <div class="canvas"><span class="pill corner"><span class="i i-mdi-dock-window"></span>Live · side by side</span><div class="head"><div class="t-h1">Hands-on 3: <span class="acc">lesson and dashboards</span></div></div>
-<div class="ws-slot" data-doc="tutorials/workshop-cli/collaborate-and-export/#comment-and-annotate" data-app="dashboards"></div>
+<div class="ws-slot" data-doc="tutorials/workshop-2026-12/day2/collaborate-and-export/#comment-and-annotate" data-app="dashboards"></div>
 </div>
 <aside class="notes">
 <p>[0:45] [LIVE DEMO] Hands-on 3: the steps on the left, your dashboards on the right. I open the viralrecon one and leave the first comment, then you work on your own.</p>
@@ -1774,7 +1775,7 @@ cards follow. Tabs and tables work too.</span></span>
 </div>
 <div class="r">
 <div class="lk">
-<p><span class="ln"><span class="i i-mdi-star"></span><span class="tt"><span class="t1">Star us on GitHub</span><a href="https://github.com/depictio/depictio" class="t2">github.com/depictio/depictio</a></span></span> <span class="ln"><span class="i i-mdi-school-outline"></span><span class="tt"><span class="t1">Training material</span><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop/" class="t2">Learn › Hands-on courses</a></span></span> <span class="ln"><span class="i i-mdi-book-open-variant"></span><span class="tt"><span class="t1">Documentation</span><a href="https://depictio.github.io/depictio-docs/latest/" class="t2">depictio.github.io/depictio-docs</a></span></span> <span class="ln"><span class="i i-mdi-web"></span><span class="tt"><span class="t1">Public dashboards</span><a href="https://showcases.depictio.embl.org/" class="t2">showcases.depictio.embl.org</a></span></span></p>
+<p><span class="ln"><span class="i i-mdi-star"></span><span class="tt"><span class="t1">Star us on GitHub</span><a href="https://github.com/depictio/depictio" class="t2">github.com/depictio/depictio</a></span></span> <span class="ln"><span class="i i-mdi-school-outline"></span><span class="tt"><span class="t1">Training material</span><a href="https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day1/" class="t2">Learn › Hands-on courses</a></span></span> <span class="ln"><span class="i i-mdi-book-open-variant"></span><span class="tt"><span class="t1">Documentation</span><a href="https://depictio.github.io/depictio-docs/latest/" class="t2">depictio.github.io/depictio-docs</a></span></span> <span class="ln"><span class="i i-mdi-web"></span><span class="tt"><span class="t1">Public dashboards</span><a href="https://showcases.depictio.embl.org/" class="t2">showcases.depictio.embl.org</a></span></span></p>
 </div>
 <div class="qr">
 <p><img data-src="assets/img/qr-docs-round.svg"></p>
@@ -2272,7 +2273,7 @@ cards follow. Tabs and tables work too.</span></span>
           var t = targets(cur());
           load('docs', t.docs); load('app', t.app);
         }
-        if (!frames.docs.dataset.url) load('docs', docsBase() + 'tutorials/workshop/');
+        if (!frames.docs.dataset.url) load('docs', docsBase() + 'tutorials/workshop-2026-12/day1/');
         if (!frames.app.dataset.url && appBase()) load('app', appBase() + 'dashboards');
         paint();
       }
