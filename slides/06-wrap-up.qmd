@@ -10,7 +10,7 @@
 :::
 
 ::: notes
-[5:00] [LIVE DEMO in the slide] The public showcases server: no sign-in, every dashboard is public. Each of the 42 pipeline templates has its dashboard here, built from that pipeline's nf-core test run. Go back to the Poll 2 results and open the pipelines the room runs most: for example rnaseq, sarek, viralrecon, scrnaseq. Point out that they all share the anatomy of episode 1: tabs on the left, the Guide, filters that reach every component, MultiQC inside. Switch to the Thumbnails view to show the whole catalogue at once. Then: your turn.
+[5:00] [LIVE DEMO in the slide] The public showcases server: no sign-in, every dashboard is public. Each of the 42 pipeline templates has its dashboard here, built from that pipeline's nf-core test run. Go back to the Poll 1 results and open the pipelines the room runs most: for example rnaseq, sarek, viralrecon, scrnaseq. Point out that they all share the anatomy of episode 1: tabs on the left, the Guide, filters that reach every component, MultiQC inside. Switch to the Thumbnails view to show the whole catalogue at once. Then: your turn.
 :::
 
 ## [Hands-on:]{.acc} the showcase of your pipeline {.wide pill="Hands-on · 5 min" pill-icon="mdi-cursor-default-click-outline"}
@@ -144,10 +144,10 @@ The component you **liked most**, and its **pipeline**.
 
 ::: {.dd .fragment style="--c:#9966CC;"}
 ::: hd
-[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
+[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As an editor]{.who style="display:block;"}[Edited]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/hands_figure_clean.jpg){.frame .nobar label="Designed"}
+![](assets/shots/hands_figure_clean.jpg){.frame .nobar label="Edited"}
 
 ::: pts
 [Made your own copy]{}[Added a figure]{}[Saved it]{}
@@ -169,7 +169,7 @@ The component you **liked most**, and its **pipeline**.
 :::
 
 ::: notes
-[1:00] Three things you did today, in three roles. As a reader, you explored a dashboard someone shared: MultiQC, a filter, your own groups; and you opened the showcase of a pipeline you run. As a designer, you made your own copy and added a figure. And as a creator, you turned an nf-core results folder into a project: the template recognised the run, the checks told you what it found, and you got the same dashboard. Everything we skipped, comments, annotations, versions, projects from your own files, is in the bonus sections of the lesson pages.
+[1:00] Three things you did today, in three roles. As a reader, you explored a dashboard someone shared: MultiQC, a filter, your own groups; and you opened the showcase of a pipeline you run. As an editor, you made your own copy and added a figure. And as a creator, you turned an nf-core results folder into a project: the template recognised the run, the checks told you what it found, and you got the same dashboard. Everything we skipped, comments, annotations, versions, projects from your own files, is in the bonus sections of the lesson pages.
 :::
 
 ## Ingesting a run [at the end of Nextflow]{.acc} {.port .acc-nf pill="How it works · Nextflow" pill-icon="mdi-cog-outline" mark="assets/brand/nf-core_icon.svg"}
@@ -901,7 +901,7 @@ Last line, quickly: it is not a run monitor, not a LIMS, and not a host for your
 [Screenshot: Depictio documentation, comments and annotations guide; outlines and numbers added.]{.t-cap style="margin-top:4px;"}
 
 ::: notes
-[1:00] As a designer you can also draw on a chart, from the Annotate panel. Four kinds, all on this one scatter plot from the documentation: one, a range, the band where the species overlap in body mass; two, a line, a threshold on flipper length; three, a note pointing at the lightest bird; four, a group of points drawn with the lasso, the heaviest Gentoo. Each annotation has a label, a colour, and its own discussion thread. It stays with the editors until you switch on Visible to viewers: then every reader sees it on the chart. Try it on your copy in the exercise: mark the significant points of your volcano.
+[1:00] As an editor you can also draw on a chart, from the Annotate panel. Four kinds, all on this one scatter plot from the documentation: one, a range, the band where the species overlap in body mass; two, a line, a threshold on flipper length; three, a note pointing at the lightest bird; four, a group of points drawn with the lasso, the heaviest Gentoo. Each annotation has a label, a colour, and its own discussion thread. It stays with the editors until you switch on Visible to viewers: then every reader sees it on the chart. Try it on your copy in the exercise: mark the significant points of your volcano.
 :::
 
 ## Dashboard [versions]{.acc} {.port pill="Editors" pill-icon="mdi-history"}

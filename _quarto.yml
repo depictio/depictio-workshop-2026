@@ -3,4 +3,4 @@ project:
   output-dir: docs
   render: [index.qmd, day1.qmd, day2.qmd, announce.qmd]
   resources:
-    - assets/**
+    - /assets/**

@@ -1,7 +1,7 @@
 # 1. Read a shared dashboard {short="1 · Read" icon="mdi-eye-outline"}
 
 ::: notes
-[0:15] Three parts now. First you are a reader: someone shared a finished dashboard with you. Then you change one as its designer, with the break in the middle. Then you create projects yourself.
+[0:15] Three parts now. First you are a reader: someone shared a finished dashboard with you. Then you change one as its editor, with the break in the middle. Then you create projects yourself.
 :::
 
 ## Anatomy of [a dashboard]{.acc} {.port}
@@ -180,11 +180,11 @@
 
 ## A template dashboard, [live]{.acc} {.wide pill="Live · showcases" pill-icon="mdi-monitor-dashboard"}
 
-::: {.apppage src="https://showcases.depictio.embl.org/dashboard/646b0f3c1e4a2d7f8e5b8ca2" title="showcases.depictio.embl.org › nf-core/ampliseq"}
+::: {.apppage src="https://showcases.depictio.embl.org/dashboard/646b0f3c1e4a2d7f8e5b8ca2" title="showcases.depictio.embl.org › nf-core/ampliseq" local="dashboard/646b0f3c1e4a2d7f8e5b8ca2"}
 :::
 
 ::: notes
-[1:30] [LIVE DEMO in the slide] The ampliseq template on the public showcases server, live in the slide: no sign-in, it is public. The Overview tab answers the first questions about the run: how many samples, how diverse, what differs. I pick a habitat in the filters, and every component follows. I open the Guide for a second: every template dashboard explains itself. Full screen shows it alone; Back to the slide returns here. Now the whole dashboard, live: this is what you just saw taken apart, and what you read in the hands-on, on another run.
+[1:30] [LIVE DEMO in the slide] The ampliseq template dashboard, live in the slide. The Overview tab answers the first questions about the run: how many samples, how diverse, what differs. I pick a habitat in the filters, and every component follows. I open the Guide for a second: every template dashboard explains itself. Full screen shows it alone; Back to the slide returns here. Now the whole dashboard, live: this is what you just saw taken apart, and what you read in the hands-on, on another run.
 :::
 
 ## Today's dataset: [an nf-core test run]{.acc} {mark="assets/brand/nf-core_icon.svg"}

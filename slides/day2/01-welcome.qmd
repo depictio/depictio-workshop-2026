@@ -131,7 +131,7 @@ Build a project, [then share\ it]{.acc}
 :::
 
 ::: notes
-[0:30] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: a project without a template, an nf-core run from the terminal, then working on your dashboard together. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
+[0:30] [BEFORE ANYTHING ELSE: recording. Ask the room, say what is recorded and whether it is shared, then press Record.] Welcome back to the second day of the Depictio workshop. Yesterday you did everything in the browser. Today you do the creator's part again, and more: a project without a template, an nf-core run from the terminal, then working on your dashboard together. I'm Thomas, from the EMBL Data Science Centre; Francesco, from the same team in Rome, answers your questions in the chat.
 :::
 
 # Welcome {short="Welcome" icon="mdi-home-outline"}
@@ -157,10 +157,10 @@ Build a project, [then share\ it]{.acc}
 
 ::: {.dd style="--c:#9966CC;"}
 ::: hd
-[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As a designer]{.who style="display:block;"}[Designed]{.nm style="display:block;"}]{}
+[[]{.i .i-mdi-pencil-outline}]{.ct .md}[[As an editor]{.who style="display:block;"}[Edited]{.nm style="display:block;"}]{}
 :::
 
-![](assets/shots/hands_figure.jpg){.frame .nobar label="Designed"}
+![](assets/shots/hands_figure.jpg){.frame .nobar label="Edited"}
 
 ::: pts
 [Made your own copy]{}[Added a figure]{}[Saved it]{}
@@ -186,7 +186,7 @@ Today: **a project without a template**, an **nf-core run with its template**, t
 :::
 
 ::: notes
-[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As a designer, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: a project without a template, then an nf-core run with its template, and back in the browser to work together on the dashboard of that run.
+[1:00] A short reminder of yesterday, for everyone, and for those who join only today. As a reader, you explored a dashboard someone shared: filters, selections, your own groups. As an editor, you made your own copy and added figures. As a creator, you made a project from an nf-core/ampliseq run: Depictio recognised it, applied its template and built the dashboard; and you found the showcase of your own pipeline among the 42 templates. Today: a project without a template, then an nf-core run with its template, and back in the browser to work together on the dashboard of that run.
 :::
 
 ## How [today]{.acc} works

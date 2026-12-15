@@ -42,7 +42,7 @@ Press **Cmd/Ctrl + Shift + P**, type `terminal editor`, then choose **Create New
 ::: {.cols .hands widths="1.05fr 1fr"}
 ::: {.stack .steps}
 ::: {.card .hstep num="1" icon="mdi-link-variant" title="Sign in"}
-Open the **workshop server** (link in the **Zoom chat**). First **choose your own password**.
+Open the **workshop server** (link in the **Zoom chat**) and **sign in**.
 :::
 
 ::: {.card .hstep num="2" icon="mdi-key-outline" title="Create and download"}
@@ -63,14 +63,14 @@ Your terminal runs **on the hub, in the cloud**, not on your laptop: the file mu
 :::
 
 ::: {.bway .srvw}
-[[]{.i .i-mdi-content-copy}You clicked **Copy**]{.bk}[`code ~/.depictio/CLI.yaml`]{.bc}[paste, then **Cmd/Ctrl + S**]{.bd}
+[[]{.i .i-mdi-content-copy}You clicked **Copy**]{.bk}[`code-server ~/.depictio/CLI.yaml`]{.bc}[paste, then **Cmd/Ctrl + S**]{.bd}
 :::
 :::
 
 ::: notes
 [2:00] [LIVE DEMO: create and download a configuration with the instructor's learner account] [Key point: today the terminal is on the JupyterHub, a remote machine in the cloud, in your browser. Your laptop is a different computer. So a file downloaded in your browser lands on your laptop, and the terminal cannot see it. On a laptop install, browser and terminal are the same computer and the file is simply in your downloads folder.]
 
-The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server's storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Today's accounts are new, so the first sign-in asks you to choose your own password; until you have set it, the server refuses everything else, the CLI included. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the CLI runs on the hub, in your browser, not on your computer, so a file saved in your downloads is not on the hub. In the window, Download saves CLI.yaml on your computer, and Copy puts its content in your clipboard; use one of them before you click Done. Downloaded: drag the file from your downloads onto the Explorer panel of VS Code, on the left, then in the terminal run mkdir -p ~/.depictio, and mv CLI.yaml ~/.depictio/CLI.yaml from the folder where it landed. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag that one and use its name in the mv command. Copied: mkdir -p ~/.depictio, then code ~/.depictio/CLI.yaml opens an empty file in the editor; paste, save with Cmd or Ctrl S. [TO TEST ON THE HUB before the day: the folder where the drop lands, and that the code command exists in the terminal; fallback: nano ~/.depictio/CLI.yaml, paste, Ctrl-O, Enter, Ctrl-X.] I do all of this on screen with a learner account now; my secrets stay masked.
+The CLI reads one file, ~/.depictio/CLI.yaml: the server address, your personal token, and the access to the server's storage. You download it from your account. Step one: the workshop server link is in the Zoom chat. Sign in with your workshop account: your password stays the same. [CLICK] Step two: click your profile badge, top right; Account settings opens; open CLI agents and click Add configuration; give the configuration a name, such as hub, and Create. The created configuration with its secret values is shown only once: click Download now, the file CLI.yaml lands in your downloads. [CLICK] Step three: the CLI runs on the hub, in your browser, not on your computer, so a file saved in your downloads is not on the hub. In the window, Download saves CLI.yaml on your computer, and Copy puts its content in your clipboard; use one of them before you click Done. Downloaded: drag the file from your downloads onto the Explorer panel of VS Code, on the left, then in the terminal run mkdir -p ~/.depictio, and mv CLI.yaml ~/.depictio/CLI.yaml from the folder where it landed. One trap: if your downloads already hold a CLI.yaml from earlier, the new one is named CLI (1).yaml: drag that one and use its name in the mv command. Copied: mkdir -p ~/.depictio, then code-server ~/.depictio/CLI.yaml opens an empty file in the editor; paste, save with Cmd or Ctrl S. [TO TEST ON THE HUB before the day: the folder where the drop lands. If code-server does not open the file: nano ~/.depictio/CLI.yaml, paste, Ctrl-O, Enter, Ctrl-X.] I do all of this on screen with a learner account now; my secrets stay masked.
 :::
 
 ## What is in your [CLI.yaml]{.acc} {.wide}
@@ -94,13 +94,13 @@ s3_storage: [[3]]
 ::: {.list .side .annside}
 - [1 · Which server]{icon=mdi-server-outline} The workshop server the CLI talks to.
 - [2 · Who you are]{icon=mdi-key-outline} Your account: an access token, a refresh token, and until when they work.
-- [3 · Where your tables go]{icon=mdi-database-outline} The server's storage: the CLI writes your tables there itself.
+- [3 · Where your data goes]{icon=mdi-database-outline} The server's storage: the CLI writes your data there itself.
 - [Keep it private]{icon=mdi-lock-outline} It works like a **password**: never in the chat, never in git. Lost it? Create another one.
 :::
 :::
 
 ::: notes
-[2:00] Three groups in the file. [CLICK] One, the address: which server the CLI talks to. Two, the token: who you are, an access token, a refresh token, and the date until which they work. Three, the storage: where the CLI writes your tables, with the storage endpoint, the bucket and the keys. Why is a storage key in your file at all? Because the CLI writes the tables itself, straight to the server's object storage, without a detour through the API. On a shared server every learner gets that key, so the workshop server is a throwaway one: the storage keys are rotated just before the session, and the server and its storage are deleted after it. Treat the file like a password: never paste it in the chat, never commit it; if you lose it, create another configuration. depictio config show prints the file with the token and the storage password masked.
+[2:00] Three groups in the file. [CLICK] One, the address: which server the CLI talks to. Two, the token: who you are, an access token, a refresh token, and the date until which they work. Three, the storage: where the CLI writes your data, with the storage endpoint, the bucket and the keys. Why is a storage key in your file at all? Because the CLI writes the data itself, straight to the server's object storage, without a detour through the API. On a shared server every learner gets that key, so the workshop server is a throwaway one: the storage keys are rotated just before the session, and the server and its storage are deleted after it. Treat the file like a password: never paste it in the chat, never commit it; if you lose it, create another configuration. depictio config show prints the file with the token and the storage password masked.
 :::
 
 ## Is your [CLI ready?]{.acc} {.wide}
@@ -146,7 +146,7 @@ write in the **chat**.]{.ds}
 :::
 
 ::: notes
-[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.11. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your tables. If a line starts with a cross, or you got Change your password first, set your password in the browser and run it again; if it still fails, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
+[2:30] Two commands, in the VS Code terminal of the hub. depictio `--version` must read the version the workshop server runs, 1.24.11. Then depictio config check: it reads ~/.depictio/CLI.yaml and checks three things, the three green lines: one, the file is complete; two, the server knows your account; three, the storage accepts your data. If a line starts with a cross, write in the chat and paste the last lines of the output — never the CLI.yaml itself. Francesco helps in the chat.
 :::
 
 ## The CLI runs [where your files are]{.acc} {.wide .nw}

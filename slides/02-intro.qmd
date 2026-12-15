@@ -448,7 +448,7 @@ $ nextflow run ==nf-core/ampliseq==
 
 ::: {.rc4 .fragment style="--c:#9966CC;--t:#f5effb;"}
 
-[[[]{.i .i-ph-pencil-simple-bold}]{.av}[Designer]{.nm}]{.top}
+[[[]{.i .i-ph-pencil-simple-bold}]{.av}[Editor]{.nm}]{.top}
 
 [[]{.i .i-ph-squares-four-bold}[Builds dashboards on a project's data]{}]{.do}
 
@@ -481,5 +481,5 @@ $ nextflow run ==nf-core/ampliseq==
 :::
 
 ::: notes
-[0:45] [CLICKS: designer, creator] Three roles today, and each adds to the one before: a designer also reads, a creator also reads and designs. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters and groups stay with them, and the dashboard stays read only. Episode 1. The designer is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
+[0:45] [CLICKS: editor, creator] Three roles today, and each adds to the one before: an editor also reads, a creator also reads and edits. One person often plays all three. The reader opens a dashboard shared with them, or a public one: a collaborator, the PI, a reviewer, anyone on the web. They change nothing in the project: filters and groups stay with them, and the dashboard stays read only. Episode 1. The editor is a PhD student, a postdoc, a data analyst: what they save is a dashboard, their own copy, never the data: episode 2. The creator holds the data, a core facility, a bioinformatician or a pipeline developer: what they save is a project and its data, from files or a pipeline run: episode 3. That makes three episodes today, then the showcases, where you read again. Depictio's permissions follow the same lines: viewer, editor, owner.
 :::

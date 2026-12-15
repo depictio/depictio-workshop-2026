@@ -1015,3 +1015,29 @@ svg.part-rose { overflow: visible; height: 250px; }
 .reveal .slides section .blocks.focus .bk { opacity: .28; transition: opacity .3s, transform .3s, box-shadow .3s; }
 .reveal .slides section .blocks.focus .bk.fragment.fx { opacity: .28 !important; visibility: visible !important; }
 .reveal .slides section .blocks.focus .bk.fragment.fx.visible { opacity: 1 !important; transform: scale(1.04); box-shadow: 0 0 0 3px var(--c), 0 8px 22px rgba(0,0,0,.14); }
+
+// Mentimeter embeds at their own 16:9, so the frame shows no black bars
+.reveal .menti-live { display: flex; align-items: center; justify-content: center; }
+.reveal .menti-live iframe { width: auto; max-width: 100%; aspect-ratio: 16 / 9; }
+.reveal .menti-live.menti-two { display: grid; }
+.reveal .menti-live.menti-two iframe { width: 100%; height: auto; min-height: 0; align-self: center; }
+// One question: render the embed as a 1280x720 page and scale it down. At the frame's own
+// size Mentimeter overflows (two scrollbars). The clip hides scrollbar gutter and nav arrows;
+// 639x335 is the centre of what stays visible.
+.reveal .menti-live:not(.menti-two) { position: relative; }
+.reveal .menti-live:not(.menti-two) iframe {
+  position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+  min-height: 0; max-width: none; max-height: none; aspect-ratio: auto;
+  clip-path: inset(20px 22px 70px 20px);
+  transform-origin: 639px 335px; transform: translate(-639px, -335px) scale(.655);
+}
+
+// Local deck: the QR code and Menti number sit under a question, so its cards get compact
+// (no icon above the title; the pipeline logos stay).
+.reveal section:has(.mcbox) .qpoll {
+  .opt { gap: 8px; justify-content: center; padding-top: 6px; padding-bottom: 6px; }
+  .ttl { margin: 0; padding: 0 30px; font-size: 22px !important; line-height: 1.2; }
+  .ttl .i { display: none !important; }
+  .nfl img { height: 32px !important; }
+  .sub { margin: 0; }
+}

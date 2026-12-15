@@ -202,7 +202,7 @@ $ depictio ingest \
 :::
 
 ::: notes
-[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the tables to the server; the files stayed where they were. And a dashboard, built from suggested components, not a fixed list: here two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.
+[1:30] What you built. A project file, viralrecon-runs/project.yaml, written by the builder: three runs, four data collections, multiqc, variants, nextclade and the samplesheet, and three links from the samplesheet. One command read it and the folder, and wrote the data to the server; the files stayed where they were. And a dashboard, built from suggested components, not a fixed list: here two filters, on the site and on the Ct value, two cards, the nextclade table at full width, the variants figure and the MultiQC report. Pick a site: the other components follow the links, in the direction they were declared, from the samplesheet to the rest. Here Grenoble: the card reads 18 samples, the nextclade table 17, one sample having no Nextclade result.
 :::
 
 ## A project file [or a template?]{.acc} {.wide}

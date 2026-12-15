@@ -166,7 +166,7 @@
 
 :::
 
-::: code2
+::: {.code2 .fragment fragment-index=1}
 
 [[[]{.i .i-mdi-language-python}Code Mode]{.hd}[editors of the project, if the server allows it]{.sb}]{.hh}
 
@@ -181,7 +181,7 @@ fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
 
 :::
 
-::: {.ex .th}
+::: {.ex .th .fragment fragment-index=2}
 
 [[Group by two columns]{.t}[UI cannot]{.tg}]{.exh}
 
@@ -196,7 +196,7 @@ fig = px.bar(df_modified, x="Phylum", y="count",
 
 :::
 
-::: {.ex .th}
+::: {.ex .th .fragment fragment-index=3}
 
 [[A chart the builder lacks]{.t}[UI cannot]{.tg}]{.exh}
 
@@ -220,9 +220,9 @@ fig = px.pie(df_modified, names="Phylum",
 ::: notes
 [1:30] A figure can be made two ways. In UI Mode you pick the data collection, the type and the columns, with a live preview: that is what everyone does in the exercise.
 
-Code Mode gives the same figure in one line of Python with Plotly Express: df is the data collection.
+[CLICK] Code Mode gives the same figure in one line of Python with Plotly Express: df is the data collection.
 
-And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters. Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are available; the code runs restricted, on the server.
+[CLICK] And it goes where the UI does not. Group by two columns: one line of polars or pandas, here the reads summed per phylum and per habitat, still following the filters. [CLICK] Or a chart the builder does not list, a pie chart here: the UI offers scatter, bar, box, histogram and a dozen more, but no pie. Lines, labels and marks on a figure, you add from the Annotate panel, no code needed. Plotly Express, graph objects, pandas, polars and numpy are available; the code runs restricted, on the server.
 :::
 
 ## Components: [Advanced viz]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
@@ -351,154 +351,57 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 <div class="avg"><div class="rowm"><div class="tile"><img src="assets/advviz/volcano.webp" alt=""><span>Volcano plot</span></div><div class="tile"><img src="assets/advviz/complex_heatmap.webp" alt=""><span>ComplexHeatmap (clustered)</span></div><div class="tile"><img src="assets/advviz/oncoplot.webp" alt=""><span>Oncoplot</span></div><div class="tile"><img src="assets/advviz/sankey.webp" alt=""><span>Sankey (categorical flow)</span></div><div class="tile"><img src="assets/advviz/da_barplot.webp" alt=""><span>Differential-abundance bars (tool)</span></div><div class="tile"><img src="assets/advviz/coverage_track.webp" alt=""><span>Coverage track</span></div><div class="tile"><img src="assets/advviz/cnv_profile.webp" alt=""><span>Copy-number profile</span></div><div class="tile"><img src="assets/advviz/dot_plot.webp" alt=""><span>Dot plot</span></div><div class="tile"><img src="assets/advviz/genome_chord.webp" alt=""><span>Genome chord</span></div><div class="tile"><img src="assets/advviz/molecule_3d.webp" alt=""><span>3D structure</span></div><div class="tile"><img src="assets/advviz/knee_plot.webp" alt=""><span>Knee plot</span></div><div class="tile"><img src="assets/advviz/hmm_logo.webp" alt=""><span>HMM logo</span></div><div class="tile"><img src="assets/advviz/stacked_taxonomy.webp" alt=""><span>Stacked taxonomy</span></div><div class="tile"><img src="assets/advviz/confusion_matrix.webp" alt=""><span>Confusion matrix</span></div><div class="tile"><img src="assets/advviz/damage_profile.webp" alt=""><span>Damage profile</span></div><div class="tile"><img src="assets/advviz/fusion_structure.webp" alt=""><span>Fusion structure</span></div><div class="tile"><img src="assets/advviz/group_compare.webp" alt=""><span>Group comparison</span></div><div class="tile"><img src="assets/advviz/ideogram.webp" alt=""><span>Ideogram</span></div><div class="tile"><img src="assets/advviz/pae_matrix.webp" alt=""><span>Predicted aligned error</span></div><div class="tile"><img src="assets/advviz/profile.webp" alt=""><span>Signal profile</span></div><div class="tile"><img src="assets/advviz/ranked_distribution.webp" alt=""><span>Ranked distribution</span></div><div class="tile"><img src="assets/advviz/record_card.webp" alt=""><span>Record card</span></div><div class="tile"><img src="assets/advviz/scatter_xy.webp" alt=""><span>Scatter (X/Y)</span></div><div class="tile"><img src="assets/advviz/sequence_track.webp" alt=""><span>Sequence track</span></div><div class="tile"><img src="assets/advviz/transcript_structure.webp" alt=""><span>Transcript structure</span></div><div class="tile"><img src="assets/advviz/volcano.webp" alt=""><span>Volcano plot</span></div><div class="tile"><img src="assets/advviz/complex_heatmap.webp" alt=""><span>ComplexHeatmap (clustered)</span></div><div class="tile"><img src="assets/advviz/oncoplot.webp" alt=""><span>Oncoplot</span></div><div class="tile"><img src="assets/advviz/sankey.webp" alt=""><span>Sankey (categorical flow)</span></div><div class="tile"><img src="assets/advviz/da_barplot.webp" alt=""><span>Differential-abundance bars (tool)</span></div><div class="tile"><img src="assets/advviz/coverage_track.webp" alt=""><span>Coverage track</span></div><div class="tile"><img src="assets/advviz/cnv_profile.webp" alt=""><span>Copy-number profile</span></div><div class="tile"><img src="assets/advviz/dot_plot.webp" alt=""><span>Dot plot</span></div><div class="tile"><img src="assets/advviz/genome_chord.webp" alt=""><span>Genome chord</span></div><div class="tile"><img src="assets/advviz/molecule_3d.webp" alt=""><span>3D structure</span></div><div class="tile"><img src="assets/advviz/knee_plot.webp" alt=""><span>Knee plot</span></div><div class="tile"><img src="assets/advviz/hmm_logo.webp" alt=""><span>HMM logo</span></div><div class="tile"><img src="assets/advviz/stacked_taxonomy.webp" alt=""><span>Stacked taxonomy</span></div><div class="tile"><img src="assets/advviz/confusion_matrix.webp" alt=""><span>Confusion matrix</span></div><div class="tile"><img src="assets/advviz/damage_profile.webp" alt=""><span>Damage profile</span></div><div class="tile"><img src="assets/advviz/fusion_structure.webp" alt=""><span>Fusion structure</span></div><div class="tile"><img src="assets/advviz/group_compare.webp" alt=""><span>Group comparison</span></div><div class="tile"><img src="assets/advviz/ideogram.webp" alt=""><span>Ideogram</span></div><div class="tile"><img src="assets/advviz/pae_matrix.webp" alt=""><span>Predicted aligned error</span></div><div class="tile"><img src="assets/advviz/profile.webp" alt=""><span>Signal profile</span></div><div class="tile"><img src="assets/advviz/ranked_distribution.webp" alt=""><span>Ranked distribution</span></div><div class="tile"><img src="assets/advviz/record_card.webp" alt=""><span>Record card</span></div><div class="tile"><img src="assets/advviz/scatter_xy.webp" alt=""><span>Scatter (X/Y)</span></div><div class="tile"><img src="assets/advviz/sequence_track.webp" alt=""><span>Sequence track</span></div><div class="tile"><img src="assets/advviz/transcript_structure.webp" alt=""><span>Transcript structure</span></div></div><div class="rowm r"><div class="tile"><img src="assets/advviz/manhattan.webp" alt=""><span>Manhattan plot</span></div><div class="tile"><img src="assets/advviz/embedding.webp" alt=""><span>Embedding / clustering</span></div><div class="tile"><img src="assets/advviz/sunburst.webp" alt=""><span>Sunburst</span></div><div class="tile"><img src="assets/advviz/upset_plot.webp" alt=""><span>UpSet plot</span></div><div class="tile"><img src="assets/advviz/rarefaction.webp" alt=""><span>Rarefaction curves</span></div><div class="tile"><img src="assets/advviz/genome_view.webp" alt=""><span>Genome view</span></div><div class="tile"><img src="assets/advviz/phylogenetic.webp" alt=""><span>Phylogenetic tree</span></div><div class="tile"><img src="assets/advviz/lollipop.webp" alt=""><span>Lollipop / needle plot</span></div><div class="tile"><img src="assets/advviz/parallel_coordinates.webp" alt=""><span>Parallel coordinates</span></div><div class="tile"><img src="assets/advviz/msa.webp" alt=""><span>Sequence alignment</span></div><div class="tile"><img src="assets/advviz/spatial_cells.webp" alt=""><span>Spatial cells</span></div><div class="tile"><img src="assets/advviz/pedigree.webp" alt=""><span>Pedigree</span></div><div class="tile"><img src="assets/advviz/allele_grid.webp" alt=""><span>Allele grid</span></div><div class="tile"><img src="assets/advviz/contact_map.webp" alt=""><span>Contact map</span></div><div class="tile"><img src="assets/advviz/domain_architecture.webp" alt=""><span>Domain architecture</span></div><div class="tile"><img src="assets/advviz/gene_arrow_track.webp" alt=""><span>Gene arrow track</span></div><div class="tile"><img src="assets/advviz/gsea_running_score.webp" alt=""><span>GSEA running score</span></div><div class="tile"><img src="assets/advviz/metric_ci_bars.webp" alt=""><span>Metric bars with CI</span></div><div class="tile"><img src="assets/advviz/pr_benchmark.webp" alt=""><span>Precision-recall benchmark</span></div><div class="tile"><img src="assets/advviz/ramachandran.webp" alt=""><span>Ramachandran plot</span></div><div class="tile"><img src="assets/advviz/ranked_table.webp" alt=""><span>Ranked table</span></div><div class="tile"><img src="assets/advviz/sashimi.webp" alt=""><span>Splice junctions</span></div><div class="tile"><img src="assets/advviz/secondary_structure.webp" alt=""><span>Secondary structure</span></div><div class="tile"><img src="assets/advviz/signal_matrix.webp" alt=""><span>Signal matrix</span></div><div class="tile"><img src="assets/advviz/manhattan.webp" alt=""><span>Manhattan plot</span></div><div class="tile"><img src="assets/advviz/embedding.webp" alt=""><span>Embedding / clustering</span></div><div class="tile"><img src="assets/advviz/sunburst.webp" alt=""><span>Sunburst</span></div><div class="tile"><img src="assets/advviz/upset_plot.webp" alt=""><span>UpSet plot</span></div><div class="tile"><img src="assets/advviz/rarefaction.webp" alt=""><span>Rarefaction curves</span></div><div class="tile"><img src="assets/advviz/genome_view.webp" alt=""><span>Genome view</span></div><div class="tile"><img src="assets/advviz/phylogenetic.webp" alt=""><span>Phylogenetic tree</span></div><div class="tile"><img src="assets/advviz/lollipop.webp" alt=""><span>Lollipop / needle plot</span></div><div class="tile"><img src="assets/advviz/parallel_coordinates.webp" alt=""><span>Parallel coordinates</span></div><div class="tile"><img src="assets/advviz/msa.webp" alt=""><span>Sequence alignment</span></div><div class="tile"><img src="assets/advviz/spatial_cells.webp" alt=""><span>Spatial cells</span></div><div class="tile"><img src="assets/advviz/pedigree.webp" alt=""><span>Pedigree</span></div><div class="tile"><img src="assets/advviz/allele_grid.webp" alt=""><span>Allele grid</span></div><div class="tile"><img src="assets/advviz/contact_map.webp" alt=""><span>Contact map</span></div><div class="tile"><img src="assets/advviz/domain_architecture.webp" alt=""><span>Domain architecture</span></div><div class="tile"><img src="assets/advviz/gene_arrow_track.webp" alt=""><span>Gene arrow track</span></div><div class="tile"><img src="assets/advviz/gsea_running_score.webp" alt=""><span>GSEA running score</span></div><div class="tile"><img src="assets/advviz/metric_ci_bars.webp" alt=""><span>Metric bars with CI</span></div><div class="tile"><img src="assets/advviz/pr_benchmark.webp" alt=""><span>Precision-recall benchmark</span></div><div class="tile"><img src="assets/advviz/ramachandran.webp" alt=""><span>Ramachandran plot</span></div><div class="tile"><img src="assets/advviz/ranked_table.webp" alt=""><span>Ranked table</span></div><div class="tile"><img src="assets/advviz/sashimi.webp" alt=""><span>Splice junctions</span></div><div class="tile"><img src="assets/advviz/secondary_structure.webp" alt=""><span>Secondary structure</span></div><div class="tile"><img src="assets/advviz/signal_matrix.webp" alt=""><span>Signal matrix</span></div></div></div>
 ```
 
-[49 kinds in the builder today, from microbiome and RNA-seq to genomics and protein structure. Each one reads a data collection that has the right columns.]{.t-cap style="margin-top:2px;"}
+[54 kinds today, from microbiome and RNA-seq to genomics and protein structure. Each one reads a data collection that has the right columns.]{.t-cap style="margin-top:2px;"}
 
 ::: notes
-[0:30] Before how Depictio picks one, here is what exists. Advanced visualisations are ready-made analysis plots, and there are 49 kinds in the builder today: the volcano, the Manhattan plot, clustered heatmaps, embeddings, oncoplots, sunburst and Sankey for taxonomy and flows, UpSet, rarefaction curves, coverage tracks and a genome view, phylogenetic trees, and even protein structure and sequence alignments. You do not need to know them all: the builder shows the ones that fit your table first. This is the same gallery as in the documentation and on the catalog site, where you can browse them at your own pace.
+[0:30] Before how Depictio picks one, here is what exists. Advanced visualisations are ready-made analysis plots, and there are 54 kinds of them today: the volcano, the Manhattan plot, clustered heatmaps, embeddings, oncoplots, sunburst and Sankey for taxonomy and flows, UpSet, rarefaction curves, coverage tracks and a genome view, phylogenetic trees, and even protein structure and sequence alignments. You do not need to know them all: the builder shows the ones that fit your table first. This is the same gallery as in the documentation and on the catalog site, where you can browse them at your own pace.
 :::
 
-## Advanced viz: [which kind fits your table?]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
+## Advanced viz: [a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
 
 ```{=html}
 <style>
-.avk { position: relative; width: 948px; height: 336px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; }
-.avk * { box-sizing: border-box; }
-.avk .mono { font-family: "JetBrains Mono", Menlo, monospace; }
-.avk .dty { font-family: Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 13px; border-radius: 5px; padding: 0 7px; line-height: 21px; white-space: nowrap; }
-.avk .dty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
-.avk .dty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
-.avk .strip { position: absolute; left: 0; top: 0; width: 948px; height: 44px; border: 2px solid #12b886; border-radius: 10px; background: #e6faf3; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; }
-.avk .strip b { font-size: 15px; color: #0b8a66; margin-right: 4px; }
-.avk .strip .c { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 8px; border-radius: 7px; border: 1.5px solid #ced4da; background: #fff; font-size: 14px; }
-.avk .kh { position: absolute; top: 50px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #868e96; }
-.avk .kname { position: absolute; left: 0; width: 122px; height: 62px; display: flex; align-items: center; font-size: 15px; font-weight: 700; line-height: 17px; }
-.avk .cell { position: absolute; width: 238px; height: 62px; border: 2px solid; border-radius: 9px; padding: 3px 6px 0; }
-.avk .cell .role { font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap; }
-.avk .cell .pl { display: flex; gap: 4px; align-items: center; margin-top: 2px; }
-.avk .cell .pl span { font-size: 12.5px; font-weight: 700; line-height: 22px; padding: 0 5px; border-radius: 5px; white-space: nowrap; }
-.avk .cell .pl .f { background: #fff; border: 1px solid #ced4da; color: #495057; font-weight: 600; }
-.avk .pl .ok { background: #12b886; color: #fff; }
-.avk .pl .no { background: #e03131; color: #fff; }
-.avk .pl .any { background: #e9ecef; color: #495057; }
-.avk .cell.ok { background: #e6faf3; border-color: #12b886; }
-.avk .cell.half { background: #fff4e0; border-color: #f59f00; border-style: dashed; }
-.avk .cell.shape { background: #edf2ff; border-color: #748ffc; border-style: dashed; }
-.avk .sc { position: absolute; left: 856px; width: 92px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: #f1f3f5; color: #495057; }
-.avk .sc b { font-size: 24px; line-height: 26px; }
-.avk .sc small { font-size: 12px; font-weight: 700; }
-.avk .sc.rec { background: var(--adv); color: #fff; }
-.avk .kmore { position: absolute; left: 0; top: 298px; font-size: 13.5px; color: #868e96; }
-.avk-l { width: 948px; margin: 6px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 16.5px; line-height: 1.4; }
-.avk-l .t { font-weight: 600; color: #1c1c2e; }
-.avk-l .r { display: flex; align-items: center; gap: 22px; margin-top: 6px; font-size: 15px; white-space: nowrap; }
-.avk-l .r > span { display: flex; align-items: center; gap: 7px; }
-.avk-l .pp { font-size: 13px; font-weight: 700; line-height: 22px; padding: 0 7px; border-radius: 5px; color: #fff; }
-.avk-l .pp.ok { background: #12b886; } .avk-l .pp.no { background: #e03131; } .avk-l .pp.any { background: #e9ecef; color: #495057; }
+.avb { position: relative; width: 948px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; }
+.avb * { box-sizing: border-box; }
+.avb .m { font-family: "JetBrains Mono", Menlo, monospace; }
+.avb .ty { font-family: Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 13px; border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+.avb .s { background: #e7f0ff; color: #3b5bdb; } .avb .f { background: #fff0e0; color: #d9480f; }
+.avb .box { position: absolute; border: 2px solid #e4e6f0; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.avb .lab { position: absolute; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #868e96; }
+.avb .pcol { position: absolute; display: flex; align-items: center; justify-content: space-between; border-radius: 10px; padding: 0 14px; border: 2px solid #96e0c8; background: #e6faf3; color: #0b8a66; font-size: 19px; font-weight: 700; }
+.avb .pcol.off { border-color: #e9ecef; background: #f8f9fa; color: #adb5bd; }
+.avb .pcol.off .ty { opacity: .5; }
+.avb .prole { position: absolute; border-radius: 10px; border: 2px solid #f3b6cc; background: #fdf0f5; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 18px; font-weight: 700; color: #a61e4d; }
+.avb .prole.any { border-style: dashed; border-color: #91a7ff; background: #edf2ff; color: #364fc7; }
+.avb .prole.miss { border-style: dashed; border-color: #f59f00; background: #fff4e0; color: #b35c00; }
+.avb svg.w { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.avb svg.w path { fill: none; stroke: #12b886; stroke-width: 3; stroke-linecap: round; }
+.avb svg.w path.d { stroke: #748ffc; stroke-dasharray: 7 6; } .avb svg.w path.x { stroke: #f59f00; stroke-dasharray: 3 7; }
+.avb .score { position: absolute; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 800; font-size: 30px; background: #D6336C; color: #fff; }
+.avb .score small { font-size: 15px; font-weight: 700; }
+.avb .score.low { background: #f1f3f5; color: #495057; }
+.avb .foot { position: absolute; left: 0; width: 948px; text-align: center; font-size: 20px; font-weight: 600; }
+.avb .lay { position: absolute; left: 0; top: 0; width: 948px; height: 100%; }
 </style>
-<div class="avk"><div class="strip"><b>Your table: ancombc_results</b><span class="c mono">id<i class="dty s">String</i></span><span class="c mono">contrast<i class="dty s">String</i></span><span class="c mono">lfc<i class="dty f">Float64</i></span><span class="c mono">q_val<i class="dty f">Float64</i></span><span class="c mono">&hellip;</span></div>
-<div class="kh" style="left:124px;">Each kind needs these columns: found in your table, then checked</div><div class="kh" style="left:856px;">Score</div>
-<div class="fragment" data-fragment-index="1"><div class="kname" style="top:70px;">Volcano plot</div><div class="cell ok" style="left:124px;top:70px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:70px;"><div class="role mono">effect_size</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:612px;top:70px;"><div class="role mono">significance</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div>
-<div class="kname" style="top:136px;">Differential-abundance bars</div><div class="cell ok" style="left:124px;top:136px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:136px;"><div class="role mono">contrast</div><div class="pl"><span class="f mono">&larr; contrast</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:612px;top:136px;"><div class="role mono">lfc</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div>
-<div class="kname" style="top:202px;">Scatter (X/Y)</div><div class="cell shape" style="left:124px;top:202px;"><div class="role mono">x</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="any">any</span></div></div><div class="cell shape" style="left:368px;top:202px;"><div class="role mono">y</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="any">any</span></div></div><div class="cell shape" style="left:612px;top:202px;"><div class="role mono">label</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="any">any</span></div></div>
-<div class="kname" style="top:268px;">MA plot</div><div class="cell ok" style="left:124px;top:268px;"><div class="role mono">feature_id</div><div class="pl"><span class="f mono">&larr; id</span><span class="ok">String &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell ok" style="left:368px;top:268px;"><div class="role mono">log2_fold_change</div><div class="pl"><span class="f mono">&larr; lfc</span><span class="ok">Float64 &#10003;</span><span class="ok">name &#10003;</span></div></div><div class="cell half" style="left:612px;top:268px;"><div class="role mono">avg_log_intensity</div><div class="pl"><span class="f mono">&larr; q_val</span><span class="ok">Float64 &#10003;</span><span class="no">name &#10007;</span></div></div>
-</div>
-<div class="fragment" data-fragment-index="2"><div class="sc rec" style="top:70px;"><b>1.00</b><small>recommended</small></div><div class="sc rec" style="top:136px;"><b>1.00</b><small>recommended</small></div><div class="sc rec" style="top:202px;"><b>0.80</b><small>recommended</small></div><div class="sc " style="top:268px;"><b>0.75</b><small>capped</small></div></div>
-</div>
-<div class="avk-l">
-<div><span class="t">Each column is checked twice.</span> <b>Type</b>: does its type fit (text or number)? <b>Name</b>: is it a name the kind knows, such as lfc or log2fc for an effect size? 45 more kinds are checked the same way.</div>
-<div class="r"><span><i class="pp ok">&#10003;</i>fits</span><span><i class="pp no">&#10007;</i>does not fit</span><span><i class="pp any">any</i>no name needed</span><span style="color:#1c1c2e;font-weight:600;">Score: average, 1 type and name, 0.5 type only. From 0.8: recommended</span></div>
+<style>
+.avb .brole { position: absolute; left: 330px; width: 318px; height: 76px; border-radius: 11px; border: 2px solid #f3b6cc; background: #fdf0f5; padding: 8px 12px 0; }
+.avb .brole .h { display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 700; color: #a61e4d; line-height: 24px; }
+.avb .brole .k { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: #5b5b7a; white-space: nowrap; line-height: 22px; }
+.avb .brole .k i { font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #868e96; margin-right: 2px; }
+.avb .brole .k b { background: #12b886; color: #fff; border-radius: 5px; padding: 0 7px; font-weight: 700; }
+.avb .brole.any { border-style: dashed; border-color: #91a7ff; background: #edf2ff; } .avb .brole.any .h { color: #364fc7; }
+.avb .brole.miss { border-style: dashed; border-color: #f59f00; background: #fff4e0; } .avb .brole.miss .h { color: #b35c00; }
+.avb .brole.miss .k em { font-style: normal; font-weight: 800; color: #b35c00; }
+</style>
+<div class="avb" style="height:408px;">
+<div class="fragment fade-out" data-fragment-index="0"><div class="lay"><div class="lab" style="left:16px;top:36px;">Your table</div><div class="pcol m" style="font-size:19px;left:16px;top:66px;width:220px;height:46px;">id<i class="ty s">text</i></div><div class="pcol m" style="font-size:19px;left:16px;top:120px;width:220px;height:46px;">contrast<i class="ty s">text</i></div><div class="pcol m" style="font-size:19px;left:16px;top:174px;width:220px;height:46px;">lfc<i class="ty f">number</i></div><div class="pcol m" style="font-size:19px;left:16px;top:228px;width:220px;height:46px;">p_val<i class="ty f">number</i></div><div class="pcol m" style="font-size:19px;left:16px;top:282px;width:220px;height:46px;">q_val<i class="ty f">number</i></div><div style="position:absolute;left:330px;top:18px;display:flex;align-items:baseline;gap:10px;white-space:nowrap;"><b style="font-size:30px;font-weight:800;line-height:38px;color:#D6336C;">Volcano plot</b><span style="font-size:17px;color:#868e96;">needs</span></div><svg class="w" width="948" height="400" viewBox="0 0 948 400"><path class="" d="M236 89 C283.0 89 283.0 104 330 104"/><path class="" d="M236 197 C283.0 197 283.0 198 330 198"/><path class="" d="M236 305 C283.0 305 283.0 292 330 292"/></svg><div class="brole " style="top:66px;"><div class="h m">feature_id<i class="ty s">text</i></div><div class="k m"><i>known</i><b>id</b><span>gene, symbol, name…</span></div></div><div class="brole " style="top:160px;"><div class="h m">effect_size<i class="ty f">number</i></div><div class="k m"><i>known</i><b>lfc</b><span>log2fc, logfc, fc…</span></div></div><div class="brole " style="top:254px;"><div class="h m">significance<i class="ty f">number</i></div><div class="k m"><i>known</i><b>q_val</b><span>padj, fdr, pvalue…</span></div></div><div class="box" style="left:676px;top:66px;width:272px;height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;"><svg width="216" height="144" viewBox="0 0 168 112"><g stroke="#adb5bd" stroke-width="1.2" stroke-dasharray="4 3"><line x1="56" y1="4" x2="56" y2="102"/><line x1="112" y1="4" x2="112" y2="102"/><line x1="2" y1="88" x2="166" y2="88"/></g><circle cx="26" cy="66" r="4" fill="#5c7cfa"/><circle cx="20" cy="40" r="4" fill="#5c7cfa"/><circle cx="40" cy="76" r="4" fill="#5c7cfa"/><circle cx="12" cy="20" r="4" fill="#5c7cfa"/><circle cx="32" cy="55" r="4" fill="#5c7cfa"/><circle cx="126" cy="70" r="4" fill="#e03131"/><circle cx="140" cy="44" r="4" fill="#e03131"/><circle cx="154" cy="24" r="4" fill="#e03131"/><circle cx="132" cy="82" r="4" fill="#e03131"/><circle cx="146" cy="60" r="4" fill="#e03131"/><circle cx="76" cy="96" r="4" fill="#ced4da"/><circle cx="84" cy="98" r="4" fill="#ced4da"/><circle cx="92" cy="95" r="4" fill="#ced4da"/><circle cx="68" cy="90" r="4" fill="#ced4da"/><circle cx="100" cy="91" r="4" fill="#ced4da"/></svg><b style="font-size:24px;font-weight:800;color:#D6336C;">Volcano plot</b></div><div class="score" style="left:676px;top:276px;width:272px;height:54px;">1.00<small>recommended</small></div><div class="foot" style="top:346px;">Right type <b>and</b> a known name: filled in for you.</div></div></div>
+<div class="fragment fade-in" data-fragment-index="0"><div class="lay"><div class="lab" style="left:16px;top:36px;">Your table</div><div class="pcol m" style="font-size:19px;left:16px;top:66px;width:220px;height:46px;">id<i class="ty s">text</i></div><div class="pcol m" style="font-size:19px;left:16px;top:120px;width:220px;height:46px;">contrast<i class="ty s">text</i></div><div class="pcol m" style="font-size:19px;left:16px;top:174px;width:220px;height:46px;">lfc<i class="ty f">number</i></div><div class="pcol m" style="font-size:19px;left:16px;top:228px;width:220px;height:46px;">p_val<i class="ty f">number</i></div><div class="pcol m" style="font-size:19px;left:16px;top:282px;width:220px;height:46px;">q_val<i class="ty f">number</i></div><div style="position:absolute;left:330px;top:18px;display:flex;align-items:baseline;gap:10px;white-space:nowrap;"><b style="font-size:30px;font-weight:800;line-height:38px;color:#868e96;">Manhattan plot</b><span style="font-size:17px;color:#868e96;">needs</span></div><svg class="w" width="948" height="400" viewBox="0 0 948 400"><path class="d" d="M236 251 C283.0 251 283.0 292 330 292"/></svg><div class="brole miss" style="top:66px;"><div class="h m">chr<i class="ty s">text</i></div><div class="k m"><i>known</i><span>chr, chrom…</span><em>none here</em></div></div><div class="brole miss" style="top:160px;"><div class="h m">pos<i class="ty f">whole number</i></div><div class="k m"><i>known</i><span>pos, bp…</span><em>none here</em></div></div><div class="brole any" style="top:254px;"><div class="h m">score<i class="ty f">number</i></div><div class="k m"><i>known</i><span>p, pvalue, score…</span></div></div><div class="box" style="left:676px;top:66px;width:272px;height:200px;display:flex;align-items:center;justify-content:center;opacity:.85;flex-direction:column;gap:6px;"><svg width="216" height="144" viewBox="0 0 168 112"><path d="M6 6V102H162" fill="none" stroke="#adb5bd" stroke-width="1.4"/><line x1="6" y1="34" x2="162" y2="34" stroke="#adb5bd" stroke-dasharray="4 3"/><circle cx="14" cy="88" r="4" fill="#ced4da"/><circle cx="22" cy="80" r="4" fill="#ced4da"/><circle cx="30" cy="92" r="4" fill="#ced4da"/><circle cx="38" cy="70" r="4" fill="#ced4da"/><circle cx="48" cy="84" r="4" fill="#ced4da"/><circle cx="56" cy="90" r="4" fill="#ced4da"/><circle cx="66" cy="62" r="4" fill="#ced4da"/><circle cx="74" cy="86" r="4" fill="#ced4da"/><circle cx="84" cy="40" r="4" fill="#ced4da"/><circle cx="90" cy="18" r="4" fill="#ced4da"/><circle cx="98" cy="78" r="4" fill="#ced4da"/><circle cx="108" cy="90" r="4" fill="#ced4da"/><circle cx="116" cy="72" r="4" fill="#ced4da"/><circle cx="126" cy="84" r="4" fill="#ced4da"/><circle cx="134" cy="56" r="4" fill="#ced4da"/><circle cx="144" cy="88" r="4" fill="#ced4da"/><circle cx="152" cy="76" r="4" fill="#ced4da"/></svg><b style="font-size:24px;font-weight:800;color:#868e96;">Manhattan plot</b></div><div class="score low" style="left:676px;top:276px;width:272px;height:54px;">0.45<small>does not fit</small></div><div class="foot" style="top:346px;">No chromosome, no position: this table cannot draw it.</div></div></div>
+<div class="foot" style="top:380px;font-size:15px;font-weight:500;color:#868e96;">Each role: a column of the right <b>type</b>, ideally under a <b>known name</b>. From 0.8, the kind is recommended.</div>
 </div>
 ```
 
 ::: notes
-[0:40] [CLICKS: what each kind needs, the scores] You pick a data collection, and Depictio compares its columns with every kind of advanced viz. Each kind needs a few columns, here in the cells: the volcano plot a feature, an effect size and a significance. Next to each role you see the column of your table that fills it, then two checks: its type, String or Float, and its name. Green fits, red does not. For the volcano plot id, lfc and q_val all fit on both checks. The scatter only asks for the shape: two numbers and a label, any name will do. The MA plot needs an average intensity: q_val is a number, so the type fits, but no column is named like an intensity, so the name check is red. [CLICK] A column with type and name scores 1, type only 0.5, and the score of the kind is the average, but a kind with a role no name matches is capped at 0.75. So the volcano plot and the bars score 1, the scatter 0.8 on the shape of the table, and the MA plot 0.75. From 0.8 a kind is recommended; the others stay in the list and you can still pick them. The next slide shows why the volcano plot fits.
-:::
-
-## Advanced viz: [why the volcano fits: a schema in, a plot out]{.acc} {.wide pill="Edit mode" pill-icon="mdi-chart-scatter-plot-hexbin"}
-
-```{=html}
-<style>
-.avi { position: relative; width: 948px; height: 322px; margin: 10px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --adv: #D6336C; --dc: #12b886; --act: #228be6; }
-.avi * { box-sizing: border-box; }
-.avi .mono { font-family: "JetBrains Mono", Menlo, monospace; }
-.avi .ty { font-family: Inter, sans-serif; font-style: normal; font-weight: 600; font-size: 12.5px; border-radius: 5px; padding: 0 6px; line-height: 19px; white-space: nowrap; }
-.avi .ty.s { background: #e7f0ff; color: #3b5bdb; border: 1px solid #b6ccff; }
-.avi .ty.f { background: #fff0e0; color: #d9480f; border: 1px solid #ffc999; }
-.avi svg.ar { position: absolute; top: 0; left: 0; width: 948px; height: 322px; pointer-events: none; overflow: visible; }
-.avi .ar path.lk { fill: none; stroke: var(--dc); stroke-width: 2.2; }
-.avi .ar circle { fill: var(--dc); }
-.avi .ar path.hd2 { fill: none; stroke: #adb5bd; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.avi .icol { position: absolute; border: 1.5px solid #96e0c8; background: #e6faf3; border-radius: 6px; padding: 0 8px; font-size: 15px; color: #0b8a66; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.avi .icol.off { border-color: #dee2e6; background: #f8f9fa; color: #868e96; }
-.avi .rl { position: absolute; border: 1.5px solid #f3b6cc; background: #fdf0f5; border-radius: 8px; padding: 6px 12px; }
-.avi .rl b { font-size: 16px; color: #a61e4d; line-height: 22px; }
-.avi .rl small { display: block; font-size: 13px; color: #495057; line-height: 19px; margin-top: 3px; font-family: Inter, sans-serif; }
-.avi .sc { font-size: 15px; font-weight: 700; color: var(--adv); background: #fff; border: 1.5px solid var(--adv); border-radius: 8px; padding: 1px 9px; }
-
-.avi .cd { position: absolute; top: 6px; height: 300px; background: #fff; border: 2px solid var(--bc); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
-.avi .n { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-.avi .hd { height: 40px; padding: 0 14px 0 20px; display: flex; align-items: center; font-weight: 700; font-size: 17px; background: color-mix(in srgb, var(--bc) 12%, #fff); border-radius: 10px 10px 0 0; border-bottom: 1px solid color-mix(in srgb, var(--bc) 35%, #fff); }
-.avi .hd .sc { margin-left: auto; }
-.avi .tn { position: absolute; left: 18px; top: 52px; font-size: 15px; font-weight: 600; color: #0b8a66; }
-.avi .oy { position: absolute; left: 14px; right: 14px; height: 28px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.avi .oy .ax { width: 44px; color: #868e96; font-size: 13px; }
-.avi .oy .arrow { color: #adb5bd; }
-.avi .out { position: absolute; left: 30px; top: 48px; width: 168px; height: 118px; }
-.avi .out .th { stroke: #868e96; stroke-width: 1.2; stroke-dasharray: 4 3; } .avi .out .ns { fill: #ced4da; } .avi .out .up { fill: #e03131; } .avi .out .dn { fill: #5c7cfa; }
-
-</style>
-<div class="avi">
-<div class="cd" style="left:0;width:216px;--bc:var(--dc);"><span class="n">1</span>
-<div class="hd">Your table (in)</div>
-<div class="tn mono">ancombc_results</div>
-<div class="icol mono" style="left:12px;width:190px;height:30px;top:88px;">id<i class="ty s">String</i></div>
-<div class="icol mono" style="left:12px;width:190px;height:30px;top:124px;">contrast<i class="ty s">String</i></div>
-<div class="icol mono" style="left:12px;width:190px;height:30px;top:160px;">lfc<i class="ty f">Float64</i></div>
-<div class="icol mono" style="left:12px;width:190px;height:30px;top:196px;">q_val<i class="ty f">Float64</i></div>
-<div class="icol mono off" style="left:12px;width:190px;height:30px;top:232px;">&hellip;</div>
-</div>
-<div class="fragment" data-fragment-index="1">
-<svg class="ar" viewBox="0 0 948 322"><path class="lk" d="M204 109 C262 109 262 93 312 93"/><circle cx="204" cy="109" r="4"/><path class="lk" d="M204 181 C262 181 262 153 312 153"/><circle cx="204" cy="181" r="4"/><path class="lk" d="M204 217 C262 217 262 213 312 213"/><circle cx="204" cy="217" r="4"/></svg>
-<div class="cd" style="left:308px;width:372px;--bc:var(--adv);"><span class="n">2</span>
-<div class="hd">Volcano plot expects<span class="fragment sc" data-fragment-index="2">fit score 1.00</span></div>
-<div class="rl mono" style="left:14px;right:14px;top:54px;height:58px;"><b>feature_id</b> <i class="ty s" style="margin-left:6px;">String</i><small>known names: id, gene, symbol&hellip;</small></div>
-<div class="rl mono" style="left:14px;right:14px;top:116px;height:58px;"><b>effect_size</b> <i class="ty f" style="margin-left:6px;">Float</i><small>known names: lfc, log2fc, fc&hellip;</small></div>
-<div class="rl mono" style="left:14px;right:14px;top:178px;height:58px;"><b>significance</b> <i class="ty f" style="margin-left:6px;">Float</i><small>known names: q_val, padj, fdr&hellip;</small></div>
-<div style="position:absolute;left:16px;right:14px;top:250px;font-size:13.5px;color:#868e96;">Each kind declares the types and names it needs.</div>
-</div>
-</div>
-<div class="fragment" data-fragment-index="2">
-<svg class="ar" viewBox="0 0 948 322"><path class="hd2" d="M688 156 H706 M698 147 L707 156 L698 165"/></svg>
-<div class="cd" style="left:712px;width:236px;--bc:var(--adv);"><span class="n">3</span>
-<div class="hd">Plot (out)</div>
-<svg class="out" viewBox="0 0 168 118"><line class="th" x1="56" y1="4" x2="56" y2="104"/><line class="th" x1="112" y1="4" x2="112" y2="104"/><line class="th" x1="2" y1="92" x2="166" y2="92"/><g class="ns"><circle cx="76" cy="96" r="3"/><circle cx="84" cy="98" r="3"/><circle cx="92" cy="95" r="3"/></g><g class="dn"><circle cx="26" cy="66" r="3.5"/><circle cx="20" cy="40" r="3.5"/><circle cx="40" cy="76" r="3.5"/><circle cx="12" cy="20" r="3.5"/></g><g class="up"><circle cx="126" cy="70" r="3.5"/><circle cx="140" cy="44" r="3.5"/><circle cx="154" cy="24" r="3.5"/><circle cx="132" cy="84" r="3.5"/></g></svg>
-<div class="oy mono" style="top:172px;"><span class="ax">x</span>lfc<i class="ty f">Float64</i></div>
-<div class="oy mono" style="top:204px;"><span class="ax">y</span>q_val<i class="ty f">Float64</i></div>
-<div class="oy mono" style="top:236px;"><span class="ax">label</span>id<i class="ty s">String</i></div>
-</div>
-</div>
-</div>
-```
-
-```{=html}
-<style>
-.avl { width: 948px; margin: 14px auto 0; font-family: Inter, sans-serif; color: #495057; font-size: 17px; line-height: 1.4; }
-.avl .t { font-weight: 600; color: #1c1c2e; }
-.avl .r { display: flex; align-items: center; gap: 26px; margin-top: 8px; }
-.avl .r > span { display: flex; align-items: center; gap: 9px; }
-.avl .v { display: inline-block; min-width: 40px; text-align: center; font-weight: 800; border-radius: 8px; padding: 1px 8px; border: 1.5px solid; }
-.avl .v1 { color: #fff; background: #D6336C; border-color: #D6336C; }
-.avl .v5 { color: #a61e4d; background: #fdf0f5; border-color: #f3b6cc; }
-.avl .v0 { color: #868e96; background: #f1f3f5; border-color: #dee2e6; }
-</style>
-<div class="avl">
-<div><span class="t">A kind declares the types and names it needs for each role.</span> Fit score: the best column per role, averaged.</div>
-<div class="r"><span><i class="v v1">1</i>type and name fit</span><span><i class="v v5">0.5</i>only the type fits</span><span><i class="v v0">0</i>wrong type</span></div>
-</div>
-```
-
-::: notes
-[0:45] Think of an advanced viz as a function: a schema in, a plot out. Each kind declares the columns it needs, with a type and the names it knows. The volcano plot needs three roles: a feature, text, with names such as id or gene; an effect size, a number named lfc, log2fc or fc; and a significance, a number named q_val, padj or fdr. Depictio compares the schema of your table with these roles: the type of each column, and its name. Here id, lfc and q_val each fit a role, so the volcano plot scores 1. A column with the right type but an unknown name gives 0.5, a wrong type gives 0, and the score is the average over the roles. From 0.8 a kind is recommended; the others stay pickable. The columns found are filled in for you, and the output is the plot, with its own controls.
+[0:50] [CLICK: Manhattan plot] Think of an advanced viz as a function: a schema in, a plot out. Each kind lists the columns it needs, each with a type and a list of names it knows. Depictio reads your table and looks for both. The volcano plot needs a feature, an effect size and a significance: id, lfc and q_val have the right type and a known name, so they are filled in and the score is 1. [CLICK] A Manhattan plot is for positions on a genome: it needs a chromosome and a position, a whole number. This table has neither, not even a column of whole numbers, so the kind scores 0.45 and cannot be drawn from it. The builder runs this check on every kind and lists the best first.
 :::
 
 ## Components: [KPI and filters]{.acc} {.port pill="Edit mode" pill-icon="mdi-puzzle-outline"}
@@ -614,43 +517,43 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 
 ```{=html}
 <style>
-.ci { position: relative; width: 948px; height: 304px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --int: #8BC34A; --car: #45B8AC; }
-.ci * { box-sizing: border-box; }
-.ci .pn { position: absolute; top: 6px; height: 292px; background: #fff; border: 2px solid var(--bc); border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-.ci .nb { position: absolute; top: -13px; left: -13px; width: 28px; height: 28px; border-radius: 50%; background: var(--bc); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 2; }
-.ci .cfh { margin: 12px 18px 0; font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-.ci .cfh .i, .ci .cfl .i { font-size: 20px; color: #5b8a1f; }
-.ci .cfl { margin: 10px 18px 4px; font-weight: 700; font-size: 14.5px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
-.ci .cfl .i { font-size: 17px; }
-.ci .sel { margin: 0 18px; height: 34px; border: 1.5px solid #ced4da; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; color: #adb5bd; background: #fff; }
-.ci .sel i { font-style: normal; font-size: 18px; color: #868e96; }
-.ci .sel.on { border-color: var(--int); box-shadow: 0 0 0 3px color-mix(in srgb, var(--int) 25%, #fff); }
-.ci .chip { line-height: 22px; background: color-mix(in srgb, var(--int) 22%, #fff); border: 1.5px solid var(--int); color: #3b5d0c; font-weight: 700; border-radius: 6px; padding: 0 8px; font-size: 14px; }
-.ci .chip b { margin-left: 7px; font-weight: 700; }
-.ci .rs { position: relative; margin: 8px 26px 4px; height: 8px; border-radius: 4px; background: #e9ecef; }
-.ci .rs .rg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--int); }
-.ci .rs .hd { position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--int); }
-.ci .rv { display: flex; justify-content: space-between; margin: 8px 18px 0; font-size: 13.5px; color: #868e96; }
-.ci .kt { position: absolute; top: 0; width: 204px; height: 244px; }
-.ci .kti { position: absolute; top: 14px; right: 14px; font-size: 38px; color: color-mix(in srgb, var(--car) 38%, #fff); line-height: 1; }
-.ci .ktt { position: absolute; left: 16px; top: 14px; font-weight: 700; font-size: 15px; }
-.ci .kth { position: absolute; left: 16px; top: 38px; font-weight: 800; font-size: 46px; line-height: 1.1; letter-spacing: -.5px; }
-.ci .kts { position: absolute; left: 16px; top: 92px; font-size: 13.5px; color: #868e96; }
-.ci .kt::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #dee2e6; border-radius: 12px; }
-.ci .bxp { position: absolute; left: 16px; right: 16px; top: 160px; height: 22px; }
-.ci .bxp .ln { position: absolute; top: 10px; height: 2px; background: #343a40; }
-.ci .bxp .bx { position: absolute; top: 2px; bottom: 2px; background: color-mix(in srgb, var(--car) 55%, #fff); border: 2px solid #343a40; border-radius: 2px; }
-.ci .bxp .md { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #212529; }
-.ci .bxl { position: absolute; left: 16px; right: 16px; top: 190px; display: flex; justify-content: space-between; font-size: 13.5px; color: #868e96; }
-.ci .bxl b { color: #1c1c2e; font-weight: 700; }
-.ci .hst { position: absolute; left: 16px; right: 16px; top: 128px; height: 64px; display: flex; align-items: flex-end; gap: 4px; }
-.ci .hst span { flex: 1; background: color-mix(in srgb, var(--car) 70%, #5c7cfa); border-radius: 2px 2px 0 0; min-height: 2px; }
-.ci .bl2 { position: absolute; left: 16px; right: 16px; top: 140px; display: flex; flex-direction: column; gap: 9px; }
-.ci .bl2 div { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
-.ci .bl2 em { font-style: normal; width: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ci .bl2 .tr { flex: 1; height: 10px; border-radius: 5px; background: #e9ecef; position: relative; }
-.ci .bl2 .tr span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--car); }
-.ci .bl2 u { text-decoration: none; color: #868e96; width: 22px; text-align: right; }
+.cardint { position: relative; width: 948px; height: 304px; margin: 8px auto 0; font-family: Inter, sans-serif; color: #1c1c2e; --int: #8BC34A; --car: #45B8AC; }
+.cardint * { box-sizing: border-box; }
+.cardint .pn { position: absolute; top: 6px; height: 292px; background: #fff; border: 2px solid var(--bc); border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.cardint .nb { position: absolute; top: -13px; left: -13px; width: 28px; height: 28px; border-radius: 50%; background: var(--bc); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.cardint .cfh { margin: 12px 18px 0; font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.cardint .cfh .i, .cardint .cfl .i { font-size: 20px; color: #5b8a1f; }
+.cardint .cfl { margin: 10px 18px 4px; font-weight: 700; font-size: 14.5px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.cardint .cfl .i { font-size: 17px; }
+.cardint .sel { margin: 0 18px; height: 34px; border: 1.5px solid #ced4da; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; color: #adb5bd; background: #fff; }
+.cardint .sel i { font-style: normal; font-size: 18px; color: #868e96; }
+.cardint .sel.on { border-color: var(--int); box-shadow: 0 0 0 3px color-mix(in srgb, var(--int) 25%, #fff); }
+.cardint .chip { line-height: 22px; background: color-mix(in srgb, var(--int) 22%, #fff); border: 1.5px solid var(--int); color: #3b5d0c; font-weight: 700; border-radius: 6px; padding: 0 8px; font-size: 14px; }
+.cardint .chip b { margin-left: 7px; font-weight: 700; }
+.cardint .rs { position: relative; margin: 8px 26px 4px; height: 8px; border-radius: 4px; background: #e9ecef; }
+.cardint .rs .rg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--int); }
+.cardint .rs .hd { position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--int); }
+.cardint .rv { display: flex; justify-content: space-between; margin: 8px 18px 0; font-size: 13.5px; color: #868e96; }
+.cardint .kt { position: absolute; top: 0; width: 204px; height: 244px; }
+.cardint .kti { position: absolute; top: 14px; right: 14px; font-size: 38px; color: color-mix(in srgb, var(--car) 38%, #fff); line-height: 1; }
+.cardint .ktt { position: absolute; left: 16px; top: 14px; font-weight: 700; font-size: 15px; }
+.cardint .kth { position: absolute; left: 16px; top: 38px; font-weight: 800; font-size: 46px; line-height: 1.1; letter-spacing: -.5px; }
+.cardint .kts { position: absolute; left: 16px; top: 92px; font-size: 13.5px; color: #868e96; }
+.cardint .kt::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #dee2e6; border-radius: 12px; }
+.cardint .bxp { position: absolute; left: 16px; right: 16px; top: 160px; height: 22px; }
+.cardint .bxp .ln { position: absolute; top: 10px; height: 2px; background: #343a40; }
+.cardint .bxp .bx { position: absolute; top: 2px; bottom: 2px; background: color-mix(in srgb, var(--car) 55%, #fff); border: 2px solid #343a40; border-radius: 2px; }
+.cardint .bxp .md { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #212529; }
+.cardint .bxl { position: absolute; left: 16px; right: 16px; top: 190px; display: flex; justify-content: space-between; font-size: 13.5px; color: #868e96; }
+.cardint .bxl b { color: #1c1c2e; font-weight: 700; }
+.cardint .hst { position: absolute; left: 16px; right: 16px; top: 128px; height: 64px; display: flex; align-items: flex-end; gap: 4px; }
+.cardint .hst span { flex: 1; background: color-mix(in srgb, var(--car) 70%, #5c7cfa); border-radius: 2px 2px 0 0; min-height: 2px; }
+.cardint .bl2 { position: absolute; left: 16px; right: 16px; top: 140px; display: flex; flex-direction: column; gap: 9px; }
+.cardint .bl2 div { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.cardint .bl2 em { font-style: normal; width: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardint .bl2 .tr { flex: 1; height: 10px; border-radius: 5px; background: #e9ecef; position: relative; }
+.cardint .bl2 .tr span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--car); }
+.cardint .bl2 u { text-decoration: none; color: #868e96; width: 22px; text-align: right; }
 .ci-k { width: 948px; margin: 12px auto 0; display: flex; gap: 16px; font-family: Inter, sans-serif; }
 .ci-k .it { flex: 1; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--bc); background: color-mix(in srgb, var(--bc) 9%, #fff); }
 .ci-k .tl { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--bc); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; }
@@ -658,7 +561,7 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 .ci-k .nm small { font-weight: 600; font-size: 15px; color: #495057; }
 .ci-k .ds { font-size: 15px; line-height: 20px; color: #495057; }
 </style>
-<div class="ci">
+<div class="cardint">
 <div class="pn" style="left:0;width:268px;--bc:#8BC34A;"><span class="nb">1</span><div class="cfh"><span class="i i-mdi-filter-variant"></span>Filters</div><div class="cfl"><span class="i i-mdi-flask-outline"></span>Habitat</div><div class="sel"><span>Select habitat&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-test-tube"></span>Sample ID</div><div class="sel"><span>Select sample&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-chart-bell-curve"></span>Shannon diversity</div><div class="rs"><span class="rg"></span><span class="hd" style="left:0"></span><span class="hd" style="right:0"></span></div><div class="rv"><span>5.37</span><span>9.42</span></div><div class="fragment" data-fragment-index="1" style="position:absolute;inset:0;background:#fff;border-radius:12px;"><div class="cfh"><span class="i i-mdi-filter-variant"></span>Filters</div><div class="cfl"><span class="i i-mdi-flask-outline"></span>Habitat</div><div class="sel on"><span class="chip">Soil<b>&times;</b></span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-test-tube"></span>Sample ID</div><div class="sel"><span>Select sample&hellip;</span><i>&#8964;</i></div><div class="cfl"><span class="i i-mdi-chart-bell-curve"></span>Shannon diversity</div><div class="rs"><span class="rg"></span><span class="hd" style="left:0"></span><span class="hd" style="right:0"></span></div><div class="rv"><span>5.37</span><span>9.42</span></div></div></div>
 <div class="pn" style="left:288px;width:660px;--bc:#45B8AC;"><span class="nb">2</span><div style="position:absolute;left:10px;top:20px;width:640px;height:250px;">
 <div style="position:absolute;left:0;top:0;width:100%;height:100%;"><div class="kt" style="left:0px;"><div class="kti"><span class="i i-mdi-chart-bell-curve"></span></div><div class="ktt">Shannon</div><div class="kth">7.70</div><div class="kts">median, with its spread</div><div class="bxp"><span class="ln" style="left:4%;right:4%"></span><span class="bx" style="left:28%;right:22%"></span><span class="md" style="left:56%"></span></div><div class="bxl"><span>5.37</span><b>7.70</b><span>9.42</span></div></div><div class="kt" style="left:214px;"><div class="kti"><span class="i i-mdi-numeric"></span></div><div class="ktt">Observed ASVs</div><div class="kth">816</div><div class="kts">median, with its distribution</div><div class="hst"><span style="height:55%"></span><span style="height:20%"></span><span style="height:12%"></span><span style="height:8%"></span><span style="height:6%"></span><span style="height:5%"></span><span style="height:4%"></span><span style="height:30%"></span><span style="height:45%"></span><span style="height:12%"></span><span style="height:8%"></span><span style="height:38%"></span></div></div><div class="kt" style="left:428px;"><div class="kti"><span class="i i-mdi-family-tree"></span></div><div class="ktt">Phyla</div><div class="kth">57</div><div class="kts">split by kingdom</div><div class="bl2"><div><em>Bacteria</em><span class="tr"><span style="width:92%"></span></span><u>52</u></div><div><em>Archaea</em><span class="tr"><span style="width:12%"></span></span><u>6</u></div><div><em>Unclassified</em><span class="tr"><span style="width:4%"></span></span><u>1</u></div></div></div></div>
@@ -675,7 +578,7 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 [1:00] [CLICK: pick Soil in the filter] This is how it looks in a real dashboard. Left, the Interactive components, the filters: here a select on the habitat, a text column, and a range slider on the Shannon diversity, a number column. The type of filter follows the type of the column: select or multi-select for text, slider for numbers, date range for dates. Right, the Cards: each one has a value and more than the value: the median of the Shannon index with its spread, from the minimum to the maximum; the median of the observed ASVs with its distribution; the number of phyla split by kingdom. The aggregation is yours to choose: count, sum, average, median, min, max, standard deviation, percentile. [CLICK] Pick one habitat: the filter narrows the data, and every Card is recomputed, as is every other component that reads the same data collection. The numbers after the click are illustrative. You build a card in the bonus of the exercise.
 :::
 
-## [Hands-on 2:]{.acc} as a designer {.port pill="Hands-on · 10 min" pill-icon="mdi-pencil-outline"}
+## [Hands-on 2:]{.acc} as an editor {.port pill="Hands-on · 15 min" pill-icon="mdi-pencil-outline"}
 
 ::: role3
 
@@ -685,7 +588,7 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 
 [[]{.i .i-mdi-pencil-outline}]{.av}
 
-[Designer]{.nm}
+[Editor]{.nm}
 
 [Builds and edits dashboards on a project's data]{.rl}
 
@@ -728,10 +631,10 @@ And it goes where the UI does not. Group by two columns: one line of polars or p
 :::
 
 ::: notes
-[0:30] Episode 2, you are the designer: the analyst. The shared dashboard is close to what you need, but one figure is missing. It is read-only for you and should stay as it is for the others, so you start from a copy: duplicate, rename, add components, save.
+[0:30] Episode 2, you are the editor: the analyst. The shared dashboard is close to what you need, but one figure is missing. It is read-only for you and should stay as it is for the others, so you start from a copy: duplicate, rename, add components, save.
 :::
 
-## [Hands-on 2:]{.acc} copy the dashboard and edit it {.wide pill="Hands-on · 10 min" pill-icon="mdi-cursor-default-click-outline"}
+## [Hands-on 2:]{.acc} copy the dashboard and edit it {.wide pill="Hands-on · 15 min" pill-icon="mdi-cursor-default-click-outline"}
 
 [[]{.i .i-mdi-monitor-share}Live demo: step 1, then your turn]{.live}
 
@@ -758,7 +661,7 @@ Tab **Differential Abundance** › **+** › **Advanced viz** › `ancombc_resul
 :::
 
 ::: {.yourturn}
-[[]{.i .i-mdi-hand-pointing-right}Your turn · 10 min]{.yt-h}
+[[]{.i .i-mdi-hand-pointing-right}Your turn · 15 min]{.yt-h}
 
 [Training material › 2. Make your own copy and edit it › Hands-on 2]{.yt-where}
 
@@ -774,7 +677,7 @@ Tab **Differential Abundance** › **+** › **Advanced viz** › `ancombc_resul
 
 [SCREEN → app for step 1 only: Duplicate, rename, Edit; then back to this slide.]
 
-[10:00] Ten minutes, until about 10:57, then the break. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Marginal X box, one small box per habitat above the plot, is for those with time left. Sediment is highest on both, Groundwater lowest. Then the second component, an advanced visualisation: open the Differential Abundance tab, plus, Component, New component, Advanced viz, the data collection ancombc_results. Pick Volcano plot, the roles are already filled, Create component. Move the thresholds in the Controls panel: 54 taxa up, 43 down, 80 unchanged with the defaults. Then save. Time left: the Bonus adds axis labels, your own colours and dot size, a table, a MultiQC plot, a card.
+[15:00] Fifteen minutes, until about 11:00, then the break; carry on into it if you need to. First make your own copy: on the Dashboards page, duplicate the nf-core/ampliseq dashboard and rename it with your name. The copy belongs to you, so you can edit it; the original stays as it is for everyone else. Open your copy and click Edit. Go to the Alpha Diversity tab: its Group comparison section shows Shannon per habitat. Add a figure that puts two indices side by side: a scatter from alpha_diversity_multi_canonical, the number of ASVs on x, Shannon on y, coloured by habitat. In Styling and Layout, Hover title sample_id, so a dot names its sample; in Scatter Plot Options, Marginal X box, one small box per habitat above the plot; in Placement, the section Group comparison. Marginal X box, one small box per habitat above the plot, is for those with time left. Sediment is highest on both, Groundwater lowest. Then the second component, an advanced visualisation: open the Differential Abundance tab, plus, Component, New component, Advanced viz, the data collection ancombc_results. Pick Volcano plot, the roles are already filled, Create component. Move the thresholds in the Controls panel: 54 taxa up, 43 down, 80 unchanged with the defaults. Then save. Time left: the Bonus adds axis labels, your own colours and dot size, a table, a MultiQC plot, a card.
 :::
 
 ## Hands-on 2: [lesson and dashboards]{.acc} {.wide .no-foot pill="Live · side by side" pill-icon="mdi-dock-window"}

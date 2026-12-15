@@ -207,6 +207,13 @@ local function framepage(el, kind)
   local src = take(el, "src") or ""
   local title = take(el, "title") or (app and "Depictio" or "Training material")
   local part = take(el, "part")
+  -- local="dashboard/<id>": the page of the app-base server, shown instead of src when
+  -- a render has app-base (local decks); the public deck keeps src.
+  local here = take(el, "local")
+  if app and here and APP_BASE ~= "" then
+    src = here
+    title = APP_BASE:gsub("^https?://", ""):gsub("/$", "") .. " › " .. (title:match("› (.*)$") or title)
+  end
   -- zoom=0.6: the page is laid out wider (1/zoom) and scaled down to fit the slide;
   -- full screen shows it at its own size. Apps default to 0.6, lesson pages to 1.
   local zoom = tonumber(take(el, "zoom") or (app and "0.6" or "1")) or 1
@@ -550,16 +557,35 @@ local function menti_code(doc)
       local qr = ""
       local f = io.open("local/menti-qr.svg", "r")
       if f then
-        qr = '<div style="width:124px;height:124px;flex:none;background:#fff;border-radius:12px;padding:6px;">' .. f:read("*a"):gsub("^<%?xml.-%?>", "") .. '</div>'
+        qr = '<div style="width:96px;height:96px;flex:none;background:#fff;border-radius:10px;padding:3px;">' .. f:read("*a"):gsub("^<%?xml.-%?>", "") .. '</div>'
         f:close()
       end
+      local hint = d.attributes["hint"] or ""
+      if hint ~= "" then hint = '<span style="font-weight:400;color:#868e96;"> · ' .. hint .. '</span>' end
       return pandoc.RawBlock("html",
-        '<div class="mcbox" style="position:absolute;left:104px;top:366px;width:460px;display:flex;align-items:center;gap:24px;">'
+        '<div class="mcbox" style="flex:none;display:flex;justify-content:center;align-items:center;gap:24px;margin-top:8px;">'
         .. qr ..
-        '<div><div style="font-size:22px;font-weight:600;color:#5b5b7a;line-height:1.2;">Answer on <b>menti.com</b>, code</div>'
-        .. '<div style="font-size:48px;font-weight:800;letter-spacing:.03em;color:#0B0B2B;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;">' .. code .. '</div></div></div>')
+        '<div><div style="font-size:19px;font-weight:600;color:#5b5b7a;line-height:1.2;">Answer on <b>menti.com</b>, code' .. hint .. '</div>'
+        .. '<div style="font-size:52px;font-weight:800;letter-spacing:.02em;color:#0B0B2B;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;">' .. code .. '</div></div></div>')
     end,
   })
 end
 
-return { { Pandoc = menti_code }, { Pandoc = components }, { Pandoc = parts } }
+-- Local decks only: join.js writes the server address and the Mentimeter code on the slides
+-- and adds the M key card. Nothing is included without local/workshop.yml.
+local function join(doc)
+  local function meta(k) return doc.meta[k] and pandoc.utils.stringify(doc.meta[k]) or "" end
+  local code, app = meta("menti-code"), meta("app-base")
+  if code == "" and app == "" then return doc end
+  local function read(path)
+    local f = io.open(path, "r")
+    if not f then return "" end
+    local c = f:read("*a"); f:close(); return c
+  end
+  local function js(v) return '"' .. tostring(v):gsub('[\\"<>\n\r]', function(c) return string.format("\\u%04x", c:byte()) end) .. '"' end
+  quarto.doc.include_text("after-body", string.format("<script>window.DEPICTIO_JOIN = { code: %s, app: %s, qr: %s };\n%s</script>",
+    js(code), js(app), js((read("local/menti-qr.svg"):gsub("^<%?xml.-%?>", ""))), read(quarto.utils.resolve_path("join.js"))))
+  return doc
+end
+
+return { { Pandoc = menti_code }, { Pandoc = join }, { Pandoc = components }, { Pandoc = parts } }

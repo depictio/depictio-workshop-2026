@@ -270,7 +270,7 @@ $ depictio ingest viralrecon/ \
 [Screenshot: your project after the ingestion. The files stayed in viralrecon/: the CLI read them there.]{.t-cap}
 
 ::: notes
-[1:30] Your project, built from the terminal of the hub. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place, and only the tables reached the server. After the break, you work on this dashboard.
+[1:30] Your project, built from the terminal of the hub. The pipeline and its version, nf-core/viralrecon 3.0.0, and one run, run_1, named after its folder. 15 data collections: 13 tables, the MultiQC data, and the genome tracks: the aligned reads and the variants, uploaded so that the genome browser of the dashboard can show them. And the dashboard the template built: eight tabs, from the quality of the run, through coverage and variants, to the lineage of each sample. The files stayed where they were: the CLI read them in place and sent the server only what the dashboard shows. After the break, you work on this dashboard.
 :::
 
 ## Break {.no-head}
